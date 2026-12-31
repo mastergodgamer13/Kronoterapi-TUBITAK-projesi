@@ -9,8 +9,6 @@ Kemoterapi ilaçlarının etkisi ve yan etkileri, ilacın günün hangi saatinde
 
 *English summary: a high-school bioinformatics project testing whether 24-hour rhythms in the target and metabolism genes of 18 chemotherapy drugs can predict safer dosing times, and whether the circadian clock is disrupted in tumours. It uses only public data. Two hypotheses were supported, one was largely unsupported and one was rejected. Nothing here is medical advice.*
 
-![On bir kanser türünde ΔCCD](3_SEKILLER/sekil5_dccd.png)
-
 ## Bulgular
 
 | | Hipotez | Sonuç |
@@ -21,6 +19,52 @@ Kemoterapi ilaçlarının etkisi ve yan etkileri, ilacın günün hangi saatinde
 | **H4** | Saat bağlantısının zayıflaması ilaç genlerine özgüdür | **Reddedildi.** Rastgele genlerden ayırt edilemiyor (p = 0,70) |
 
 Negatif kontrolde, test edilen 29 ilaç–doku çiftinin hiçbirinde saat öngörüsü skoru V(t) rastgele gen kümelerinden anlamlı biçimde ayrılmadı. Bu yüzden saat öngörüleri birer bulgu değil, deneyle sınanması gereken hipotezlerdir.
+
+## Şekiller
+
+Tam boyut için şekle tıklayın. Vektörel PDF sürümleri [`3_SEKILLER/vektorel_PDF`](3_SEKILLER/vektorel_PDF/) klasöründedir. Numaralar görsellerin üzerindeki numaralardır; rapordaki numaralama farklıdır.
+
+### Şekil 1. İlaç genleri daha sık ritmiktir (H1)
+
+İlaç genlerinde (mavi) ve genom genelinde (gri) 24 saatlik ritim gösteren gen oranı. Yıldızlı beş dokuda fark anlamlıdır.
+
+<p align="center"><a href="3_SEKILLER/sekil1_zenginlesme.png"><img src="3_SEKILLER/sekil1_zenginlesme.png" alt="Şekil 1: İlaç genleri daha sık ritmiktir (H1)" width="700"></a></p>
+
+### Şekil 2. Yöntemin doğrulanması
+
+Fare karaciğerinde saat genlerinin tepe saatleri. Aktivatör ve baskılayıcı genlerin çoğu, beklendiği gibi kadranın zıt yarılarında toplanır.
+
+<p align="center"><a href="3_SEKILLER/sekil2_saat_faz_haritasi.png"><img src="3_SEKILLER/sekil2_saat_faz_haritasi.png" alt="Şekil 2: Yöntemin doğrulanması" width="560"></a></p>
+
+### Şekil 3. Örnek gen ritimleri
+
+Altı ilaç geninin ölçülen ifadesi (noktalar) ve kosinör eğrisi (mavi). Turuncu çizgi tepe saatini gösterir.
+
+<p align="center"><a href="3_SEKILLER/sekil3_ornek_ritimler.png"><img src="3_SEKILLER/sekil3_ornek_ritimler.png" alt="Şekil 3: Örnek gen ritimleri" width="800"></a></p>
+
+### Şekil 4. Öngörülen uygulama pencereleri (H2)
+
+Üç ilaç için hassasiyet skoru V(t). Yalnızca 5-FU açık isabettir; bu eğriler ilaca özgü bulunmamıştır ve klinik öneri değildir.
+
+<p align="center"><a href="3_SEKILLER/sekil4_zamanlama_penceresi.png"><img src="3_SEKILLER/sekil4_zamanlama_penceresi.png" alt="Şekil 4: Öngörülen uygulama pencereleri (H2)" width="800"></a></p>
+
+### Şekil 5. Tümörde saat bozulması (H3)
+
+On bir kanser türünde ΔCCD. Değer ne kadar büyükse saat örüntüsü tümörde o kadar bozulmuştur. Prostatta fark anlamlı değildir.
+
+<p align="center"><a href="3_SEKILLER/sekil5_dccd.png"><img src="3_SEKILLER/sekil5_dccd.png" alt="Şekil 5: Tümörde saat bozulması (H3)" width="700"></a></p>
+
+### Şekil 6. Saat genlerinin birlikte ifade örüntüsü
+
+Fare referansı, normal insan akciğeri ve akciğer tümörü. Normal dokuda görülen blok yapısı tümörde büyük ölçüde kaybolur.
+
+<p align="center"><a href="3_SEKILLER/sekil6_korelasyon_matrisleri.png"><img src="3_SEKILLER/sekil6_korelasyon_matrisleri.png" alt="Şekil 6: Saat genlerinin birlikte ifade örüntüsü" width="800"></a></p>
+
+### Şekil 7. Zayıflama ilaç genlerine özgü değildir (H4)
+
+Saat bağlantısındaki değişim ilaç genlerinde (mavi) ve rastgele 500 gende (gri) benzerdir (p = 0,70).
+
+<p align="center"><a href="3_SEKILLER/sekil7_baglanti_kaybi.png"><img src="3_SEKILLER/sekil7_baglanti_kaybi.png" alt="Şekil 7: Zayıflama ilaç genlerine özgü değildir (H4)" width="700"></a></p>
 
 ## Klasörler
 
