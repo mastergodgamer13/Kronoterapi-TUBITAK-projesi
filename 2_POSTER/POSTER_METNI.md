@@ -134,7 +134,7 @@ PRAD (0,01; anlamsız).
 - Şekil 2. İlaç genlerinin ritimlilik zenginleşmesi (12 doku)
 - Şekil 4. Hassasiyet skoru V(t) ve güvenli pencere
 - Şekil 5. On bir kanser türünde ΔCCD
-- Şekil 7. Bağlantı değişimi: ilaç genleri ve arka plan
+- Şekil 6. Bağlantı değişimi: ilaç genleri ve arka plan
 
 > **Tekrar uyarısı:** Yukarıdaki üç tablodan yalnızca **H2 tablosu**
 > postere konulmalıdır. H1 ve H3 zaten Şekil 2 ve Şekil 5'te
@@ -233,7 +233,7 @@ varsayımdır, ancak **bölge koordinatörlüğünden teyit alınmalıdır**.
 |---|---|
 | Sol | ÖZET · GİRİŞ · YÖNTEM (+ akış şeması) |
 | Orta | BULGULAR: Şekil 2 (büyük) · H2 tablosu · Şekil 4 |
-| Sağ | Şekil 5 · Şekil 7 · SONUÇ VE TARTIŞMA · ÖNERİLER · KAYNAKLAR |
+| Sağ | Şekil 5 · Şekil 6 · SONUÇ VE TARTIŞMA · ÖNERİLER · KAYNAKLAR |
 
 **Punto (A0 için).** Başlık 90–100 pt · bölüm başlıkları 48 pt · gövde
 28–32 pt · şekil altyazıları 22 pt · kaynaklar 18 pt. Gövde 28 pt'nin altına

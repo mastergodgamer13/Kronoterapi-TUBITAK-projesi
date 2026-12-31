@@ -44,10 +44,10 @@ SEKILLER = os.path.join(ROOT, "figures")
 # Sekil numarasi -> (dosya adi, altyazi). Metinde "Sekil N" ilk gectigi
 # paragrafin ardina yerlestirilir.
 SEKIL_HARITASI = {
-    1: ("sekil2_saat_faz_haritasi.png",
+    1: ("sekil1_saat_faz_haritasi.png",
         "Şekil 1. Fare karaciğerinde çekirdek saat genlerinin akrofazları "
         "(yöntem doğrulaması)."),
-    2: ("sekil1_zenginlesme.png",
+    2: ("sekil2_zenginlesme.png",
         "Şekil 2. İlaç genlerinin ritimlilik zenginleşmesi (12 doku)."),
     3: ("sekil3_ornek_ritimler.png",
         "Şekil 3. Altı temsilci ilaç geninin ritmi ve kosinör uyumu."),
@@ -55,9 +55,9 @@ SEKIL_HARITASI = {
         "Şekil 4. Normal doku hassasiyet skoru V(t) ve güvenli pencere."),
     5: ("sekil5_dccd.png",
         "Şekil 5. On bir kanser türünde ΔCCD."),
-    6: ("sekil7_baglanti_kaybi.png",
+    6: ("sekil6_baglanti_kaybi.png",
         "Şekil 6. Saat bağlantı değişimi: ilaç genleri ve arka plan."),
-    # sekil6_korelasyon_matrisleri.png: Tablo 7 ve Sekil 5 ayni bilgiyi
+    # ek5_korelasyon_matrisleri.png: Tablo 7 ve Sekil 5 ayni bilgiyi
     # sayisal olarak verdiginden 20 sayfa siniri icin EK BELGELER'e alindi.
 }
 GENISLIK_CM = 11.5   # varsayilan sekil genisligi (A4 metin alani 16,0 cm)
@@ -65,7 +65,7 @@ GENISLIK_CM = 11.5   # varsayilan sekil genisligi (A4 metin alani 16,0 cm)
 # Sekil basina genislik. Dik (portre) sekiller varsayilan genislikte sayfanin
 # yarisindan fazlasini yer; 20 sayfa siniri icin daha dar basilirlar.
 SEKIL_GENISLIK = {
-    "sekil2_saat_faz_haritasi.png": 8.5,   # dik: 13,5 cm'de 16 cm yukseklik
+    "sekil1_saat_faz_haritasi.png": 8.5,   # dik: 13,5 cm'de 16 cm yukseklik
 }
 
 YAZI = "Times New Roman"

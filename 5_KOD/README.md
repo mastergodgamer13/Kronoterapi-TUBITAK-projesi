@@ -169,7 +169,7 @@ tubitak-kronoterapi/
 │   ├── K_jtk_capraz.tsv        iki ritim yönteminin karşılaştırması
 │   ├── L_insan_faz.tsv         insan korteksi saat geni fazları
 │   └── 03_rapor.txt … 14_rapor.txt   her adımın metin raporu
-├── figures/                    sekil1–7 (PNG 300 dpi + PDF vektörel)
+├── figures/                    sekil1–6 + ek5 (PNG 300 dpi + PDF vektörel)
 ├── web/                        etkileşimli araç (tarayıcıda çalışır)
 │   ├── index.html              tek sayfa; Three.js CDN'den yüklenir
 │   └── veri/                   15 JSON, 9,0 MB (17_web_veri.py üretir)

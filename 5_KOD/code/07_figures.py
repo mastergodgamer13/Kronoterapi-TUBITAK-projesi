@@ -135,7 +135,7 @@ for i, r in enumerate(e.itertuples()):
 ax.set_yticks(y)
 ax.set_yticklabels([tr(d) for d in e["doku_tr"]])
 ax.set_xlabel("24 saatlik ritim gösteren gen oranı (%)")
-ax.set_title("Şekil 1. Kemoterapi hedef ve metabolizma genleri,\n"
+ax.set_title("Şekil 2. Kemoterapi hedef ve metabolizma genleri,\n"
              "genom genelinden 1,8–3,1 kat daha sık ritmiktir")
 ax.set_xlim(-2.2, max(e["panel_yuzde"]) * 1.22)
 ax.legend(loc="lower right")
@@ -143,7 +143,7 @@ sadelestir(ax, dikey_izgara=True)
 ax.text(0.0, -0.20, "* Fisher kesin testi, BH-FDR q < 0,05.  Fare 12-organ "
         "sirkadiyen atlası (GSE54650, n = 24 zaman noktası/doku).",
         transform=ax.transAxes, fontsize=6.8, color=METIN2)
-kaydet(fig, "sekil1_zenginlesme")
+kaydet(fig, "sekil2_zenginlesme")
 
 # ============================================================== SEKIL 2
 # Saat genlerinin faz haritasi - yontemin dogrulanmasi
@@ -187,7 +187,7 @@ ax.set_yticklabels(["0,5", "1,0", "1,5", "2,0 log2"], fontsize=7, color=METIN2)
 ax.set_rlabel_position(28)
 ax.grid(color=IZGARA, linewidth=0.6)
 ax.spines["polar"].set_color(IZGARA)
-ax.set_title("Şekil 2. Yöntemin doğrulanması: karaciğerde çekirdek saat\n"
+ax.set_title("Şekil 1. Yöntemin doğrulanması: karaciğerde çekirdek saat\n"
              "genlerinin akrofazları (merkezden uzaklık = genlik)", pad=24)
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.13), ncol=2)
 fig.text(0.5, 0.012, "Pozitif ve negatif kol genleri saat kadranının zıt "
@@ -195,7 +195,7 @@ fig.text(0.5, 0.012, "Pozitif ve negatif kol genleri saat kadranının zıt "
          "haritasıyla birebir uyumludur (Nr1d1 → Dbp → Per2 → Cry1 → Arntl).",
          ha="center", fontsize=6.8, color=METIN2)
 fig.subplots_adjust(bottom=0.16)
-kaydet(fig, "sekil2_saat_faz_haritasi")
+kaydet(fig, "sekil1_saat_faz_haritasi")
 
 # ============================================================== SEKIL 3
 # Ornek ilac geni ritimleri + kosinor uyumu
@@ -388,13 +388,13 @@ cb = fig.colorbar(im, ax=axes, fraction=0.022, pad=0.015, ticks=[-1, -0.5, 0, 0.
 cb.set_label("Spearman korelasyonu", fontsize=7.5)
 cb.ax.set_yticklabels(["−1", "−0,5", "0", "0,5", "1"], fontsize=7)
 cb.outline.set_visible(False)
-fig.suptitle("Şekil 6. Saat genlerinin eş-ifade örüntüsü: normal dokuda "
+fig.suptitle("Ek 5. Saat genlerinin eş-ifade örüntüsü: normal dokuda "
              "korunur, tümörde silinir", fontsize=10.5, fontweight="bold", y=1.02)
 fig.text(0.5, -0.06, "Normal akciğer dokusundaki örüntü, fare referansının "
          "belirgin blok yapısını (pozitif kol ↔ negatif kol zıtlığı)\n"
          "korur; tümörde bu yapı büyük ölçüde kaybolur. CCD: 3,81 → 5,60.",
          ha="center", fontsize=6.8, color=METIN2)
-kaydet(fig, "sekil6_korelasyon_matrisleri")
+kaydet(fig, "ek5_korelasyon_matrisleri")
 
 # ============================================================== SEKIL 7
 # Baglanti kaybi: ilac genleri vs arka plan (ozgulluk kontrolu)
@@ -412,7 +412,7 @@ ax.set_xticklabels(["%s\n%s" % (r.kohort, KANSER_KISA.get(r.kohort, r.kanser_tr)
                     for r in k.itertuples()], fontsize=6.8)
 ax.tick_params(axis="x", length=0, pad=4)
 ax.set_ylabel("Saat bağlantı gücündeki değişim\n(tümör − normal)")
-ax.set_title("Şekil 7. Tümörde saat bağlantısının zayıflaması ilaç genlerine\n"
+ax.set_title("Şekil 6. Tümörde saat bağlantısının zayıflaması ilaç genlerine\n"
              "özgü değildir: transkriptom genelinde görülür")
 ax.legend(loc="upper left")
 sadelestir(ax)
@@ -421,7 +421,7 @@ ax.text(0.0, -0.37, "Tümör örnekleri, normal örnek sayısına eşitlenerek 5
         "İlaç paneli ile arka plan arasındaki fark anlamlı değildir "
         "(eşleştirilmiş Wilcoxon p = 0,70) — negatif ama bilgilendirici bir sonuç.",
         transform=ax.transAxes, fontsize=6.8, color=METIN2)
-kaydet(fig, "sekil7_baglanti_kaybi")
+kaydet(fig, "sekil6_baglanti_kaybi")
 
 print("\nTamamlandi: %d sekil (PNG + PDF) -> figures/"
       % len([f for f in os.listdir(FIG) if f.endswith(".png")]))

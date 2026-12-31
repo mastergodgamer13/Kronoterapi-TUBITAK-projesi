@@ -22,19 +22,19 @@ Negatif kontrolde, test edilen 29 ilaç–doku çiftinin hiçbirinde saat öngö
 
 ## Şekiller
 
-Tam boyut için şekle tıklayın. Vektörel PDF sürümleri [`3_SEKILLER/vektorel_PDF`](3_SEKILLER/vektorel_PDF/) klasöründedir. Numaralar görsellerin üzerindeki numaralardır; rapordaki numaralama farklıdır.
+Tam boyut için şekle tıklayın. Vektörel PDF sürümleri [`3_SEKILLER/vektorel_PDF`](3_SEKILLER/vektorel_PDF/) klasöründedir. Numaralar rapordakilerle aynıdır; son şekil raporun Ek 5’indedir.
 
-### Şekil 1. İlaç genleri daha sık ritmiktir (H1)
-
-İlaç genlerinde (mavi) ve genom genelinde (gri) 24 saatlik ritim gösteren gen oranı. Yıldızlı beş dokuda fark anlamlıdır.
-
-<p align="center"><a href="3_SEKILLER/sekil1_zenginlesme.png"><img src="3_SEKILLER/sekil1_zenginlesme.png" alt="Şekil 1: İlaç genleri daha sık ritmiktir (H1)" width="700"></a></p>
-
-### Şekil 2. Yöntemin doğrulanması
+### Şekil 1. Yöntemin doğrulanması
 
 Fare karaciğerinde saat genlerinin tepe saatleri. Aktivatör ve baskılayıcı genlerin çoğu, beklendiği gibi kadranın zıt yarılarında toplanır.
 
-<p align="center"><a href="3_SEKILLER/sekil2_saat_faz_haritasi.png"><img src="3_SEKILLER/sekil2_saat_faz_haritasi.png" alt="Şekil 2: Yöntemin doğrulanması" width="560"></a></p>
+<p align="center"><a href="3_SEKILLER/sekil1_saat_faz_haritasi.png"><img src="3_SEKILLER/sekil1_saat_faz_haritasi.png" alt="Şekil 1: Yöntemin doğrulanması" width="560"></a></p>
+
+### Şekil 2. İlaç genleri daha sık ritmiktir (H1)
+
+İlaç genlerinde (mavi) ve genom genelinde (gri) 24 saatlik ritim gösteren gen oranı. Yıldızlı beş dokuda fark anlamlıdır.
+
+<p align="center"><a href="3_SEKILLER/sekil2_zenginlesme.png"><img src="3_SEKILLER/sekil2_zenginlesme.png" alt="Şekil 2: İlaç genleri daha sık ritmiktir (H1)" width="700"></a></p>
 
 ### Şekil 3. Örnek gen ritimleri
 
@@ -54,17 +54,17 @@ On bir kanser türünde ΔCCD. Değer ne kadar büyükse saat örüntüsü tüm�
 
 <p align="center"><a href="3_SEKILLER/sekil5_dccd.png"><img src="3_SEKILLER/sekil5_dccd.png" alt="Şekil 5: Tümörde saat bozulması (H3)" width="700"></a></p>
 
-### Şekil 6. Saat genlerinin birlikte ifade örüntüsü
-
-Fare referansı, normal insan akciğeri ve akciğer tümörü. Normal dokuda görülen blok yapısı tümörde büyük ölçüde kaybolur.
-
-<p align="center"><a href="3_SEKILLER/sekil6_korelasyon_matrisleri.png"><img src="3_SEKILLER/sekil6_korelasyon_matrisleri.png" alt="Şekil 6: Saat genlerinin birlikte ifade örüntüsü" width="800"></a></p>
-
-### Şekil 7. Zayıflama ilaç genlerine özgü değildir (H4)
+### Şekil 6. Zayıflama ilaç genlerine özgü değildir (H4)
 
 Saat bağlantısındaki değişim ilaç genlerinde (mavi) ve rastgele 500 gende (gri) benzerdir (p = 0,70).
 
-<p align="center"><a href="3_SEKILLER/sekil7_baglanti_kaybi.png"><img src="3_SEKILLER/sekil7_baglanti_kaybi.png" alt="Şekil 7: Zayıflama ilaç genlerine özgü değildir (H4)" width="700"></a></p>
+<p align="center"><a href="3_SEKILLER/sekil6_baglanti_kaybi.png"><img src="3_SEKILLER/sekil6_baglanti_kaybi.png" alt="Şekil 6: Zayıflama ilaç genlerine özgü değildir (H4)" width="700"></a></p>
+
+### Ek 5. Saat genlerinin birlikte ifade örüntüsü
+
+Fare referansı, normal insan akciğeri ve akciğer tümörü. Normal dokuda görülen blok yapısı tümörde büyük ölçüde kaybolur.
+
+<p align="center"><a href="3_SEKILLER/ek5_korelasyon_matrisleri.png"><img src="3_SEKILLER/ek5_korelasyon_matrisleri.png" alt="Ek 5: Saat genlerinin birlikte ifade örüntüsü" width="800"></a></p>
 
 ## Klasörler
 
@@ -72,7 +72,7 @@ Saat bağlantısındaki değişim ilaç genlerinde (mavi) ve rastgele 500 gende 
 |---|---|
 | [`1_RAPOR`](1_RAPOR/) | Proje raporu (Word ve PDF, 19 sayfa) |
 | [`2_POSTER`](2_POSTER/) | Poster metni |
-| [`3_SEKILLER`](3_SEKILLER/) | 7 şekil (PNG ve vektörel PDF) |
+| [`3_SEKILLER`](3_SEKILLER/) | Rapordaki 6 şekil ve Ek 5 şekli (PNG ve vektörel PDF) |
 | [`4_EK_BELGELER`](4_EK_BELGELER/) | Sonuç tabloları, sağlamlık kontrolleri, analiz kayıtları |
 | [`5_KOD`](5_KOD/) | Analiz kodu (Python) ve öğrenme betikleri |
 | [`6_VERI`](6_VERI/) | İlaç–gen paneli (18 ilaç, 88 gen, 115 kayıt), saat genleri, referans matris |
