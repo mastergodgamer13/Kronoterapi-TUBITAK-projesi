@@ -1,0 +1,9 @@
+ilac	doku	doku_tr	n_ritmik_gen	en_guvenli_CT	en_riskli_CT	en_guvenli_insan_saati	en_riskli_insan_saati	zamanlama_kaldiraci_log2	zamanlama_kat_farki	guvenli_pencere_saat	genler	z	q	odds_orani	kritiklik	kanit	s_ritim	s_arkaplan	s_doku	s_kanit	skor
+Sisplatin	Kidney	bobrek	5	5.25	17.25	00:15	12:15	0.3677	1.29	8.25	Atp7a;Mt1;Mt2;Xpa;Xpc	3.425	0.1545	2.771	1	0.6	0.7569	1	1	0.6	0.8549
+Doksorubisin	Heart	kalp	4	16.5	4.5	11:30	23:30	0.1651	1.121	13.5	Abcb1a;Abcc1;Abcg2;Top2a	-0.6297	0.8643	3.069	1	0.2	1	0.1018	1	0.2	0.6105
+5-Florourasil	Liver	karaciger	4	8	20	03:00	15:00	0.5102	1.424	7	Dpys;Mthfr;Slc29a1;Uck2	2.767	0.1545	1.843	0.6	1	0	0.8542	0.6	1	0.5263
+Metotreksat	Kidney	bobrek	3	8	20	03:00	15:00	0.03014	1.021	24	Abcc2;Abcg2;Fpgs	-1.089	0.973	2.771	1	0	0.7569	0	1	0	0.4649
+Oksaliplatin	Liver	karaciger	3	7.25	19.25	02:15	14:15	0.1061	1.076	20.25	Abcc2;Ercc1;Slc31a1	-0.6847	0.8747	1.843	0.3	1	0	0.08957	0.3	1	0.2369
+Gemsitabin	Liver	karaciger	5	0.75	12.75	19:45	07:45	0.2179	1.163	11.25	Cda;Dck;Nt5c;Rrm2;Slc29a1	0.3659	0.809	1.843	0.6	0	0	0.3223	0.6	0	0.2167
+Sitarabin	Liver	karaciger	3	22.25	10.25	17:15	05:15	0.1759	1.13	13	Cda;Dck;Slc29a1	-0.2112	0.8276	1.843	0.6	0	0	0.1945	0.6	0	0.1783
+Irinotekan	Liver	karaciger	5	8.75	20.75	03:45	15:45	0.2036	1.152	11.75	Abcb1a;Abcc2;Ces1d;Top1;Ugt1a1	-0.2431	0.8276	1.843	0.6	0	0	0.1874	0.6	0	0.1762

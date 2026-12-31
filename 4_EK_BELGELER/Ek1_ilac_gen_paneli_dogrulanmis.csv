@@ -1,0 +1,116 @@
+ilac,ilac_en,sinif,gen_insan,gen_fare,rol,aciklama,hedef_toksisite_dokusu,hgnc_id,hgnc_onayli,dgidb_dogrulama
+5-Florourasil,5-Fluorouracil,Antimetabolit,TYMS,Tyms,hedef,Timidilat sentaz; 5-FU'nun birincil hedefi,kemik iligi;bagirsak,HGNC:12441,evet,evet
+5-Florourasil,5-Fluorouracil,Antimetabolit,DPYD,Dpyd,inaktivasyon,Dihidropirimidin dehidrogenaz; 5-FU katabolizmasinin %80'inden sorumlu hiz-kisitlayici enzim,karaciger,HGNC:3012,evet,evet
+5-Florourasil,5-Fluorouracil,Antimetabolit,DPYS,Dpys,inaktivasyon,Dihidropirimidinaz; katabolizma 2. basamak,karaciger,HGNC:3013,evet,bu ilac icin kayit yok
+5-Florourasil,5-Fluorouracil,Antimetabolit,UPB1,Upb1,inaktivasyon,Beta-ureidopropionaz; katabolizma 3. basamak,karaciger,HGNC:16297,evet,evet
+5-Florourasil,5-Fluorouracil,Antimetabolit,UPP1,Upp1,aktivasyon,Uridin fosforilaz; 5-FU'yu FUR'a cevirir,bagirsak,HGNC:12576,evet,gen DGIdb'de yok
+5-Florourasil,5-Fluorouracil,Antimetabolit,TYMP,Tymp,aktivasyon,Timidin fosforilaz; 5-FU aktivasyonu,bagirsak,HGNC:3148,evet,evet
+5-Florourasil,5-Fluorouracil,Antimetabolit,UCK2,Uck2,aktivasyon,Uridin-sitidin kinaz 2,bagirsak,HGNC:12562,evet,bu ilac icin kayit yok
+5-Florourasil,5-Fluorouracil,Antimetabolit,MTHFR,Mthfr,kofaktor,Folat metabolizmasi; lokovorin etkinligi,karaciger,HGNC:7436,evet,evet
+5-Florourasil,5-Fluorouracil,Antimetabolit,SLC29A1,Slc29a1,alim,ENT1 nukleozid tasiyici,bagirsak,HGNC:11003,evet,bu ilac icin kayit yok
+Kapesitabin,Capecitabine,Antimetabolit,CES2,Ces2a;Ces2c,aktivasyon,Karboksilesteraz 2; kapesitabin 1. aktivasyon basamagi,karaciger,HGNC:1864,evet,bu ilac icin kayit yok
+Kapesitabin,Capecitabine,Antimetabolit,CDA,Cda,aktivasyon,Sitidin deaminaz; kapesitabin 2. aktivasyon basamagi,karaciger,HGNC:1712,evet,bu ilac icin kayit yok
+Sisplatin,Cisplatin,Platin,SLC31A1,Slc31a1,alim,CTR1 bakir tasiyicisi; platin hucre icine alimi,bobrek,HGNC:11016,evet,bu ilac icin kayit yok
+Sisplatin,Cisplatin,Platin,SLC22A2,Slc22a2,alim,OCT2; bobrek proksimal tubul alimi - nefrotoksisitenin ana kapisi,bobrek,HGNC:10966,evet,evet
+Sisplatin,Cisplatin,Platin,SLC47A1,Slc47a1,atilim,MATE1; bobrekten atilim,bobrek,HGNC:25588,evet,bu ilac icin kayit yok
+Sisplatin,Cisplatin,Platin,ATP7A,Atp7a,atilim,Bakir pompasi; platin atilimi ve direnc,bobrek,HGNC:869,evet,evet
+Sisplatin,Cisplatin,Platin,ATP7B,Atp7b,atilim,Bakir pompasi; platin atilimi ve direnc,karaciger,HGNC:870,evet,evet
+Sisplatin,Cisplatin,Platin,XPA,Xpa,DNA onarimi,Nukleotid eksizyon onariminda hiz-kisitlayici; saat kontrollu gen,bobrek,HGNC:12814,evet,bu ilac icin kayit yok
+Sisplatin,Cisplatin,Platin,ERCC1,Ercc1,DNA onarimi,NER endonukleaz; platin-DNA adduct cikarimi,bobrek,HGNC:3433,evet,evet
+Sisplatin,Cisplatin,Platin,ERCC2,Ercc2,DNA onarimi,XPD helikaz,bobrek,HGNC:3434,evet,evet
+Sisplatin,Cisplatin,Platin,ERCC4,Ercc4,DNA onarimi,XPF endonukleaz,bobrek,HGNC:3436,evet,evet
+Sisplatin,Cisplatin,Platin,ERCC5,Ercc5,DNA onarimi,XPG endonukleaz,bobrek,HGNC:3437,evet,bu ilac icin kayit yok
+Sisplatin,Cisplatin,Platin,XPC,Xpc,DNA onarimi,Global genom NER hasar tanima,bobrek,HGNC:12816,evet,bu ilac icin kayit yok
+Sisplatin,Cisplatin,Platin,GSTP1,Gstp1,detoks,Glutatyon S-transferaz P1; platin detoksifikasyonu,bobrek,HGNC:4638,evet,evet
+Sisplatin,Cisplatin,Platin,GCLC,Gclc,detoks,Glutatyon sentezi hiz-kisitlayici,karaciger,HGNC:4311,evet,evet
+Sisplatin,Cisplatin,Platin,MT1X,Mt1,detoks,Metallotiyonein; platin baglama,bobrek,HGNC:7405,evet,gen DGIdb'de yok
+Sisplatin,Cisplatin,Platin,MT2A,Mt2,detoks,Metallotiyonein,bobrek,HGNC:7406,evet,bu ilac icin kayit yok
+Oksaliplatin,Oxaliplatin,Platin,SLC31A1,Slc31a1,alim,CTR1 ile alim,bagirsak,HGNC:11016,evet,bu ilac icin kayit yok
+Oksaliplatin,Oxaliplatin,Platin,ERCC1,Ercc1,DNA onarimi,NER; oksaliplatin adduct onarimi,bagirsak,HGNC:3433,evet,bu ilac icin kayit yok
+Oksaliplatin,Oxaliplatin,Platin,GSTP1,Gstp1,detoks,GSTP1 polimorfizmi noropati ile iliskili,sinir,HGNC:4638,evet,evet
+Oksaliplatin,Oxaliplatin,Platin,ABCC2,Abcc2,atilim,MRP2; safra ile atilim,karaciger,HGNC:53,evet,evet
+Karboplatin,Carboplatin,Platin,SLC31A1,Slc31a1,alim,CTR1 ile alim,kemik iligi,HGNC:11016,evet,evet
+Karboplatin,Carboplatin,Platin,ERCC1,Ercc1,DNA onarimi,NER,kemik iligi,HGNC:3433,evet,evet
+Doksorubisin,Doxorubicin,Antrasiklin,TOP2A,Top2a,hedef,Topoizomeraz II alfa; birincil hedef,kemik iligi,HGNC:11989,evet,evet
+Doksorubisin,Doxorubicin,Antrasiklin,TOP2B,Top2b,hedef,Topoizomeraz II beta; kardiyotoksisiteden sorumlu izoform,kalp,HGNC:11990,evet,evet
+Doksorubisin,Doxorubicin,Antrasiklin,CBR1,Cbr1,inaktivasyon,Karbonil redüktaz 1; kardiyotoksik doksorubisinol olusumu,kalp,HGNC:1548,evet,bu ilac icin kayit yok
+Doksorubisin,Doxorubicin,Antrasiklin,CBR3,Cbr3,inaktivasyon,Karbonil redüktaz 3,kalp,HGNC:1549,evet,bu ilac icin kayit yok
+Doksorubisin,Doxorubicin,Antrasiklin,AKR1A1,Akr1a1,inaktivasyon,Aldo-keto redüktaz,karaciger,HGNC:380,evet,bu ilac icin kayit yok
+Doksorubisin,Doxorubicin,Antrasiklin,AKR1C3,Akr1c3,inaktivasyon,Aldo-keto redüktaz 1C3,karaciger,HGNC:386,evet,evet
+Doksorubisin,Doxorubicin,Antrasiklin,NQO1,Nqo1,aktivasyon,Kinon redüktaz; semikinon radikal olusumu,kalp,HGNC:2874,evet,evet
+Doksorubisin,Doxorubicin,Antrasiklin,SLC22A16,Slc22a16,alim,Karnitin/doksorubisin tasiyicisi,kalp,HGNC:20302,evet,bu ilac icin kayit yok
+Doksorubisin,Doxorubicin,Antrasiklin,ABCB1,Abcb1a;Abcb1b,atilim,P-glikoprotein,karaciger,HGNC:40,evet,evet
+Doksorubisin,Doxorubicin,Antrasiklin,ABCC1,Abcc1,atilim,MRP1,kalp,HGNC:51,evet,evet
+Doksorubisin,Doxorubicin,Antrasiklin,ABCG2,Abcg2,atilim,BCRP,karaciger,HGNC:74,evet,evet
+Doksorubisin,Doxorubicin,Antrasiklin,SOD2,Sod2,detoks,Mitokondriyal superoksit dismutaz; oksidatif stres savunmasi,kalp,HGNC:11180,evet,evet
+Doksorubisin,Doxorubicin,Antrasiklin,CAT,Cat,detoks,Katalaz,kalp,HGNC:1516,evet,bu ilac icin kayit yok
+Doksorubisin,Doxorubicin,Antrasiklin,GPX1,Gpx1,detoks,Glutatyon peroksidaz 1,kalp,HGNC:4553,evet,bu ilac icin kayit yok
+Doksorubisin,Doxorubicin,Antrasiklin,TXNRD1,Txnrd1,detoks,Tiyoredoksin redüktaz,kalp,HGNC:12437,evet,bu ilac icin kayit yok
+Irinotekan,Irinotecan,Topo-I inhibitoru,TOP1,Top1,hedef,Topoizomeraz I; SN-38'in hedefi,bagirsak,HGNC:11986,evet,evet
+Irinotekan,Irinotecan,Topo-I inhibitoru,CES1,Ces1d;Ces1g,aktivasyon,Karboksilesteraz 1; irinotekan -> SN-38,karaciger,HGNC:1863,evet,evet
+Irinotekan,Irinotecan,Topo-I inhibitoru,CES2,Ces2a;Ces2c,aktivasyon,Karboksilesteraz 2; bagirsakta baskin aktivasyon,bagirsak,HGNC:1864,evet,evet
+Irinotekan,Irinotecan,Topo-I inhibitoru,UGT1A1,Ugt1a1,inaktivasyon,SN-38 glukuronidasyonu; *28 varyanti notropeni riski,karaciger,HGNC:12530,evet,evet
+Irinotekan,Irinotecan,Topo-I inhibitoru,CYP3A4,Cyp3a11;Cyp3a25,inaktivasyon,Irinotekan -> APC inaktif metabolit,karaciger,HGNC:2637,evet,bu ilac icin kayit yok
+Irinotekan,Irinotecan,Topo-I inhibitoru,ABCB1,Abcb1a;Abcb1b,atilim,P-gp ile safra atilimi,karaciger,HGNC:40,evet,bu ilac icin kayit yok
+Irinotekan,Irinotecan,Topo-I inhibitoru,ABCC2,Abcc2,atilim,MRP2; SN-38G safra atilimi,karaciger,HGNC:53,evet,bu ilac icin kayit yok
+Irinotekan,Irinotecan,Topo-I inhibitoru,ABCG2,Abcg2,atilim,BCRP,bagirsak,HGNC:74,evet,bu ilac icin kayit yok
+Etoposid,Etoposide,Topo-II inhibitoru,TOP2A,Top2a,hedef,Topoizomeraz II alfa,kemik iligi,HGNC:11989,evet,evet
+Etoposid,Etoposide,Topo-II inhibitoru,CYP3A4,Cyp3a11;Cyp3a25,inaktivasyon,Katekol metaboliti olusumu,karaciger,HGNC:2637,evet,evet
+Etoposid,Etoposide,Topo-II inhibitoru,UGT1A1,Ugt1a1,inaktivasyon,Glukuronidasyon,karaciger,HGNC:12530,evet,bu ilac icin kayit yok
+Etoposid,Etoposide,Topo-II inhibitoru,NQO1,Nqo1,detoks,Kinon detoksifikasyonu,karaciger,HGNC:2874,evet,evet
+Siklofosfamid,Cyclophosphamide,Alkilleyici,CYP2B6,Cyp2b10,aktivasyon,Ana aktivasyon enzimi; 4-OH-siklofosfamid,karaciger,HGNC:2615,evet,evet
+Siklofosfamid,Cyclophosphamide,Alkilleyici,CYP3A4,Cyp3a11;Cyp3a25,aktivasyon,Aktivasyon ve N-dekloretilasyon,karaciger,HGNC:2637,evet,evet
+Siklofosfamid,Cyclophosphamide,Alkilleyici,CYP2C19,Cyp2c29,aktivasyon,Aktivasyon,karaciger,HGNC:2621,evet,evet
+Siklofosfamid,Cyclophosphamide,Alkilleyici,ALDH1A1,Aldh1a1,inaktivasyon,Aldofosfamid detoksu; kemik iligi korunmasi,kemik iligi,HGNC:402,evet,bu ilac icin kayit yok
+Siklofosfamid,Cyclophosphamide,Alkilleyici,ALDH3A1,Aldh3a1,inaktivasyon,Aldehit dehidrogenaz 3A1,karaciger,HGNC:405,evet,evet
+Siklofosfamid,Cyclophosphamide,Alkilleyici,GSTA1,Gsta1,detoks,Akrolein/fosforamid konjugasyonu,karaciger,HGNC:4626,evet,bu ilac icin kayit yok
+Siklofosfamid,Cyclophosphamide,Alkilleyici,GSTP1,Gstp1,detoks,Detoksifikasyon,mesane,HGNC:4638,evet,evet
+Siklofosfamid,Cyclophosphamide,Alkilleyici,ABCC4,Abcc4,atilim,MRP4,bobrek,HGNC:55,evet,bu ilac icin kayit yok
+Gemsitabin,Gemcitabine,Antimetabolit,RRM1,Rrm1,hedef,Ribonukleotid redüktaz M1; dFdCDP hedefi,kemik iligi,HGNC:10451,evet,evet
+Gemsitabin,Gemcitabine,Antimetabolit,RRM2,Rrm2,hedef,Ribonukleotid redüktaz M2,kemik iligi,HGNC:10452,evet,evet
+Gemsitabin,Gemcitabine,Antimetabolit,DCK,Dck,aktivasyon,Deoksisitidin kinaz; hiz-kisitlayici aktivasyon,kemik iligi,HGNC:2704,evet,bu ilac icin kayit yok
+Gemsitabin,Gemcitabine,Antimetabolit,CDA,Cda,inaktivasyon,Sitidin deaminaz; ana inaktivasyon yolu,karaciger,HGNC:1712,evet,evet
+Gemsitabin,Gemcitabine,Antimetabolit,NT5C,Nt5c,inaktivasyon,5'-nukleotidaz,karaciger,HGNC:17144,evet,evet
+Gemsitabin,Gemcitabine,Antimetabolit,CMPK1,Cmpk1,aktivasyon,UMP-CMP kinaz,kemik iligi,HGNC:18170,evet,evet
+Gemsitabin,Gemcitabine,Antimetabolit,SLC29A1,Slc29a1,alim,ENT1; gemsitabin alimi,kemik iligi,HGNC:11003,evet,evet
+Gemsitabin,Gemcitabine,Antimetabolit,SLC28A1,Slc28a1,alim,CNT1,karaciger,HGNC:11001,evet,bu ilac icin kayit yok
+Gemsitabin,Gemcitabine,Antimetabolit,SLC28A3,Slc28a3,alim,CNT3,kemik iligi,HGNC:16484,evet,evet
+Sitarabin,Cytarabine,Antimetabolit,DCK,Dck,aktivasyon,Ara-C aktivasyonu hiz-kisitlayici,kemik iligi,HGNC:2704,evet,evet
+Sitarabin,Cytarabine,Antimetabolit,CDA,Cda,inaktivasyon,Ara-C -> Ara-U inaktivasyon,karaciger,HGNC:1712,evet,evet
+Sitarabin,Cytarabine,Antimetabolit,NT5C2,Nt5c2,inaktivasyon,Sitozolik 5'-nukleotidaz II,kemik iligi,HGNC:8022,evet,evet
+Sitarabin,Cytarabine,Antimetabolit,POLA1,Pola1,hedef,DNA polimeraz alfa,kemik iligi,HGNC:9173,evet,evet
+Sitarabin,Cytarabine,Antimetabolit,SLC29A1,Slc29a1,alim,ENT1,kemik iligi,HGNC:11003,evet,evet
+Metotreksat,Methotrexate,Antimetabolit,DHFR,Dhfr,hedef,Dihidrofolat redüktaz; birincil hedef,kemik iligi,HGNC:2861,evet,evet
+Metotreksat,Methotrexate,Antimetabolit,TYMS,Tyms,hedef,Timidilat sentaz; ikincil hedef,bagirsak,HGNC:12441,evet,evet
+Metotreksat,Methotrexate,Antimetabolit,ATIC,Atic,hedef,AICAR transformilaz,kemik iligi,HGNC:794,evet,evet
+Metotreksat,Methotrexate,Antimetabolit,FPGS,Fpgs,aktivasyon,Folilpoliglutamat sentaz; hucre ici tutulum,kemik iligi,HGNC:3824,evet,bu ilac icin kayit yok
+Metotreksat,Methotrexate,Antimetabolit,GGH,Ggh,inaktivasyon,Gama-glutamil hidrolaz,karaciger,HGNC:4248,evet,bu ilac icin kayit yok
+Metotreksat,Methotrexate,Antimetabolit,SLC19A1,Slc19a1,alim,RFC1 indirgenmis folat tasiyicisi,bagirsak,HGNC:10937,evet,evet
+Metotreksat,Methotrexate,Antimetabolit,ABCC2,Abcc2,atilim,MRP2,bobrek,HGNC:53,evet,bu ilac icin kayit yok
+Metotreksat,Methotrexate,Antimetabolit,ABCG2,Abcg2,atilim,BCRP,bobrek,HGNC:74,evet,bu ilac icin kayit yok
+Metotreksat,Methotrexate,Antimetabolit,SLCO1B1,Slco1b2,alim,OATP1B1 hepatik alim,karaciger,HGNC:10959,evet,evet
+Paklitaksel,Paclitaxel,Taksan,TUBB3,Tubb3,hedef,Beta-tubulin III; direnc belirteci,sinir,HGNC:20772,evet,evet
+Paklitaksel,Paclitaxel,Taksan,TUBB1,Tubb1,hedef,Beta-tubulin I,kemik iligi,HGNC:16257,evet,evet
+Paklitaksel,Paclitaxel,Taksan,TUBA1A,Tuba1a,hedef,Alfa-tubulin,sinir,HGNC:20766,evet,evet
+Paklitaksel,Paclitaxel,Taksan,CYP2C8,Cyp2c29;Cyp2c39,inaktivasyon,6-alfa-hidroksipaklitaksel olusumu; ana yol,karaciger,HGNC:2622,evet,evet
+Paklitaksel,Paclitaxel,Taksan,CYP3A4,Cyp3a11;Cyp3a25,inaktivasyon,Ikincil metabolizma yolu,karaciger,HGNC:2637,evet,bu ilac icin kayit yok
+Paklitaksel,Paclitaxel,Taksan,ABCB1,Abcb1a;Abcb1b,atilim,P-gp; taksan atilimi ve direnc,karaciger,HGNC:40,evet,evet
+Dosetaksel,Docetaxel,Taksan,CYP3A4,Cyp3a11;Cyp3a25,inaktivasyon,Baskin metabolizma yolu,karaciger,HGNC:2637,evet,bu ilac icin kayit yok
+Dosetaksel,Docetaxel,Taksan,SLCO1B3,Slco1b2,alim,OATP1B3 hepatik alim,karaciger,HGNC:10961,evet,bu ilac icin kayit yok
+Dosetaksel,Docetaxel,Taksan,ABCB1,Abcb1a;Abcb1b,atilim,P-gp,karaciger,HGNC:40,evet,evet
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,TPMT,Tpmt,inaktivasyon,Tiyopurin metiltransferaz; eksikligi ciddi miyelosupresyon,kemik iligi,HGNC:12014,evet,evet
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,NUDT15,Nudt15,inaktivasyon,TGTP defosforilasyonu; toksisite belirleyici,kemik iligi,HGNC:23063,evet,evet
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,XDH,Xdh,inaktivasyon,Ksantin oksidaz,karaciger,HGNC:12805,evet,evet
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,HPRT1,Hprt,aktivasyon,Hipoksantin fosforibosiltransferaz; aktivasyon,kemik iligi,HGNC:5157,evet,evet
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,IMPDH1,Impdh1,hedef,Inozin monofosfat dehidrogenaz,kemik iligi,HGNC:6052,evet,evet
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,ITPA,Itpa,inaktivasyon,Inozin trifosfataz,kemik iligi,HGNC:6176,evet,bu ilac icin kayit yok
+Vinkristin,Vincristine,Vinka alkaloidi,TUBB3,Tubb3,hedef,Beta-tubulin III,sinir,HGNC:20772,evet,evet
+Vinkristin,Vincristine,Vinka alkaloidi,CYP3A5,Cyp3a13,inaktivasyon,Ana metabolizma; noropati ile iliskili,sinir,HGNC:2638,evet,bu ilac icin kayit yok
+Vinkristin,Vincristine,Vinka alkaloidi,ABCB1,Abcb1a;Abcb1b,atilim,P-gp,karaciger,HGNC:40,evet,evet
+Bleomisin,Bleomycin,Antitumor antibiyotik,BLMH,Blmh,inaktivasyon,Bleomisin hidrolaz; akciger/deride dusuk - toksisite nedeni,akciger,HGNC:1059,evet,evet
+Bleomisin,Bleomycin,Antitumor antibiyotik,SOD1,Sod1,detoks,Superoksit dismutaz 1,akciger,HGNC:11179,evet,bu ilac icin kayit yok
+Bleomisin,Bleomycin,Antitumor antibiyotik,CAT,Cat,detoks,Katalaz,akciger,HGNC:1516,evet,bu ilac icin kayit yok
+Temozolomid,Temozolomide,Alkilleyici,MGMT,Mgmt,DNA onarimi,O6-metilguanin metiltransferaz; direnc belirleyici,kemik iligi,HGNC:7059,evet,evet
+Temozolomid,Temozolomide,Alkilleyici,MPG,Mpg,DNA onarimi,N-metilpurin DNA glikozilaz; BER,kemik iligi,HGNC:7211,evet,gen DGIdb'de yok
+Temozolomid,Temozolomide,Alkilleyici,MLH1,Mlh1,DNA onarimi,Mismatch onarimi,kemik iligi,HGNC:7127,evet,bu ilac icin kayit yok
+Temozolomid,Temozolomide,Alkilleyici,MSH2,Msh2,DNA onarimi,Mismatch onarimi,kemik iligi,HGNC:7325,evet,bu ilac icin kayit yok

@@ -1,0 +1,24 @@
+gen_insan,gen_fare,rol,kol,ccd12
+ARNTL,Arntl,cekirdek saat,pozitif,1
+CLOCK,Clock,cekirdek saat,pozitif,1
+NPAS2,Npas2,cekirdek saat,pozitif,1
+CRY1,Cry1,cekirdek saat,negatif,1
+CRY2,Cry2,cekirdek saat,negatif,1
+PER1,Per1,cekirdek saat,negatif,1
+PER2,Per2,cekirdek saat,negatif,1
+PER3,Per3,cekirdek saat,negatif,1
+NR1D1,Nr1d1,cekirdek saat,negatif,1
+NR1D2,Nr1d2,cekirdek saat,negatif,1
+DBP,Dbp,saat cikisi,negatif,1
+TEF,Tef,saat cikisi,negatif,1
+CIART,Ciart,saat cikisi,negatif,0
+BHLHE40,Bhlhe40,saat cikisi,negatif,0
+BHLHE41,Bhlhe41,saat cikisi,negatif,0
+NFIL3,Nfil3,saat cikisi,negatif,0
+RORA,Rora,cekirdek saat,pozitif,0
+RORC,Rorc,cekirdek saat,pozitif,0
+HLF,Hlf,saat cikisi,negatif,0
+TIMELESS,Timeless,yardimci,na,0
+CSNK1D,Csnk1d,post-translasyonel,na,0
+CSNK1E,Csnk1e,post-translasyonel,na,0
+FBXL3,Fbxl3,post-translasyonel,na,0

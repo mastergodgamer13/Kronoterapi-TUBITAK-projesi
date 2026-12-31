@@ -1,0 +1,24 @@
+ETKILESIMLI ARAC — nasil acilir
+
+Bu klasordeki index.html dosyasina CIFT TIKLAMAK YETMEZ. Sayfa, yanindaki
+veri/ klasorunden JSON dosyalarini okur; tarayici dosya:// adresinden bunu
+guvenlik nedeniyle engeller.
+
+Dogru yol — kucuk bir yerel sunucu calistirin:
+
+  1. Terminal'i acin
+  2. Su komutu yazin (klasor yolunu kendi bilgisayarinizdan kopyalayin):
+
+     cd ~/Desktop/TUBITAK_Kronoterapi_Projesi/7_ETKILESIMLI_ARAC
+     python3 -m http.server 8000
+
+  3. Tarayicida su adresi acin:  http://127.0.0.1:8000
+
+Durdurmak icin Terminal'de Ctrl+C.
+
+NOT: Uc boyutlu faz bulutu icin internet gerekir (Three.js kitapligi CDN'den
+yuklenir) ve WebGL destegi gerekir. Acilamazsa sayfa ayni sayilari tablo
+olarak gosterir.
+
+Yayimlanmis surum (internet varsa dogrudan acilir):
+https://claude.ai/artifact/BimLByvRAGWc6tTSaKu3un

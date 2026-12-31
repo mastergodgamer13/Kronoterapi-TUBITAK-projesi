@@ -1,0 +1,53 @@
+KRONOTERAPI PROJESI - VIDEO DERS
+=================================
+
+NASIL ACILIR
+------------
+En kolay yol: BASLAT.command dosyasina CIFT TIKLA.
+Bir terminal penceresi acilir ve ders tarayicida baslar.
+(Ilk acilista macOS "gelistirici dogrulanamadi" derse:
+ dosyaya sag tikla -> "Ac" -> "Ac" de.)
+
+DERS.html dosyasina dogrudan cift tiklamak da genellikle
+calisir, ama bazi tarayicilar yerel ses dosyalarini engeller.
+Ses gelmiyorsa BASLAT.command kullan.
+
+
+ICINDE NE VAR
+-------------
+9 bolum, toplam 9,6 dakika, Turkce anlatimli.
+
+  1. Soru nedir?                      44 sn
+  2. Veri nereden geldi?              44 sn
+  3. Kosinor regresyonu              1:07   <- isin kalbi
+  4. Iki yuz yirmi alti bin test      59 sn
+  5. Birinci hipotez: zenginlesme    1:10
+  6. Ikinci hipotez: V(t)            1:12
+  7. Negatif kontrol                 1:22   <- EN ONEMLI
+  8. Ucuncu hipotez: tumorde saat    1:17
+  9. Simdi sira sende                 59 sn
+
+
+KUMANDA
+-------
+  Bosluk        oynat / duraklat
+  Sag / Sol     5 saniye ileri / geri
+  Yukari/Asagi  onceki / sonraki bolum
+  Cubuk         tiklayarak veya surukleyerek istedigin ana git
+  Hiz           0,85x - 1,5x arasi
+
+Altyazi ekranin altinda, anlatimla birlikte akar.
+
+
+ONEMLI
+------
+Grafiklerdeki butun sayilar projenin GERCEK sonuclarindan
+gelir; ornek veya uydurma veri yoktur.
+
+En az iki kez izlemen gereken bolum 7'dir (negatif kontrol).
+Juri karsisinda en cok ise yarayacak bolum odur: kendi
+hipotezini kendi kontrolunle curutmus olmak, bir lise projesi
+icin guclu bir pozisyondur.
+
+Bolum 9'da anlatilan Ogrenme Defteri:
+  ~/Desktop/TUBITAK_Kronoterapi_Projesi/00_OGRENME_DEFTERI.docx

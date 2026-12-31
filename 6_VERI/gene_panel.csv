@@ -1,0 +1,116 @@
+ilac,ilac_en,sinif,gen_insan,gen_fare,rol,aciklama,hedef_toksisite_dokusu
+5-Florourasil,5-Fluorouracil,Antimetabolit,TYMS,Tyms,hedef,Timidilat sentaz; 5-FU'nun birincil hedefi,kemik iligi;bagirsak
+5-Florourasil,5-Fluorouracil,Antimetabolit,DPYD,Dpyd,inaktivasyon,Dihidropirimidin dehidrogenaz; 5-FU katabolizmasinin %80'inden sorumlu hiz-kisitlayici enzim,karaciger
+5-Florourasil,5-Fluorouracil,Antimetabolit,DPYS,Dpys,inaktivasyon,Dihidropirimidinaz; katabolizma 2. basamak,karaciger
+5-Florourasil,5-Fluorouracil,Antimetabolit,UPB1,Upb1,inaktivasyon,Beta-ureidopropionaz; katabolizma 3. basamak,karaciger
+5-Florourasil,5-Fluorouracil,Antimetabolit,UPP1,Upp1,aktivasyon,Uridin fosforilaz; 5-FU'yu FUR'a cevirir,bagirsak
+5-Florourasil,5-Fluorouracil,Antimetabolit,TYMP,Tymp,aktivasyon,Timidin fosforilaz; 5-FU aktivasyonu,bagirsak
+5-Florourasil,5-Fluorouracil,Antimetabolit,UCK2,Uck2,aktivasyon,Uridin-sitidin kinaz 2,bagirsak
+5-Florourasil,5-Fluorouracil,Antimetabolit,MTHFR,Mthfr,kofaktor,Folat metabolizmasi; lokovorin etkinligi,karaciger
+5-Florourasil,5-Fluorouracil,Antimetabolit,SLC29A1,Slc29a1,alim,ENT1 nukleozid tasiyici,bagirsak
+Kapesitabin,Capecitabine,Antimetabolit,CES2,Ces2a;Ces2c,aktivasyon,Karboksilesteraz 2; kapesitabin 1. aktivasyon basamagi,karaciger
+Kapesitabin,Capecitabine,Antimetabolit,CDA,Cda,aktivasyon,Sitidin deaminaz; kapesitabin 2. aktivasyon basamagi,karaciger
+Sisplatin,Cisplatin,Platin,SLC31A1,Slc31a1,alim,CTR1 bakir tasiyicisi; platin hucre icine alimi,bobrek
+Sisplatin,Cisplatin,Platin,SLC22A2,Slc22a2,alim,OCT2; bobrek proksimal tubul alimi - nefrotoksisitenin ana kapisi,bobrek
+Sisplatin,Cisplatin,Platin,SLC47A1,Slc47a1,atilim,MATE1; bobrekten atilim,bobrek
+Sisplatin,Cisplatin,Platin,ATP7A,Atp7a,atilim,Bakir pompasi; platin atilimi ve direnc,bobrek
+Sisplatin,Cisplatin,Platin,ATP7B,Atp7b,atilim,Bakir pompasi; platin atilimi ve direnc,karaciger
+Sisplatin,Cisplatin,Platin,XPA,Xpa,DNA onarimi,Nukleotid eksizyon onariminda hiz-kisitlayici; saat kontrollu gen,bobrek
+Sisplatin,Cisplatin,Platin,ERCC1,Ercc1,DNA onarimi,NER endonukleaz; platin-DNA adduct cikarimi,bobrek
+Sisplatin,Cisplatin,Platin,ERCC2,Ercc2,DNA onarimi,XPD helikaz,bobrek
+Sisplatin,Cisplatin,Platin,ERCC4,Ercc4,DNA onarimi,XPF endonukleaz,bobrek
+Sisplatin,Cisplatin,Platin,ERCC5,Ercc5,DNA onarimi,XPG endonukleaz,bobrek
+Sisplatin,Cisplatin,Platin,XPC,Xpc,DNA onarimi,Global genom NER hasar tanima,bobrek
+Sisplatin,Cisplatin,Platin,GSTP1,Gstp1,detoks,Glutatyon S-transferaz P1; platin detoksifikasyonu,bobrek
+Sisplatin,Cisplatin,Platin,GCLC,Gclc,detoks,Glutatyon sentezi hiz-kisitlayici,karaciger
+Sisplatin,Cisplatin,Platin,MT1X,Mt1,detoks,Metallotiyonein; platin baglama,bobrek
+Sisplatin,Cisplatin,Platin,MT2A,Mt2,detoks,Metallotiyonein,bobrek
+Oksaliplatin,Oxaliplatin,Platin,SLC31A1,Slc31a1,alim,CTR1 ile alim,bagirsak
+Oksaliplatin,Oxaliplatin,Platin,ERCC1,Ercc1,DNA onarimi,NER; oksaliplatin adduct onarimi,bagirsak
+Oksaliplatin,Oxaliplatin,Platin,GSTP1,Gstp1,detoks,GSTP1 polimorfizmi noropati ile iliskili,sinir
+Oksaliplatin,Oxaliplatin,Platin,ABCC2,Abcc2,atilim,MRP2; safra ile atilim,karaciger
+Karboplatin,Carboplatin,Platin,SLC31A1,Slc31a1,alim,CTR1 ile alim,kemik iligi
+Karboplatin,Carboplatin,Platin,ERCC1,Ercc1,DNA onarimi,NER,kemik iligi
+Doksorubisin,Doxorubicin,Antrasiklin,TOP2A,Top2a,hedef,Topoizomeraz II alfa; birincil hedef,kemik iligi
+Doksorubisin,Doxorubicin,Antrasiklin,TOP2B,Top2b,hedef,Topoizomeraz II beta; kardiyotoksisiteden sorumlu izoform,kalp
+Doksorubisin,Doxorubicin,Antrasiklin,CBR1,Cbr1,inaktivasyon,Karbonil redüktaz 1; kardiyotoksik doksorubisinol olusumu,kalp
+Doksorubisin,Doxorubicin,Antrasiklin,CBR3,Cbr3,inaktivasyon,Karbonil redüktaz 3,kalp
+Doksorubisin,Doxorubicin,Antrasiklin,AKR1A1,Akr1a1,inaktivasyon,Aldo-keto redüktaz,karaciger
+Doksorubisin,Doxorubicin,Antrasiklin,AKR1C3,Akr1c3,inaktivasyon,Aldo-keto redüktaz 1C3,karaciger
+Doksorubisin,Doxorubicin,Antrasiklin,NQO1,Nqo1,aktivasyon,Kinon redüktaz; semikinon radikal olusumu,kalp
+Doksorubisin,Doxorubicin,Antrasiklin,SLC22A16,Slc22a16,alim,Karnitin/doksorubisin tasiyicisi,kalp
+Doksorubisin,Doxorubicin,Antrasiklin,ABCB1,Abcb1a;Abcb1b,atilim,P-glikoprotein,karaciger
+Doksorubisin,Doxorubicin,Antrasiklin,ABCC1,Abcc1,atilim,MRP1,kalp
+Doksorubisin,Doxorubicin,Antrasiklin,ABCG2,Abcg2,atilim,BCRP,karaciger
+Doksorubisin,Doxorubicin,Antrasiklin,SOD2,Sod2,detoks,Mitokondriyal superoksit dismutaz; oksidatif stres savunmasi,kalp
+Doksorubisin,Doxorubicin,Antrasiklin,CAT,Cat,detoks,Katalaz,kalp
+Doksorubisin,Doxorubicin,Antrasiklin,GPX1,Gpx1,detoks,Glutatyon peroksidaz 1,kalp
+Doksorubisin,Doxorubicin,Antrasiklin,TXNRD1,Txnrd1,detoks,Tiyoredoksin redüktaz,kalp
+Irinotekan,Irinotecan,Topo-I inhibitoru,TOP1,Top1,hedef,Topoizomeraz I; SN-38'in hedefi,bagirsak
+Irinotekan,Irinotecan,Topo-I inhibitoru,CES1,Ces1d;Ces1g,aktivasyon,Karboksilesteraz 1; irinotekan -> SN-38,karaciger
+Irinotekan,Irinotecan,Topo-I inhibitoru,CES2,Ces2a;Ces2c,aktivasyon,Karboksilesteraz 2; bagirsakta baskin aktivasyon,bagirsak
+Irinotekan,Irinotecan,Topo-I inhibitoru,UGT1A1,Ugt1a1,inaktivasyon,SN-38 glukuronidasyonu; *28 varyanti notropeni riski,karaciger
+Irinotekan,Irinotecan,Topo-I inhibitoru,CYP3A4,Cyp3a11;Cyp3a25,inaktivasyon,Irinotekan -> APC inaktif metabolit,karaciger
+Irinotekan,Irinotecan,Topo-I inhibitoru,ABCB1,Abcb1a;Abcb1b,atilim,P-gp ile safra atilimi,karaciger
+Irinotekan,Irinotecan,Topo-I inhibitoru,ABCC2,Abcc2,atilim,MRP2; SN-38G safra atilimi,karaciger
+Irinotekan,Irinotecan,Topo-I inhibitoru,ABCG2,Abcg2,atilim,BCRP,bagirsak
+Etoposid,Etoposide,Topo-II inhibitoru,TOP2A,Top2a,hedef,Topoizomeraz II alfa,kemik iligi
+Etoposid,Etoposide,Topo-II inhibitoru,CYP3A4,Cyp3a11;Cyp3a25,inaktivasyon,Katekol metaboliti olusumu,karaciger
+Etoposid,Etoposide,Topo-II inhibitoru,UGT1A1,Ugt1a1,inaktivasyon,Glukuronidasyon,karaciger
+Etoposid,Etoposide,Topo-II inhibitoru,NQO1,Nqo1,detoks,Kinon detoksifikasyonu,karaciger
+Siklofosfamid,Cyclophosphamide,Alkilleyici,CYP2B6,Cyp2b10,aktivasyon,Ana aktivasyon enzimi; 4-OH-siklofosfamid,karaciger
+Siklofosfamid,Cyclophosphamide,Alkilleyici,CYP3A4,Cyp3a11;Cyp3a25,aktivasyon,Aktivasyon ve N-dekloretilasyon,karaciger
+Siklofosfamid,Cyclophosphamide,Alkilleyici,CYP2C19,Cyp2c29,aktivasyon,Aktivasyon,karaciger
+Siklofosfamid,Cyclophosphamide,Alkilleyici,ALDH1A1,Aldh1a1,inaktivasyon,Aldofosfamid detoksu; kemik iligi korunmasi,kemik iligi
+Siklofosfamid,Cyclophosphamide,Alkilleyici,ALDH3A1,Aldh3a1,inaktivasyon,Aldehit dehidrogenaz 3A1,karaciger
+Siklofosfamid,Cyclophosphamide,Alkilleyici,GSTA1,Gsta1,detoks,Akrolein/fosforamid konjugasyonu,karaciger
+Siklofosfamid,Cyclophosphamide,Alkilleyici,GSTP1,Gstp1,detoks,Detoksifikasyon,mesane
+Siklofosfamid,Cyclophosphamide,Alkilleyici,ABCC4,Abcc4,atilim,MRP4,bobrek
+Gemsitabin,Gemcitabine,Antimetabolit,RRM1,Rrm1,hedef,Ribonukleotid redüktaz M1; dFdCDP hedefi,kemik iligi
+Gemsitabin,Gemcitabine,Antimetabolit,RRM2,Rrm2,hedef,Ribonukleotid redüktaz M2,kemik iligi
+Gemsitabin,Gemcitabine,Antimetabolit,DCK,Dck,aktivasyon,Deoksisitidin kinaz; hiz-kisitlayici aktivasyon,kemik iligi
+Gemsitabin,Gemcitabine,Antimetabolit,CDA,Cda,inaktivasyon,Sitidin deaminaz; ana inaktivasyon yolu,karaciger
+Gemsitabin,Gemcitabine,Antimetabolit,NT5C,Nt5c,inaktivasyon,5'-nukleotidaz,karaciger
+Gemsitabin,Gemcitabine,Antimetabolit,CMPK1,Cmpk1,aktivasyon,UMP-CMP kinaz,kemik iligi
+Gemsitabin,Gemcitabine,Antimetabolit,SLC29A1,Slc29a1,alim,ENT1; gemsitabin alimi,kemik iligi
+Gemsitabin,Gemcitabine,Antimetabolit,SLC28A1,Slc28a1,alim,CNT1,karaciger
+Gemsitabin,Gemcitabine,Antimetabolit,SLC28A3,Slc28a3,alim,CNT3,kemik iligi
+Sitarabin,Cytarabine,Antimetabolit,DCK,Dck,aktivasyon,Ara-C aktivasyonu hiz-kisitlayici,kemik iligi
+Sitarabin,Cytarabine,Antimetabolit,CDA,Cda,inaktivasyon,Ara-C -> Ara-U inaktivasyon,karaciger
+Sitarabin,Cytarabine,Antimetabolit,NT5C2,Nt5c2,inaktivasyon,Sitozolik 5'-nukleotidaz II,kemik iligi
+Sitarabin,Cytarabine,Antimetabolit,POLA1,Pola1,hedef,DNA polimeraz alfa,kemik iligi
+Sitarabin,Cytarabine,Antimetabolit,SLC29A1,Slc29a1,alim,ENT1,kemik iligi
+Metotreksat,Methotrexate,Antimetabolit,DHFR,Dhfr,hedef,Dihidrofolat redüktaz; birincil hedef,kemik iligi
+Metotreksat,Methotrexate,Antimetabolit,TYMS,Tyms,hedef,Timidilat sentaz; ikincil hedef,bagirsak
+Metotreksat,Methotrexate,Antimetabolit,ATIC,Atic,hedef,AICAR transformilaz,kemik iligi
+Metotreksat,Methotrexate,Antimetabolit,FPGS,Fpgs,aktivasyon,Folilpoliglutamat sentaz; hucre ici tutulum,kemik iligi
+Metotreksat,Methotrexate,Antimetabolit,GGH,Ggh,inaktivasyon,Gama-glutamil hidrolaz,karaciger
+Metotreksat,Methotrexate,Antimetabolit,SLC19A1,Slc19a1,alim,RFC1 indirgenmis folat tasiyicisi,bagirsak
+Metotreksat,Methotrexate,Antimetabolit,ABCC2,Abcc2,atilim,MRP2,bobrek
+Metotreksat,Methotrexate,Antimetabolit,ABCG2,Abcg2,atilim,BCRP,bobrek
+Metotreksat,Methotrexate,Antimetabolit,SLCO1B1,Slco1b2,alim,OATP1B1 hepatik alim,karaciger
+Paklitaksel,Paclitaxel,Taksan,TUBB3,Tubb3,hedef,Beta-tubulin III; direnc belirteci,sinir
+Paklitaksel,Paclitaxel,Taksan,TUBB1,Tubb1,hedef,Beta-tubulin I,kemik iligi
+Paklitaksel,Paclitaxel,Taksan,TUBA1A,Tuba1a,hedef,Alfa-tubulin,sinir
+Paklitaksel,Paclitaxel,Taksan,CYP2C8,Cyp2c29;Cyp2c39,inaktivasyon,6-alfa-hidroksipaklitaksel olusumu; ana yol,karaciger
+Paklitaksel,Paclitaxel,Taksan,CYP3A4,Cyp3a11;Cyp3a25,inaktivasyon,Ikincil metabolizma yolu,karaciger
+Paklitaksel,Paclitaxel,Taksan,ABCB1,Abcb1a;Abcb1b,atilim,P-gp; taksan atilimi ve direnc,karaciger
+Dosetaksel,Docetaxel,Taksan,CYP3A4,Cyp3a11;Cyp3a25,inaktivasyon,Baskin metabolizma yolu,karaciger
+Dosetaksel,Docetaxel,Taksan,SLCO1B3,Slco1b2,alim,OATP1B3 hepatik alim,karaciger
+Dosetaksel,Docetaxel,Taksan,ABCB1,Abcb1a;Abcb1b,atilim,P-gp,karaciger
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,TPMT,Tpmt,inaktivasyon,Tiyopurin metiltransferaz; eksikligi ciddi miyelosupresyon,kemik iligi
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,NUDT15,Nudt15,inaktivasyon,TGTP defosforilasyonu; toksisite belirleyici,kemik iligi
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,XDH,Xdh,inaktivasyon,Ksantin oksidaz,karaciger
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,HPRT1,Hprt,aktivasyon,Hipoksantin fosforibosiltransferaz; aktivasyon,kemik iligi
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,IMPDH1,Impdh1,hedef,Inozin monofosfat dehidrogenaz,kemik iligi
+6-Merkaptopurin,6-Mercaptopurine,Tiyopurin,ITPA,Itpa,inaktivasyon,Inozin trifosfataz,kemik iligi
+Vinkristin,Vincristine,Vinka alkaloidi,TUBB3,Tubb3,hedef,Beta-tubulin III,sinir
+Vinkristin,Vincristine,Vinka alkaloidi,CYP3A5,Cyp3a13,inaktivasyon,Ana metabolizma; noropati ile iliskili,sinir
+Vinkristin,Vincristine,Vinka alkaloidi,ABCB1,Abcb1a;Abcb1b,atilim,P-gp,karaciger
+Bleomisin,Bleomycin,Antitumor antibiyotik,BLMH,Blmh,inaktivasyon,Bleomisin hidrolaz; akciger/deride dusuk - toksisite nedeni,akciger
+Bleomisin,Bleomycin,Antitumor antibiyotik,SOD1,Sod1,detoks,Superoksit dismutaz 1,akciger
+Bleomisin,Bleomycin,Antitumor antibiyotik,CAT,Cat,detoks,Katalaz,akciger
+Temozolomid,Temozolomide,Alkilleyici,MGMT,Mgmt,DNA onarimi,O6-metilguanin metiltransferaz; direnc belirleyici,kemik iligi
+Temozolomid,Temozolomide,Alkilleyici,MPG,Mpg,DNA onarimi,N-metilpurin DNA glikozilaz; BER,kemik iligi
+Temozolomid,Temozolomide,Alkilleyici,MLH1,Mlh1,DNA onarimi,Mismatch onarimi,kemik iligi
+Temozolomid,Temozolomide,Alkilleyici,MSH2,Msh2,DNA onarimi,Mismatch onarimi,kemik iligi

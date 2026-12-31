@@ -1,0 +1,57 @@
+==============================================================================
+KRONOTERAPI ADAYLIGI SIRALAMASI
+==============================================================================
+Agirliklar: ritim 0.35 | arka plan ustu 0.30 | doku 0.20 | kanit 0.15
+Bu agirliklar KEYFIDIR. Degistirilirse siralama degisir.
+
+Degerlendirmeye yalnizca farmakolojik olarak anlamli ilac-doku
+ciftleri alindi; 23 ilgisiz cift elendi (orn. sisplatin + beyin sapi).
+
+#   ilac             doku            skor   ritim  arkapln    doku    kanit
+------------------------------------------------------------------------------
+1   Sisplatin        bobrek         0.855    0.76     1.00    1.00     0.60
+2   Doksorubisin     kalp           0.611    1.00     0.10    1.00     0.20
+3   5-Florourasil    karaciger      0.526    0.00     0.85    0.60     1.00
+4   Metotreksat      bobrek         0.465    0.76     0.00    1.00     0.00
+5   Oksaliplatin     karaciger      0.237    0.00     0.09    0.30     1.00
+6   Gemsitabin       karaciger      0.217    0.00     0.32    0.60     0.00
+7   Sitarabin        karaciger      0.178    0.00     0.19    0.60     0.00
+8   Irinotekan       karaciger      0.176    0.00     0.19    0.60     0.00
+
+==============================================================================
+ILK UC ADAY - gerekce
+==============================================================================
+1. Sisplatin (bobrek)
+   ongorulen en guvenli saat : 00:15
+   ritmik gen sayisi         : 5
+   dokudaki zenginlesme      : 2.77 kat
+   arka plan ustu z          : +3.42
+   yayimlanmis kanit         : hayvan calismasi
+
+2. Doksorubisin (kalp)
+   ongorulen en guvenli saat : 11:30
+   ritmik gen sayisi         : 4
+   dokudaki zenginlesme      : 3.07 kat
+   arka plan ustu z          : -0.63
+   yayimlanmis kanit         : yalnizca hipotez
+
+3. 5-Florourasil (karaciger)
+   ongorulen en guvenli saat : 03:00
+   ritmik gen sayisi         : 4
+   dokudaki zenginlesme      : 1.84 kat
+   arka plan ustu z          : +2.77
+   yayimlanmis kanit         : randomize klinik calisma
+
+==============================================================================
+BU SIRALAMANIN SINIRLARI
+==============================================================================
+1. Betik 11, hicbir ilacin V(t) genliginin rastgele ritmik gen
+   kumelerinden anlamli ayrilmadigini gosterdi (q >= 0,05, hepsi).
+   Dolayisiyla 'arka plan ustu' bileseni ZAYIF bir sinyaldir.
+2. Doku kritikligi ve kanit tabani ELLE atanmistir; farmakoloji
+   bilgisine dayanir ama olculmus degildir.
+3. Agirliklar keyfidir.
+4. Siralama, kronoterapi ETKINLIGINI ongormez; yalnizca hangi
+   ilaclarin DENENMEYE deger oldugunu onerir.
+
+-> Bu liste bir SONUC degil, bir HIPOTEZ URETME aracidir.

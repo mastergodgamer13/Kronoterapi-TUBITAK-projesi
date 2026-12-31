@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kronoterapi Ritim Hesaplayıcısı</title>
+<meta name="description" content="Fare atlasındaki 21 bin genin 12 organdaki
+  24 saatlik ifade ritmini hesaplayan etkileşimli bir kronobiyoloji aleti.
+  Üç boyutlu faz bulutu, kosinör eğrisi, kemoterapi ilaçları için doku
+  hassasiyet skoru V(t) ve 11 kanserde tümör saat bozulması. Açık veri.">
+<meta name="claude:search" content="Etkileşimli bir kronobiyoloji aleti. Döndürülebilir üç boyutlu bir faz bulutuyla açılır: 27 bin ritmik gen–doku kaydı, açı akrofaz, yarıçap genlik, yükseklik doku. Ayrıca 24 saatlik bir kadran ve eğri üzerinde, fare atlasındaki 21 bin genin ifade ritmini gen ve doku seçerek hesaplatır. Kemoterapi ilaçları için doku hassasiyet eğrisi V(t) kurulur; genler tek tek kapatılıp eğrinin nasıl değiştiği görülür. 11 kanser türünde tümör saat bozulması ve 12 dokuda ritim zenginleşmesi gösterilir. Gece ve gündüz yarımlarıyla boyanmış bir ölçüm paneli görünümünde. Tıbbi tavsiye değildir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Düzen fikri: bir kronobiyoloji aleti. Sayfanın koordinat
+   sistemi verinin kendi koordinat sistemi — 24 saatlik döngü.
+   Öznel gündüz (CT 0–12) kehribar, öznel gece (CT 12–24) çivit.
+   ============================================================ */
+:root{
+  --kagit:#f8f6f1; --yuzey:#fffdf8; --yuzey2:#f1ede4; --cizgi:#e3ddd0;
+  --murekkep:#17150f; --murekkep2:#5c564a; --murekkep3:#8b8475;
+  --gun:#9d6410;            /* kehribar — vurgu ve 1. seri */
+  --gece:#273a96;           /* çivit — gece yarımı */
+  --s2:#1f6cb0; --s3:#0f8a6b;
+  --iyi:#0f7a4a; --kotu:#a8342a; --uyari:#a0620e;
+  --gece-dolgu:rgba(39,58,150,.065);
+  --gun-dolgu:rgba(157,100,16,.085);
+  --govde:"Public Sans",system-ui,-apple-system,sans-serif;
+  --gosterim:"Archivo",var(--govde);
+  --sayi:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --golge:0 1px 1px rgba(23,21,15,.04), 0 6px 22px rgba(23,21,15,.055);
+  --golge-yuksek:0 2px 5px rgba(23,21,15,.07), 0 28px 62px -22px rgba(23,21,15,.26);
+  --ic-golge:inset 0 1px 0 rgba(255,255,255,.6);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --kagit:#14161d; --yuzey:#1b1e27; --yuzey2:#232733; --cizgi:#2e3342;
+    --murekkep:#efeadf; --murekkep2:#9d9789; --murekkep3:#6f6a60;
+    --gun:#cb8a28; --gece:#6478e8; --s2:#5aa0e8; --s3:#19a583;
+    --iyi:#2fb574; --kotu:#e2695c; --uyari:#dc9a33;
+    --gece-dolgu:rgba(100,120,232,.10);
+    --gun-dolgu:rgba(203,138,40,.11);
+    --golge:0 1px 1px rgba(0,0,0,.3), 0 8px 26px rgba(0,0,0,.28);
+    --golge-yuksek:0 2px 6px rgba(0,0,0,.45), 0 30px 68px -20px rgba(0,0,0,.62);
+    --ic-golge:inset 0 1px 0 rgba(255,255,255,.04);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --kagit:#14161d; --yuzey:#1b1e27; --yuzey2:#232733; --cizgi:#2e3342;
+  --murekkep:#efeadf; --murekkep2:#9d9789; --murekkep3:#6f6a60;
+  --gun:#cb8a28; --gece:#6478e8; --s2:#5aa0e8; --s3:#19a583;
+  --iyi:#2fb574; --kotu:#e2695c; --uyari:#dc9a33;
+  --gece-dolgu:rgba(100,120,232,.10);
+  --gun-dolgu:rgba(203,138,40,.11);
+  --golge:0 1px 1px rgba(0,0,0,.3), 0 8px 26px rgba(0,0,0,.28);
+  --ic-golge:inset 0 1px 0 rgba(255,255,255,.04);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--kagit); color:var(--murekkep);
+  font:15px/1.6 var(--govde); -webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--gosterim); margin:0; text-wrap:balance;
+  letter-spacing:-.022em; font-weight:700}
+a{color:var(--gun); text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--gun); outline-offset:2px; border-radius:3px}
+.sarma{max-width:1180px; margin:0 auto; padding:0 22px}
+.gizli{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+
+/* ---------- üst şerit: gündüz→gece ---------- */
+.ufuk{height:3px; background:linear-gradient(90deg,
+  var(--gun) 0%, var(--gun) 48%, var(--gece) 52%, var(--gece) 100%)}
+
+header{background:var(--yuzey); border-bottom:1px solid var(--cizgi)}
+.ust{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px;
+  align-items:start; padding:26px 0 0}
+.goz{font:600 10.5px/1 var(--sayi); letter-spacing:.16em;
+  text-transform:uppercase; color:var(--gun); display:block; margin-bottom:11px}
+h1{font-size:clamp(1.75rem,4.1vw,2.5rem); line-height:1.04; font-weight:800;
+  letter-spacing:-.035em}
+h1 em{font-style:normal; color:var(--gun)}
+.ust p{margin:11px 0 0; color:var(--murekkep2); font-size:15px; max-width:56ch}
+.tema{display:flex; gap:1px; background:var(--cizgi); border-radius:7px;
+  padding:1px; flex:none}
+.tema button{appearance:none; border:none; cursor:pointer; background:var(--yuzey);
+  color:var(--murekkep3); font:600 11px var(--sayi); padding:6px 9px;
+  letter-spacing:.04em}
+.tema button:first-child{border-radius:6px 0 0 6px}
+.tema button:last-child{border-radius:0 6px 6px 0}
+.tema button[aria-pressed="true"]{background:var(--gun); color:var(--yuzey)}
+
+/* ---------- alet göstergesi ---------- */
+.gosterge{display:flex; flex-wrap:wrap; gap:0; margin:22px 0 0;
+  border-top:1px solid var(--cizgi)}
+.gosterge div{flex:1 1 128px; padding:13px 16px 15px;
+  border-right:1px solid var(--cizgi)}
+.gosterge div:last-child{border-right:none}
+.gosterge dt{font:600 9.5px/1 var(--sayi); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--murekkep3)}
+.gosterge dd{margin:7px 0 0; font:700 1.5rem/1 var(--sayi);
+  font-variant-numeric:tabular-nums; letter-spacing:-.03em}
+.gosterge small{display:block; font:400 11.5px/1.35 var(--govde);
+  color:var(--murekkep2); margin-top:5px}
+
+/* ---------- sekmeler ---------- */
+nav{background:var(--yuzey); border-bottom:1px solid var(--cizgi);
+  position:sticky; top:0; z-index:40}
+.sekmeler{display:flex; gap:0; overflow-x:auto; scrollbar-width:none}
+.sekmeler::-webkit-scrollbar{display:none}
+.sekme{appearance:none; background:none; border:none; cursor:pointer;
+  font:600 13.5px var(--govde); color:var(--murekkep2); padding:14px 16px;
+  border-bottom:2px solid transparent; white-space:nowrap; letter-spacing:-.005em}
+.sekme:hover{color:var(--murekkep)}
+.sekme[aria-current="page"]{color:var(--gun); border-bottom-color:var(--gun)}
+
+/* ---------- kumanda çubuğu ---------- */
+.cubuk{display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;
+  padding:18px 0 4px}
+.alan{display:flex; flex-direction:column; gap:5px; min-width:0}
+.alan>span{font:600 9.5px/1 var(--sayi); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--murekkep3)}
+select,input[type=text]{font:14px var(--govde); color:var(--murekkep);
+  background:var(--yuzey); border:1px solid var(--cizgi); border-radius:8px;
+  padding:9px 11px; min-width:0}
+select{min-width:168px; cursor:pointer}
+.arama{position:relative; flex:1 1 230px; max-width:330px}
+.arama input{width:100%; font-family:var(--sayi); font-size:13.5px}
+.oneri{position:absolute; z-index:50; top:calc(100% + 5px); left:0; right:0;
+  background:var(--yuzey); border:1px solid var(--cizgi); border-radius:9px;
+  box-shadow:var(--golge); max-height:290px; overflow-y:auto; padding:5px}
+.oneri[hidden]{display:none}
+.oneri button{display:flex; justify-content:space-between; gap:10px; width:100%;
+  text-align:left; appearance:none; background:none; border:none; cursor:pointer;
+  padding:7px 10px; border-radius:6px; font:13.5px var(--sayi);
+  color:var(--murekkep)}
+.oneri button b{font-weight:700; color:var(--gun)}
+.oneri button i{font-style:normal; color:var(--murekkep3); font-size:11.5px}
+.oneri button.sec,.oneri button:hover{background:var(--gun-dolgu)}
+.oneri .bas{padding:7px 10px 4px; font:600 9.5px var(--sayi);
+  letter-spacing:.12em; text-transform:uppercase; color:var(--murekkep3)}
+.yok{padding:10px; color:var(--murekkep3); font-size:13px; line-height:1.5}
+
+/* ---------- hazır karşılaştırmalar ---------- */
+.turlar{display:flex; flex-wrap:wrap; gap:7px; padding:12px 0 0}
+.tur{appearance:none; cursor:pointer; background:var(--yuzey);
+  border:1px solid var(--cizgi); border-radius:20px; padding:6px 13px;
+  font:600 12.5px var(--govde); color:var(--murekkep2); box-shadow:var(--ic-golge)}
+.tur:hover{border-color:var(--gun); color:var(--gun)}
+.tur[aria-pressed="true"]{background:var(--gun); border-color:var(--gun);
+  color:var(--yuzey)}
+.turNot{font-size:13px; color:var(--murekkep2); margin:9px 0 0; max-width:74ch;
+  min-height:1.3em}
+.turNot b{color:var(--murekkep)}
+
+/* ---------- kartlar ---------- */
+main{padding:0 0 70px}
+.gorunum[hidden]{display:none}
+/* =========================== UC BOYUTLU SAHNE ===========================
+   Sayfanin tamami bir derinlik sahnesi. Perspektif koke verilir; her panel
+   o uzayda kendi z duzleminde durur, isaretciye dogru egilir ve kaydirma
+   sirasinda derinlikten gelir. Metin okunurken duz kalir: egim en cok 5°
+   ve panel terk edilince sifira doner.
+   ====================================================================== */
+.uzay{perspective:1700px; perspective-origin:50% 38%}
+.kart{background:var(--yuzey); border:1px solid var(--cizgi);
+  border-radius:12px; box-shadow:var(--golge);
+  transform-style:preserve-3d; will-change:transform;
+  transform:translate3d(0,0,var(--z,0px))
+            rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .55s cubic-bezier(.22,.7,.28,1),
+             box-shadow .55s cubic-bezier(.22,.7,.28,1)}
+.kart.tutulu{transition:transform .09s linear, box-shadow .09s linear}
+.kart.havada{box-shadow:var(--golge-yuksek)}
+.kart>.ic>h2, .kart>.ic>.altyazi{transform:translateZ(16px)}
+.kart>.ic>.kaydir, .kart>.ic>table{transform:translateZ(6px)}
+
+.gelis{opacity:0; transform:translate3d(0,26px,-170px) rotateX(7deg)}
+.gelis.indi{opacity:1; transform:translate3d(0,0,var(--z,0px))}
+
+@keyframes donerekGel{
+  from{opacity:0; transform:translateZ(-240px) rotateY(var(--yon,9deg))}
+  to  {opacity:1; transform:translateZ(0) rotateY(0)}
+}
+.gorunum.ucus{animation:donerekGel .46s cubic-bezier(.22,.72,.26,1) both}
+
+.gosterge div, .okuma>div{transform-style:preserve-3d;
+  transform:translateZ(var(--zk,0px));
+  transition:transform .5s cubic-bezier(.22,.7,.28,1)}
+
+.sekme{transform:translateZ(0); transition:transform .22s ease, color .22s}
+.sekme:hover{transform:translateZ(14px)}
+.sekme[aria-current="page"]{transform:translateZ(22px)}
+
+header .uzay-kat{transform:translate3d(var(--px,0px),var(--py,0px),var(--kz,0px));
+  transition:transform .6s cubic-bezier(.22,.7,.28,1)}
+
+/* Derinlik alani cevrede durur, okuma sutununda cekilir: maske merkezi
+   bosaltir, boylece halkalar metinle yarismaz. */
+#fon3b{position:fixed; inset:0; width:100%; height:100%;
+  z-index:0; pointer-events:none;
+  opacity:.85; transition:opacity .6s;
+  -webkit-mask-image:radial-gradient(ellipse 50% 42% at 50% 44%,
+    transparent 0%, transparent 24%, #000 76%);
+  mask-image:radial-gradient(ellipse 50% 42% at 50% 44%,
+    transparent 0%, transparent 24%, #000 76%)}
+body>header, body>main, body>footer{position:relative; z-index:1}
+
+/* "Sade" kip: hareketi azaltma tercihi acikken varsayilan. Derinlik ve
+   katmanlama KALIR -- kapanan sey istem disi harekettir: isaretciyle egilme,
+   paralaks suruklenme, ucarak gelis, arka planin donmesi. Kullanici dilerse
+   basliktan "Tam"a gecirip hepsini acabilir. */
+html[data-3b="sade"] .kart{transition:box-shadow .2s ease}
+html[data-3b="sade"] .kart:hover{box-shadow:var(--golge-yuksek)}
+html[data-3b="sade"] .kart, html[data-3b="sade"] .gosterge div,
+html[data-3b="sade"] .okuma>div, html[data-3b="sade"] header .uzay-kat{
+  transform:translateZ(var(--zk,0px))}
+html[data-3b="sade"] .sekme{transition:color .2s ease}
+html[data-3b="sade"] .gelis{opacity:1; transform:none}
+html[data-3b="sade"] .gorunum.ucus{animation:none}
+
+/* kip anahtari */
+.kip{display:flex; gap:2px; border:1px solid var(--cizgi); border-radius:8px;
+  padding:2px; background:var(--yuzey2)}
+.kip button{appearance:none; cursor:pointer; border:none; background:none;
+  color:var(--murekkep2); font:600 11.5px var(--govde); padding:5px 10px;
+  border-radius:6px; letter-spacing:.01em}
+.kip button[aria-pressed="true"]{background:var(--gun); color:var(--yuzey)}
+.kart>.ic{padding:16px 18px 18px}
+.kart h2{font-size:1.02rem; margin:0 0 3px}
+.kart .altyazi{color:var(--murekkep2); font-size:13.5px; margin:0 0 12px}
+
+/* kahraman: kadran + eğri */
+.sahne{display:grid; grid-template-columns:300px minmax(0,1fr); gap:18px;
+  margin-top:16px; align-items:stretch}
+@media (max-width:900px){
+  .sahne{grid-template-columns:minmax(0,1fr)}
+  /* Serit tek sutuna inince kadran kartin tam genisligine yayiliyordu.
+     24 saatlik bir kadranin okunmasi icin 300 piksel fazlasiyla yeter. */
+  .kadranKart svg.g{max-width:300px}
+}
+
+/* ---------------------------- telefon ---------------------------------
+   Baslik seridideki iki anahtar, dar ekranda metin sutununu 68 piksele
+   kadar eziyordu. Burada serit tek sutuna iner ve olculer kuculur. */
+@media (max-width:640px){
+  .sarma{padding:0 15px}
+  .ust{grid-template-columns:minmax(0,1fr); gap:13px; padding:20px 0 0}
+  .ust>.uzay-kat:last-child{justify-content:flex-start}
+  h1{font-size:clamp(1.45rem,7.6vw,2rem); letter-spacing:-.03em}
+  .ust p{font-size:14.5px; margin-top:9px}
+  .goz{font-size:9.5px; letter-spacing:.12em; margin-bottom:9px}
+  .gosterge{margin-top:17px}
+  .gosterge div{flex:1 1 50%; padding:11px 13px 12px}
+  .gosterge div:nth-child(2n){border-right:none}
+  .gosterge dd{font-size:1.25rem}
+  .sekme{padding:12px 11px; font-size:12.5px}
+  .okuma div{flex:1 1 calc(50% - 1px); padding:10px 12px 12px}
+  .okuma dd{font-size:1.2rem}
+  .kart>.ic{padding:14px 14px 16px}
+  /* 3B sahne: etiket sutunu daralir, pusula metni yer kaplamasin */
+  .sahne3b{height:clamp(320px,56vh,440px)}
+  .dokuEt{font-size:9px; left:9px}
+  .dokuEt::after{display:none}
+  .dokuEt i{display:none}
+  .araclar{flex-wrap:wrap; gap:4px; left:9px; top:9px}
+  .araclar button{padding:5px 8px; font-size:10.5px}
+  .pusula{font-size:9px; right:9px; bottom:9px}
+  .pusula span:last-child{display:none}
+  .ipucu3b{font-size:11px; padding:6px 9px}
+  .kip button, .tema button{padding:5px 9px; font-size:11px}
+}
+.kadranKart{display:flex; flex-direction:column; align-items:center;
+  justify-content:center; padding:16px}
+.kadranKart figcaption{font-size:12.5px; color:var(--murekkep2);
+  text-align:center; margin-top:10px; line-height:1.45}
+
+svg.g{display:block; width:100%; height:auto; touch-action:pan-y}
+.okuma{display:flex; flex-wrap:wrap; gap:1px; background:var(--cizgi);
+  border:1px solid var(--cizgi); border-radius:11px; overflow:hidden}
+.okuma div{flex:1 1 130px; background:var(--yuzey); padding:12px 15px 14px}
+.okuma dt{font:600 9.5px/1 var(--sayi); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--murekkep3)}
+.okuma dd{margin:7px 0 0; font:700 1.45rem/1 var(--sayi);
+  font-variant-numeric:tabular-nums; letter-spacing:-.03em}
+.okuma small{display:block; font:400 11.5px/1.35 var(--govde);
+  color:var(--murekkep2); margin-top:5px}
+.iyi{color:var(--iyi)} .kotu{color:var(--kotu)} .uyar{color:var(--uyari)}
+
+/* seçili gen rozetleri */
+.rozetler{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px;
+  align-items:center}
+.rozet{display:inline-flex; align-items:center; gap:8px; border-radius:8px;
+  padding:5px 7px 5px 10px; font:600 13px var(--sayi);
+  border:1px solid var(--cizgi); background:var(--yuzey)}
+.rozet .cizgi{width:16px; height:3px; border-radius:2px; flex:none}
+.rozet button{appearance:none; background:none; border:none; cursor:pointer;
+  color:var(--murekkep3); font-size:16px; line-height:1; padding:1px 2px}
+.rozet button:hover{color:var(--kotu)}
+.bosNot{color:var(--murekkep3); font-size:13px}
+
+/* okuma kutusu (grafik üstü) */
+.imlec{position:absolute; pointer-events:none; background:var(--yuzey);
+  border:1px solid var(--cizgi); border-radius:8px; box-shadow:var(--golge);
+  padding:7px 10px; font:12.5px/1.5 var(--sayi); white-space:nowrap; z-index:10}
+.imlec[hidden]{display:none}
+.imlec b{font-weight:700} .imlec .ct{color:var(--murekkep3); font-size:11px;
+  letter-spacing:.08em; text-transform:uppercase; display:block; margin-bottom:3px}
+.sarmaG{position:relative}
+
+.efsane{display:flex; flex-wrap:wrap; gap:7px 16px; font-size:12.5px;
+  color:var(--murekkep2); margin-top:11px; align-items:center}
+.efsane i{width:20px; height:3px; border-radius:2px; display:inline-block;
+  vertical-align:middle; margin-right:6px}
+.efsane .kutucuk{width:13px; height:13px; border-radius:3px; display:inline-block;
+  vertical-align:-2px; margin-right:6px}
+
+/* ---------- gen anahtarları (V(t)) ---------- */
+.anahtarIzgara{display:grid; gap:8px; margin-top:4px;
+  grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+.anahtar{display:flex; align-items:center; gap:9px; padding:9px 11px;
+  border:1px solid var(--cizgi); border-radius:10px; cursor:pointer;
+  background:var(--yuzey); transition:border-color .12s, background .12s}
+.anahtar:hover{border-color:var(--gun)}
+.anahtar:has(input:not(:checked)){opacity:.5; background:var(--yuzey2)}
+.anahtar input{accent-color:var(--gun); width:16px; height:16px; flex:none; margin:0}
+.anahtar .ad{font:700 13.5px var(--sayi); flex:1; min-width:0;
+  overflow:hidden; text-overflow:ellipsis}
+.anahtar .rol{display:block; font:400 11px var(--govde); color:var(--murekkep3);
+  font-weight:400; margin-top:1px}
+.isaret{font:700 11px var(--sayi); flex:none; border-radius:5px; padding:3px 5px;
+  letter-spacing:-.02em}
+.arti{background:var(--gun-dolgu); color:var(--gun)}
+.eksi{background:var(--gece-dolgu); color:var(--gece)}
+
+/* ---------- kutular ---------- */
+.kutu{border:1px solid var(--cizgi); border-left:3px solid var(--gun);
+  background:var(--yuzey); border-radius:0 11px 11px 0; padding:14px 16px;
+  margin:16px 0 0; font-size:14px; box-shadow:var(--golge)}
+.kutu.kritik{border-left-color:var(--kotu)}
+.kutu .k{display:block; font:700 9.5px var(--sayi); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--gun); margin-bottom:7px}
+.kutu.kritik .k{color:var(--kotu)}
+.kutu p{margin:0 0 9px} .kutu p:last-child{margin:0}
+.kutu .satirici{appearance:none; background:none; border:none; cursor:pointer;
+  color:var(--gun); font:inherit; text-decoration:underline; padding:0}
+
+/* ---------- tablolar ---------- */
+.kaydir{overflow-x:auto; margin:14px 0 0;
+  border:1px solid var(--cizgi); border-radius:11px}
+table{border-collapse:collapse; width:100%; font-size:13.5px}
+th,td{padding:9px 12px; text-align:left; border-bottom:1px solid var(--cizgi)}
+tbody tr:last-child td{border-bottom:none}
+th{font:600 9.5px var(--sayi); letter-spacing:.11em; text-transform:uppercase;
+  color:var(--murekkep3); white-space:nowrap; background:var(--yuzey2)}
+td.s,th.s{text-align:right; font-family:var(--sayi);
+  font-variant-numeric:tabular-nums; white-space:nowrap}
+tbody tr:hover{background:var(--yuzey2)}
+tr.vurgu td{background:var(--gun-dolgu)}
+tr.tiklanir{cursor:pointer}
+
+/* ---------- iskelet ---------- */
+.iskelet{border-radius:11px; background:linear-gradient(90deg,
+  var(--yuzey2) 25%, var(--cizgi) 37%, var(--yuzey2) 63%);
+  background-size:400% 100%}
+@media (prefers-reduced-motion:no-preference){
+  .iskelet{animation:kay 1.5s ease-in-out infinite}
+  @keyframes kay{0%{background-position:100% 0}100%{background-position:0 0}}
+}
+.yukSahne{display:grid; grid-template-columns:300px minmax(0,1fr); gap:18px;
+  margin-top:16px}
+@media (max-width:900px){ .yukSahne{grid-template-columns:minmax(0,1fr)} }
+
+/* ---------- çizim animasyonu ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .ciz{stroke-dasharray:var(--uz); stroke-dashoffset:var(--uz);
+    animation:cizil .85s cubic-bezier(.33,.9,.4,1) forwards}
+  @keyframes cizil{to{stroke-dashoffset:0}}
+  .kol{transform-origin:var(--mx) var(--my);
+    animation:supur .75s cubic-bezier(.3,1.1,.4,1) forwards}
+  @keyframes supur{from{transform:rotate(-90deg); opacity:0}
+    to{transform:rotate(0deg); opacity:1}}
+  .bel{animation:belir .5s ease-out .2s both}
+  @keyframes belir{from{opacity:0} to{opacity:1}}
+}
+/* ---------- 3B faz bulutu ---------- */
+.sahne3b{position:relative; border-radius:12px; overflow:hidden;
+  border:1px solid var(--cizgi); background:
+    radial-gradient(120% 90% at 50% 0%, var(--gun-dolgu) 0%, transparent 55%),
+    radial-gradient(120% 90% at 50% 100%, var(--gece-dolgu) 0%, transparent 55%),
+    var(--yuzey);
+  box-shadow:var(--golge); height:clamp(380px,62vh,620px); touch-action:none;
+  cursor:grab}
+.sahne3b:active{cursor:grabbing}
+.sahne3b:focus-visible{outline:2px solid var(--gun); outline-offset:3px}
+/* klavye ipucu yalnizca sahne odaklandiginda gorunur */
+.sahne3b .klavyeIpucu{position:absolute; left:50%; bottom:13px;
+  transform:translateX(-50%); pointer-events:none; opacity:0;
+  transition:opacity .25s; background:var(--yuzey); border:1px solid var(--gun);
+  border-radius:7px; padding:5px 11px; font:600 10.5px var(--sayi);
+  letter-spacing:.07em; color:var(--murekkep2); white-space:nowrap}
+.sahne3b:focus-visible .klavyeIpucu{opacity:1}
+
+/* Yuksek kontrast (Windows) kipinde derinlik susleri geri cekilir, cizgiler
+   sistem renklerine birakilir. */
+@media (forced-colors: active){
+  .kart{box-shadow:none; border:1px solid CanvasText; transform:none !important}
+  #fon3b{display:none}
+  .sekme[aria-current="page"]{border-bottom-color:Highlight}
+  .kip button[aria-pressed="true"], .tema button[aria-pressed="true"]{
+    background:Highlight; color:HighlightText; forced-color-adjust:none}
+  .dokuEt{text-shadow:none}
+}
+.sahne3b canvas{display:block; width:100%; height:100%}
+.dokuEt{position:absolute; left:14px; pointer-events:none; white-space:nowrap;
+  font:600 11px/1 var(--sayi); letter-spacing:.03em; color:var(--murekkep2);
+  transform:translateY(-50%); text-shadow:0 1px 3px var(--yuzey)}
+.dokuEt b{color:var(--murekkep); font-weight:700}
+.dokuEt::after{content:""; position:absolute; left:calc(100% + 7px); top:50%;
+  width:var(--kil,40px); height:1px; background:var(--cizgi)}
+.dokuEt i{font-style:normal; color:var(--murekkep3); font-weight:400}
+.ipucu3b{position:absolute; pointer-events:none; z-index:6;
+  background:var(--yuzey); border:1px solid var(--cizgi); border-radius:9px;
+  box-shadow:var(--golge); padding:8px 11px; font:12.5px/1.55 var(--sayi);
+  white-space:nowrap}
+.ipucu3b[hidden]{display:none}
+.ipucu3b b{font-weight:700; font-size:13.5px}
+.ipucu3b .ct{display:block; color:var(--murekkep3); font-size:10.5px;
+  letter-spacing:.09em; text-transform:uppercase; margin-top:3px}
+.pusula{position:absolute; right:14px; bottom:13px; pointer-events:none;
+  font:600 10.5px/1.7 var(--sayi); letter-spacing:.09em; text-align:right;
+  color:var(--murekkep3)}
+.pusula span{display:block}
+.pusula .g{color:var(--gun)} .pusula .n{color:var(--gece)}
+.araclar{position:absolute; left:14px; top:13px; display:flex; gap:6px; z-index:5}
+.araclar button{appearance:none; cursor:pointer; border:1px solid var(--cizgi);
+  background:var(--yuzey); color:var(--murekkep2); border-radius:7px;
+  padding:6px 11px; font:600 11.5px var(--govde)}
+.araclar button:hover{border-color:var(--gun); color:var(--gun)}
+.araclar button[aria-pressed="true"]{background:var(--gun);
+  border-color:var(--gun); color:var(--yuzey)}
+.yukNot{position:absolute; inset:0; display:flex; align-items:center;
+  justify-content:center; color:var(--murekkep2); font-size:14px}
+
+footer{border-top:1px solid var(--cizgi); margin-top:44px; padding:22px 0 46px;
+  font-size:12.5px; color:var(--murekkep3); line-height:1.65}
+footer a{color:var(--murekkep2)}
+</style>
+</head>
+<body class="uzay">
+<canvas id="fon3b" aria-hidden="true"></canvas>
+<div class="ufuk"></div>
+
+<header>
+  <div class="sarma">
+    <div class="ust">
+      <div class="uzay-kat" style="--kz:34px">
+        <span class="goz">TÜBİTAK 2204-A · Biyoloji · Açık veri</span>
+        <h1>Bir gen günün hangi saatinde <em>açılır?</em></h1>
+        <p>Farenin on iki organında 21 bin genin 24 saatlik ritmi ölçüldü.
+        Bir gen ve doku seçin; kosinör eğrisini ve tepe saatini hesaplatın.
+        Kemoterapi ilaçları için doku hassasiyet eğrisini kendiniz kurun.</p>
+      </div>
+      <div class="uzay-kat" style="--kz:48px; display:flex; gap:8px;
+           flex-wrap:wrap; justify-content:flex-end">
+      <div class="kip" role="group" aria-label="Derinlik">
+        <button data-kip="tam">3B tam</button>
+        <button data-kip="sade">Sade</button>
+      </div>
+      <div class="tema" role="group" aria-label="Renk teması">
+        <button data-tema="light" aria-pressed="false">Açık</button>
+        <button data-tema="auto" aria-pressed="true">Oto</button>
+        <button data-tema="dark" aria-pressed="false">Koyu</button>
+      </div>
+      </div>
+    </div>
+    <dl class="gosterge uzay-kat" style="--kz:14px">
+      <div><dt>Gen</dt><dd id="k-gen">—</dd><small>fare transkriptomu</small></div>
+      <div><dt>Doku</dt><dd>12</dd><small>organ</small></div>
+      <div><dt>Örnekleme</dt><dd>2 sa</dd><small>48 saat boyunca</small></div>
+      <div><dt>İlaç</dt><dd>18</dd><small>88 hedef ve metabolizma geni</small></div>
+      <div><dt>Kanser</dt><dd>11</dd><small>6 145 insan doku örneği</small></div>
+    </dl>
+  </div>
+</header>
+
+<nav><div class="sarma"><div class="sekmeler" role="tablist">
+  <button class="sekme" data-g="bulut" role="tab">3B faz bulutu</button>
+  <button class="sekme" data-g="ritim" role="tab">Ritim kâşifi</button>
+  <button class="sekme" data-g="vt" role="tab">V(t) hesaplayıcı</button>
+  <button class="sekme" data-g="tumor" role="tab">Tümörde saat</button>
+  <button class="sekme" data-g="zenginlesme" role="tab">Zenginleşme</button>
+  <button class="sekme" data-g="nasil" role="tab">Nasıl çalışır</button>
+</div></div></nav>
+
+<main class="sarma">
+
+  <div id="yukleniyor">
+    <div class="cubuk" aria-hidden="true">
+      <div class="iskelet" style="height:38px;width:190px"></div>
+      <div class="iskelet" style="height:38px;width:300px"></div>
+    </div>
+    <div class="yukSahne" aria-hidden="true">
+      <div class="iskelet" style="height:316px"></div>
+      <div><div class="iskelet" style="height:92px;margin-bottom:18px"></div>
+        <div class="iskelet" style="height:206px"></div></div>
+    </div>
+    <p class="gizli" role="status">Veri yükleniyor.</p>
+  </div>
+
+  <!-- ================================================ 3B BULUT -->
+  <section class="gorunum" id="g-bulut" hidden>
+    <dl class="okuma" id="b-okuma" style="margin-top:18px"></dl>
+    <div class="sahne3b" id="b-sahne" style="margin-top:18px"
+         tabindex="0" role="application"
+         aria-describedby="b-klavye"
+         aria-label="Üç boyutlu faz bulutu. Ritmik gen-doku kayıtları:
+           açı akrofaz, yarıçap genlik, yükseklik doku. Ok tuşlarıyla
+           döndürün, artı ve eksi ile yakınlaşın, Home ile çerçeveye sığdırın.
+           Aynı sayılar Ritim kâşifi sekmesinde tablo olarak da vardır.">
+      <div class="araclar">
+        <button id="b-panel" aria-pressed="false">Yalnız ilaç paneli</button>
+        <button id="b-don" aria-pressed="true">Döndürmeyi durdur</button>
+        <button id="b-yak" aria-label="Yakınlaştır">+</button>
+        <button id="b-uzak" aria-label="Uzaklaştır">−</button>
+        <button id="b-sigdir">Sığdır</button>
+      </div>
+      <div class="pusula">
+        <span class="g">CT 6 · GÜNDÜZ ORTASI</span>
+        <span class="n">CT 18 · GECE ORTASI</span>
+        <span>SÜRÜKLE: döndür · CTRL+TEKERLEK: yakınlaş</span>
+      </div>
+      <div class="ipucu3b" id="b-ipucu" hidden></div>
+      <div class="klavyeIpucu">OK TUŞLARI DÖNDÜRÜR · + − YAKINLAŞIR · HOME SIĞDIRIR</div>
+      <div class="yukNot" id="b-yuk">Üç boyutlu sahne hazırlanıyor…</div>
+      <p id="b-klavye" class="gizli">Ok tuşları sahneyi döndürür. Artı ve eksi
+      yakınlaştırır. Home çerçeveye sığdırır. Boşluk dönmeyi durdurur.</p>
+    </div>
+    <div class="kart" style="margin-top:18px"><div class="ic">
+      <h2>Bu bulut neyi gösteriyor?</h2>
+      <p class="altyazi" style="margin-bottom:10px">Her nokta bir gen–doku
+      çiftidir; yalnızca ritmik olanlar (q &lt; 0,05) çizilmiştir.</p>
+      <div class="kaydir"><table><thead><tr>
+        <th>Boyut</th><th>Ne taşıyor</th><th>Nasıl okunur</th>
+      </tr></thead><tbody>
+        <tr><td><strong>Açı</strong></td><td>Akrofaz (tepe saati)</td>
+          <td>Saat yönünde CT 0 → 24. Tepeden başlar.</td></tr>
+        <tr><td><strong>Yarıçap</strong></td><td>Genlik</td>
+          <td>Merkezden uzaklaştıkça ritim güçlenir.</td></tr>
+        <tr><td><strong>Yükseklik</strong></td><td>Doku</td>
+          <td>On iki organ, alttan üste.</td></tr>
+        <tr><td><strong>Renk</strong></td><td>Fazın gece–gündüz ekseni</td>
+          <td>Kehribar: gündüz tepesi. Çivit: gece tepesi.</td></tr>
+      </tbody></table></div>
+      <p style="margin:14px 0 0;color:var(--murekkep2);font-size:14px;max-width:76ch">
+      Noktalar gelişigüzel dağılmaz: her doku diskinde iki yoğunluk görürsünüz.
+      Transkriptomun <strong style="color:var(--murekkep)">iki yoğun saati</strong>
+      vardır — genlerin çoğu ya öznel şafakta ya da öznel akşamda tepe yapar.
+      Bir noktaya tıklayın: o gen Ritim kâşifine eklenir.</p>
+    </div></div>
+  </section>
+
+  <!-- ================================================ RİTİM -->
+  <section class="gorunum" id="g-ritim" hidden>
+    <div class="cubuk">
+      <label class="alan"><span>Doku</span><select id="r-doku"></select></label>
+      <div class="alan arama">
+        <span><label for="r-ara">Gen ara</label></span>
+        <input type="text" id="r-ara" placeholder="Dbp, Arntl, Dpyd…"
+          autocomplete="off" spellcheck="false" role="combobox"
+          aria-expanded="false" aria-controls="r-oneri" aria-autocomplete="list">
+        <div class="oneri" id="r-oneri" role="listbox" hidden></div>
+      </div>
+    </div>
+    <div class="turlar" id="r-turlar" role="group"
+      aria-label="Hazır karşılaştırmalar"></div>
+    <p class="turNot" id="r-turNot"></p>
+
+    <div class="sahne">
+      <figure class="kart kadranKart" style="margin:0">
+        <svg class="g" id="r-kadran" viewBox="0 0 260 260" role="img"
+          aria-label="Seçili genlerin akrofazları 24 saatlik kadran üzerinde"></svg>
+        <figcaption>Akrofaz kadranı. İbrenin uzunluğu genliği,
+        yönü tepe saatini gösterir.</figcaption>
+      </figure>
+      <div>
+        <dl class="okuma" id="r-okuma"></dl>
+        <div class="kart" style="margin-top:18px"><div class="ic sarmaG">
+          <svg class="g" id="r-grafik" viewBox="0 0 740 300" role="img"
+            aria-label="Seçili genlerin 24 saatlik ifade eğrisi"></svg>
+          <div class="imlec" id="r-imlec" hidden></div>
+          <div class="efsane">
+            <span><i class="kutucuk" style="background:var(--gece-dolgu);
+              border:1px solid var(--cizgi)"></i>Öznel gece (CT 12–24)</span>
+            <span>Daire: ölçüm · Çizgi: kosinör uyumu · Kesik: akrofaz</span>
+          </div>
+        </div></div>
+        <div id="r-tablo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================ V(t) -->
+  <section class="gorunum" id="g-vt" hidden>
+    <div class="cubuk">
+      <label class="alan"><span>İlaç</span><select id="v-ilac"></select></label>
+      <label class="alan"><span>Doku</span><select id="v-doku"></select></label>
+    </div>
+
+    <div class="sahne">
+      <figure class="kart kadranKart" style="margin:0">
+        <svg class="g" id="v-kadran" viewBox="0 0 260 260" role="img"
+          aria-label="En güvenli ve en riskli saat kadran üzerinde"></svg>
+        <figcaption id="v-kadranNot">En düşük hassasiyet saati.</figcaption>
+      </figure>
+      <div>
+        <dl class="okuma" id="v-okuma"></dl>
+        <div class="kart" style="margin-top:18px"><div class="ic sarmaG">
+          <svg class="g" id="v-grafik" viewBox="0 0 740 290" role="img"
+            aria-label="Doku hassasiyet eğrisi V(t)"></svg>
+          <div class="imlec" id="v-imlec" hidden></div>
+          <div class="efsane" id="v-efsane"></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="kart" style="margin-top:18px"><div class="ic">
+      <h2>Hesaba katılan genler</h2>
+      <p class="altyazi">Bir geni kapatın: eğrinin ne kadarının ona bağlı
+      olduğunu hayalet çizgi gösterir.</p>
+      <div class="anahtarIzgara" id="v-genler"></div>
+    </div></div>
+    <div id="v-uyari"></div>
+  </section>
+
+  <!-- ================================================ TÜMÖR -->
+  <section class="gorunum" id="g-tumor" hidden>
+    <dl class="okuma" id="t-okuma" style="margin-top:18px"></dl>
+    <div class="kart" style="margin-top:18px"><div class="ic">
+      <h2>Tümörde saat bozulması</h2>
+      <p class="altyazi">ΔCCD, tümördeki saat eş-ifade örüntüsünün normal
+      dokuya göre referanstan ne kadar uzaklaştığıdır. Satıra tıklayın.</p>
+      <svg class="g" id="t-grafik" viewBox="0 0 740 300" role="img"
+        aria-label="On bir kanser türünde ΔCCD"></svg>
+      <div id="t-tablo"></div>
+    </div></div>
+    <div id="t-detay"></div>
+  </section>
+
+  <!-- ================================================ ZENGİNLEŞME -->
+  <section class="gorunum" id="g-zenginlesme" hidden>
+    <dl class="okuma" id="z-okuma" style="margin-top:18px"></dl>
+    <div class="kart" style="margin-top:18px"><div class="ic">
+      <h2>İlaç genleri daha sık ritmik mi?</h2>
+      <p class="altyazi">Her dokuda panel genlerinin ritmik olma oranı genom
+      geneliyle karşılaştırılır. İskelet kası iç kontroldür.</p>
+      <svg class="g" id="z-grafik" viewBox="0 0 740 370" role="img"
+        aria-label="On iki dokuda ritmiklik oranları"></svg>
+      <div class="efsane">
+        <span><i style="background:var(--gun)"></i>İlaç paneli</span>
+        <span><i style="background:var(--murekkep3)"></i>Genom geneli</span>
+      </div>
+      <div id="z-tablo"></div>
+    </div></div>
+  </section>
+
+  <!-- ================================================ NASIL -->
+  <section class="gorunum" id="g-nasil" hidden>
+    <div class="kart" style="margin-top:18px"><div class="ic">
+      <h2>Kosinör regresyonu</h2>
+      <p class="altyazi">Her gen için 24 saatlik bir kosinüs eğrisi uydurulur.</p>
+      <p class="form">y(t) = M + A · cos(2π(t − φ) / 24)</p>
+      <p>M mesör (ortalama düzey), A genlik, φ akrofaz (tepe saati). Doğrusal
+      hale getirmek için cos(a−b) açılımı kullanılır; böylece sıradan en küçük
+      kareler yeter. Tepe/dip kat farkı 2<sup>2A</sup>. Anlamlılık F testiyle,
+      çoklu test düzeltmesi Benjamini–Hochberg ile (q &lt; 0,05).</p>
+      <p><strong>Bu sayfadaki eğri yeniden hesaplanmaz; üç sayıdan çizilir.</strong>
+      Kosinör modelinin tamamı o üç sayıdır. Ölçüm noktaları ayrıca gösterilir
+      ki uyumu kendiniz görebilesiniz.</p>
+
+      <h2 style="margin-top:26px">V(t) hassasiyet skoru</h2>
+      <p class="altyazi">Bir ilacın o dokudaki ritmik genleri rollerine göre
+      ±1 ağırlıkla toplanır.</p>
+      <p class="form">V(t) = ortalama<sub>g</sub> [ w<sub>g</sub> · A<sub>g</sub>
+        · cos(2π(t − φ<sub>g</sub>) / 24) ]</p>
+      <p>Etkiyi artıran roller (hedef, aktivasyon, alım, kofaktör) w = +1;
+      azaltan roller (inaktivasyon, atılım, detoks, DNA onarımı) w = −1 alır.
+      V(t)'nin en düşük olduğu saat, normal dokunun en az hassas olduğu saattir.
+      Güvenli pencere, V(t) ≤ minimum + 0,10 log₂ aralığıdır.</p>
+
+      <h2 style="margin-top:26px">CT'den insan saatine</h2>
+      <p>Fare gecesi insan gündüzüne denk gelir. Dönüşüm
+      <code>insan saati = (CT − 5) mod 24</code>. Bu varsayım, ölüm saati
+      kayıtlı insan beyin dokusu verisiyle sınandı: 12 fare dokusunun tamamı
+      için en iyi uyan kayma 4,75–7,00 saat (ortanca 5,88), yani varsayımdan
+      sapma 0,88 saat. Gen düzeyinde saçılma ±2,5 saattir.</p>
+
+      <h2 style="margin-top:26px">ΔCCD</h2>
+      <p>Tümör örneklerinin toplanma saati bilinmediği için tümörde ritim
+      ölçülemez. Onun yerine 12 saat geninin eş-ifade örüntüsüne — 12×12
+      korelasyon matrisinin alt üçgenindeki 66 değere — bakılır. CCD, bu
+      örüntünün fareden kurulan referanstan Öklid uzaklığıdır;
+      ΔCCD = CCD(tümör) − CCD(normal). Anlamlılık 1000 permütasyonla,
+      (b+1)/(m+1) düzeltmesiyle hesaplanır.</p>
+
+      <div class="kutu kritik"><span class="k">Ne işe yaramaz</span>
+      <p>Bu araç <strong>tıbbi tavsiye vermez</strong> ve klinik kullanıma
+      yönelik değildir. Ürettiği saatler bir hipotez listesidir: hangi
+      ilaç–doku çiftinin deneysel olarak sınanmaya değer olduğunu gösterir.
+      Kemoterapi zamanlaması yalnızca hekim kararıyla değişir.</p>
+      <p>Çalışmanın kendi negatif kontrolü, V(t) öngörülerinin ilaca özgü
+      bilgi taşımadığını göstermiştir; bu uyarı her hesabın yanında
+      tekrarlanır.</p></div>
+
+      <h2 style="margin-top:26px">Veri kaynakları</h2>
+      <div class="kaydir"><table><thead><tr>
+        <th>Kaynak</th><th>İçerik</th><th class="s">Örnek</th></tr></thead><tbody>
+        <tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE54650">GEO GSE54650</a></td>
+          <td>Fare 12 organ sirkadiyen atlası, 2 saat aralıkla 48 saat</td>
+          <td class="s">288</td></tr>
+        <tr><td><a href="https://xenabrowser.net/">TCGA / UCSC Xena</a></td>
+          <td>11 kanser türü, tümör ve bitişik normal doku</td>
+          <td class="s">6 145</td></tr>
+        <tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71620">GEO GSE71620</a></td>
+          <td>İnsan prefrontal korteksi, ölüm saati kayıtlı</td>
+          <td class="s">292</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:14px;color:var(--murekkep2);font-size:13.5px">
+      Gen sembolleri HGNC, ilaç–gen ilişkileri DGIdb ile bağımsız
+      doğrulanmıştır. Tüm analiz kodu tek komutla yeniden çalıştırılabilir.</p>
+    </div></div>
+  </section>
+</main>
+
+<footer><div class="sarma">
+  Fare atlası: Zhang ve ark. 2014, <em>PNAS</em> 111:16219 ·
+  ΔCCD yöntemi: Shilts, Chen &amp; Hughey 2018, <em>PeerJ</em> 6:e4327 ·
+  İnsan korteksi: Chen ve ark. 2016, <em>PNAS</em> 113:206.<br>
+  Tüm sayılar halka açık verilerden hesaplanmıştır. <strong>Tıbbi tavsiye
+  değildir.</strong>
+</div></footer>
+
+<style>
+.form{font-family:var(--sayi); background:var(--yuzey2); padding:12px 14px;
+  border-radius:9px; font-size:13.5px; margin:0 0 12px; overflow-x:auto}
+#g-nasil p{max-width:68ch; color:var(--murekkep2)}
+#g-nasil p strong{color:var(--murekkep)}
+#g-nasil code{font:13px var(--sayi); background:var(--yuzey2);
+  padding:.12em .4em; border-radius:4px}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+/* ---------------------------------------------------------------- sabitler */
+const SERI = ["var(--gun)","var(--s2)","var(--s3)"];   /* CVD doğrulanmış 3'lü */
+const AZAMI = 3;
+const IZGARA = []; for(let t=0;t<24;t+=0.25) IZGARA.push(t);
+const S = { meta:null, seri:null, doku:{}, genler:["Dbp","Arntl"],
+            kapali:new Set(), tur:null, kohort:null };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const n2 = (x,d=2) => (x==null||!isFinite(x)) ? "—" : x.toFixed(d).replace(".",",");
+const insan = ct => { const h=((ct-5)%24+24)%24;
+  return String(Math.floor(h)).padStart(2,"0")+":"+
+         String(Math.round(h%1*60)).padStart(2,"0"); };
+const qYazi = q => q==null ? "—" : q<0.0001 ? "< 0,0001" : n2(q,4);
+const kisil = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ------------------------------------------------------------------- tema */
+function temaKur(v){
+  try{ localStorage.setItem("krono-tema", v); }catch(e){}
+  if(v === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", v);
+  for(const b of document.querySelectorAll(".tema button"))
+    b.setAttribute("aria-pressed", String(b.dataset.tema === v));
+}
+(function(){ let v="auto"; try{ v = localStorage.getItem("krono-tema")||"auto"; }
+  catch(e){} temaKur(v); })();
+
+/* ------------------------------------------------------- çizim yardımcıları */
+const yol = p => p.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+const uzunluk = p => { let u=0; for(let i=1;i<p.length;i++)
+  u += Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1]); return u; };
+
+function zamanEkseni(X0,X1,Y0,Y1,enAz,enCok,birim){
+  let s = `<rect x="${X0+(X1-X0)/2}" y="${Y0}" width="${(X1-X0)/2}"
+    height="${Y1-Y0}" fill="var(--gece-dolgu)"/>`;
+  for(let t=0;t<=24;t+=4){
+    const x = X0+(X1-X0)*t/24;
+    s += `<line x1="${x}" y1="${Y0}" x2="${x}" y2="${Y1}" stroke="var(--cizgi)"/>
+      <text x="${x}" y="${Y1+17}" text-anchor="middle" font-size="11"
+      fill="var(--murekkep3)" font-family="var(--sayi)">${t}</text>`;
+  }
+  const adim = (enCok-enAz)/4;
+  for(let i=0;i<=4;i++){
+    const v = enAz+adim*i, y = Y1-(Y1-Y0)*i/4;
+    s += `<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}" stroke="var(--cizgi)"
+      stroke-dasharray="${i?'2 5':'0'}"/>
+      <text x="${X0-8}" y="${y+4}" text-anchor="end" font-size="11"
+      fill="var(--murekkep3)" font-family="var(--sayi)">${n2(v,adim<0.1?2:1)}</text>`;
+  }
+  s += `<text x="${(X0+X1)/2}" y="${Y1+37}" text-anchor="middle" font-size="11.5"
+    fill="var(--murekkep2)">Sirkadiyen zaman CT (saat)</text>
+    <text transform="translate(13,${(Y0+Y1)/2}) rotate(-90)" text-anchor="middle"
+    font-size="11.5" fill="var(--murekkep2)">${birim}</text>`;
+  return s;
+}
+
+/* --------------------------------------------------- 24 saatlik kadran ---- */
+function kadran(ibreler, ortaUst, ortaAlt){
+  const CX=130, CY=132, R=96, IC=30;
+  const aci = ct => (ct/24)*2*Math.PI - Math.PI/2;
+  const nok = (ct,r) => [CX+r*Math.cos(aci(ct)), CY+r*Math.sin(aci(ct))];
+  const yay = (a,b,r) => {
+    const [x1,y1]=nok(a,r), [x2,y2]=nok(b,r);
+    return `M ${CX} ${CY} L ${x1} ${y1} A ${r} ${r} 0 ${(b-a)>12?1:0} 1 ${x2} ${y2} Z`;
+  };
+  let s = `<path d="${yay(0,12,R)}" fill="var(--gun-dolgu)"/>
+    <path d="${yay(12,24,R)}" fill="var(--gece-dolgu)"/>
+    <circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="var(--cizgi)"/>`;
+  for(let t=0;t<24;t++){
+    const buyuk = t%6===0;
+    const [x1,y1]=nok(t,R-(buyuk?10:5)), [x2,y2]=nok(t,R);
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"
+      stroke="var(--${buyuk?'murekkep3':'cizgi'})" stroke-width="${buyuk?1.4:1}"/>`;
+    if(buyuk){ const [tx,ty]=nok(t,R+15);
+      s += `<text x="${tx}" y="${ty+4}" text-anchor="middle" font-size="11.5"
+        font-family="var(--sayi)" font-weight="500"
+        fill="var(--murekkep3)">${t}</text>`; }
+  }
+  const [gx,gy] = nok(3,R-26), [nx,ny] = nok(15,R-26);
+  s += `<text x="${gx}" y="${gy}" text-anchor="middle" font-size="9"
+    font-family="var(--sayi)" letter-spacing="1.4"
+    fill="var(--gun)" opacity=".75">GÜNDÜZ</text>
+    <text x="${nx}" y="${ny}" text-anchor="middle" font-size="9"
+    font-family="var(--sayi)" letter-spacing="1.4"
+    fill="var(--gece)" opacity=".8">GECE</text>`;
+
+  const enBuyuk = Math.max(...ibreler.map(i=>i.uz||0), 1e-9);
+  ibreler.forEach((ib,k)=>{
+    const r = IC + (R-IC-16) * Math.min(1, (ib.uz||0)/enBuyuk);
+    const [x,y] = nok(ib.ct, r);
+    const sinif = kisil ? "" : ` class="kol" style="--mx:${CX}px;--my:${CY}px;
+      animation-delay:${k*0.09}s"`;
+    s += `<g${sinif}>
+      <line x1="${CX}" y1="${CY}" x2="${x}" y2="${y}" stroke="${ib.renk}"
+        stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="${x}" cy="${y}" r="5.5" fill="${ib.renk}"
+        stroke="var(--yuzey)" stroke-width="2"/></g>`;
+  });
+  s += `<circle cx="${CX}" cy="${CY}" r="${IC}" fill="var(--yuzey)"
+      stroke="var(--cizgi)"/>
+    <text x="${CX}" y="${CY-2}" text-anchor="middle" font-size="15"
+      font-weight="700" font-family="var(--sayi)"
+      fill="var(--murekkep)">${esc(ortaUst)}</text>
+    <text x="${CX}" y="${CY+12}" text-anchor="middle" font-size="9"
+      font-family="var(--sayi)" letter-spacing=".9"
+      fill="var(--murekkep3)">${esc(ortaAlt)}</text>`;
+  return s;
+}
+
+/* ================================================== RİTİM KÂŞİFİ ========= */
+async function dokuVer(kod){
+  if(S.doku[kod]) return S.doku[kod];
+  const r = await fetch("veri/doku_"+kod+".json");
+  if(!r.ok) throw new Error("Doku verisi yüklenemedi");
+  const ham = await r.json(), m = new Map();
+  for(const [gi,mes,gen,akr,q,kat] of ham)
+    m.set(S.meta.genler[gi], {mesor:mes, genlik:gen, akrofaz:akr, q, kat});
+  return (S.doku[kod] = m);
+}
+
+async function ritimCiz(){
+  const kod = $("#r-doku").value;
+  let m;
+  try{ m = await dokuVer(kod); }
+  catch(e){
+    $("#r-okuma").innerHTML = `<div><dt>Hata</dt>
+      <dd class="kotu" style="font-size:1rem">Yüklenemedi</dd>
+      <small>${esc(e.message)}. Sayfayı yenileyin.</small></div>`; return; }
+
+  const sec = S.genler.map((g,i)=>({ad:g, p:m.get(g), renk:SERI[i%3]}))
+                      .filter(x=>x.p);
+  if(!sec.length){
+    $("#r-okuma").innerHTML = `<div><dt>Seçim yok</dt>
+      <dd style="font-size:1rem">Gen arayın</dd>
+      <small>Yukarıdaki kutudan bir gen seçin ya da hazır bir
+      karşılaştırmaya tıklayın.</small></div>`;
+    $("#r-kadran").innerHTML = kadran([], "—", "CT");
+    $("#r-grafik").innerHTML = ""; $("#r-tablo").innerHTML = ""; return;
+  }
+
+  const a = sec[0], rit = a.p.q!=null && a.p.q<0.05;
+  $("#r-okuma").innerHTML = `
+    <div><dt>Akrofaz</dt><dd>CT ${n2(a.p.akrofaz)}</dd>
+      <small>insan saatiyle ≈ ${insan(a.p.akrofaz)}</small></div>
+    <div><dt>Tepe / dip</dt><dd>${n2(a.p.kat)}×</dd>
+      <small>genlik ${n2(a.p.genlik,3)} log₂</small></div>
+    <div><dt>q (FDR)</dt><dd class="${rit?'iyi':'kotu'}">${qYazi(a.p.q)}</dd>
+      <small>${rit?"ritmik":"ritmik değil"}</small></div>
+    <div><dt>Mesör</dt><dd>${n2(a.p.mesor)}</dd>
+      <small>ortalama log₂ ifade</small></div>`;
+
+  $("#r-kadran").innerHTML = kadran(
+    sec.map(x=>({ct:x.p.akrofaz, uz:x.p.genlik, renk:x.renk})),
+    "CT "+n2(a.p.akrofaz,1), insan(a.p.akrofaz));
+
+  let enAz=Infinity, enCok=-Infinity;
+  const sd = S.seri[kod];
+  for(const x of sec){
+    enAz = Math.min(enAz, x.p.mesor-x.p.genlik);
+    enCok = Math.max(enCok, x.p.mesor+x.p.genlik);
+    const h = sd && sd.gen[x.ad];
+    if(h) for(const v of h){ if(v==null) continue;
+      enAz=Math.min(enAz,v); enCok=Math.max(enCok,v); }
+  }
+  const pay = (enCok-enAz)*0.12 || 0.5; enAz-=pay; enCok+=pay;
+  const X0=54,X1=716,Y0=18,Y1=250;
+  const px = t => X0+(X1-X0)*t/24;
+  const py = v => Y1-(Y1-Y0)*(v-enAz)/(enCok-enAz);
+
+  let g = zamanEkseni(X0,X1,Y0,Y1,enAz,enCok,"log₂ ifade");
+  sec.forEach((x,k)=>{
+    const pts = IZGARA.concat([24]).map(t =>
+      [px(t), py(x.p.mesor + x.p.genlik*Math.cos(2*Math.PI*(t-x.p.akrofaz)/24))]);
+    const u = uzunluk(pts);
+    g += `<line x1="${px(x.p.akrofaz)}" y1="${Y0}" x2="${px(x.p.akrofaz)}"
+      y2="${Y1}" stroke="${x.renk}" stroke-dasharray="4 5" opacity=".55"/>`;
+    g += `<path d="${yol(pts)}" fill="none" stroke="${x.renk}" stroke-width="2.4"
+      stroke-linejoin="round" ${kisil?"":`class="ciz" style="--uz:${u.toFixed(0)};
+      animation-delay:${k*0.08}s"`}/>`;
+    const h = sd && sd.gen[x.ad];
+    if(h) sd.CT.forEach((t,i)=>{ if(h[i]!=null)
+      g += `<circle cx="${px(t)}" cy="${py(h[i])}" r="3.2" fill="${x.renk}"
+        opacity=".7" ${kisil?"":'class="bel"'}/>`; });
+    g += `<text x="${px(x.p.akrofaz)+6}" y="${Y0+14}" font-size="12"
+      font-weight="700" fill="${x.renk}" font-family="var(--sayi)"
+      ${kisil?"":'class="bel"'}>${esc(x.ad)}</text>`;
+  });
+  $("#r-grafik").innerHTML = g;
+  $("#r-grafik").__oku = { X0, X1, py, sec, enAz, enCok };
+
+  let t = `<div class="kaydir"><table><thead><tr><th>Gen</th>
+    <th class="s">Akrofaz CT</th><th class="s">İnsan saati</th>
+    <th class="s">Tepe/dip</th><th class="s">q</th><th>Sonuç</th>
+    </tr></thead><tbody>`;
+  for(const x of sec){
+    const r = x.p.q!=null && x.p.q<0.05;
+    t += `<tr><td style="font-family:var(--sayi);font-weight:700;
+      color:${x.renk}">${esc(x.ad)}</td>
+      <td class="s">${n2(x.p.akrofaz)}</td><td class="s">${insan(x.p.akrofaz)}</td>
+      <td class="s">${n2(x.p.kat)}×</td><td class="s">${qYazi(x.p.q)}</td>
+      <td class="${r?'iyi':'kotu'}">${r?"ritmik":"ritmik değil"}</td></tr>`;
+  }
+  t += "</tbody></table></div>";
+  if(sec.length===2){
+    let d = Math.abs(sec[0].p.akrofaz-sec[1].p.akrofaz); if(d>12) d = 24-d;
+    t += `<p style="margin:12px 0 0;font-size:13.5px;color:var(--murekkep2)">
+      <strong style="color:var(--murekkep)">Faz farkı: ${n2(d)} saat.</strong>
+      12 saate yakın bir fark, iki genin saatin zıt kollarında olduğunu
+      gösterir.</p>`;
+  }
+  $("#r-tablo").innerHTML = t + rozetler();
+}
+
+function rozetler(){
+  const r = S.genler.map((g,i)=>
+    `<span class="rozet"><i class="cizgi" style="background:${SERI[i%3]}"></i>
+     ${esc(g)}<button data-sil="${esc(g)}"
+     aria-label="${esc(g)} genini çıkar">×</button></span>`).join("");
+  return `<div class="rozetler">${r ||
+    '<span class="bosNot">Gen seçilmedi.</span>'}
+    <span class="bosNot">En çok ${AZAMI} gen karşılaştırılabilir.</span></div>`;
+}
+function genEkle(g){
+  if(S.genler.includes(g)) return;
+  if(S.genler.length >= AZAMI) S.genler.shift();
+  S.genler.push(g); S.tur = null; turlariCiz(); ritimCiz();
+}
+
+/* --------------------------------------------------- hazır karşılaştırmalar */
+const TURLAR = [
+  { ad:"Saatin iki kolu", doku:"Liver", genler:["Arntl","Dbp"],
+    not:"<b>Arntl</b> saatin pozitif kolunda, <b>Dbp</b> onun başlattığı "+
+        "çıktı programında. Geri besleme döngüsü ikisini birbirinin tersine "+
+        "çevirir: akrofazları yaklaşık 12 saat ayrıdır." },
+  { ad:"5-FU'nun beklenen geni", doku:"Liver", genler:["Dpyd","Dpys","Tyms"],
+    not:"5-FU kronoterapisinin ders kitabı gerekçesi <b>Dpyd</b>'nin karaciğer "+
+        "ritmidir. Bizim verimizde Dpyd ritmik değil; öngörü <b>Dpys</b> ve "+
+        "diğer genlerden geliyor. Beklenen bulunamadığında da bildirilir." },
+  { ad:"Kas paradoksu", doku:"Muscle", genler:["Arntl","Nr1d1","Dbp"],
+    not:"İskelet kası iç kontrolümüzdü. Saat genleri burada <b>ritmik</b> ve "+
+        "fazları karaciğerdekiyle neredeyse aynı — ama genlikleri 3–4 kat "+
+        "küçük. Saat çalışıyor, çıktı programı dar." },
+  { ad:"Beyin mi karaciğer mi", doku:"Hypothalamus", genler:["Dbp","Arntl"],
+    not:"Aynı iki gen, merkezi saatin bulunduğu hipotalamusta. Fazları "+
+        "karaciğerdekine çok yakın: çevresel saatler merkeze kilitlidir." }
+];
+function turlariCiz(){
+  $("#r-turlar").innerHTML = TURLAR.map((t,i)=>
+    `<button class="tur" data-tur="${i}"
+     aria-pressed="${S.tur===i}">${esc(t.ad)}</button>`).join("");
+  $("#r-turNot").innerHTML = S.tur==null ? "" : TURLAR[S.tur].not;
+}
+function turUygula(i){
+  const t = TURLAR[i];
+  S.tur = i; S.genler = t.genler.slice(0, AZAMI);
+  $("#r-doku").value = t.doku;
+  turlariCiz(); ritimCiz();
+}
+
+/* ================================================== V(t) ================= */
+const vtGenler = () => S.meta.panel.filter(p =>
+  p.ilac === $("#v-ilac").value && p.doku === $("#v-doku").value &&
+  p.q != null && p.q < 0.05 && p.genlik != null);
+const vtHesap = gs => IZGARA.map(t => gs.reduce((s,g) =>
+  s + g.agirlik*g.genlik*Math.cos(2*Math.PI*(t-g.akrofaz)/24), 0) / gs.length);
+
+function vtCiz(){
+  const ilac = $("#v-ilac").value, doku = $("#v-doku").value;
+  const hepsi = vtGenler(), acik = hepsi.filter(g => !S.kapali.has(g.gen));
+
+  $("#v-genler").innerHTML = hepsi.map(g => `
+    <label class="anahtar">
+      <input type="checkbox" data-gen="${esc(g.gen)}"
+        ${S.kapali.has(g.gen)?"":"checked"}>
+      <span class="isaret ${g.agirlik>0?"arti":"eksi"}">
+        ${g.agirlik>0?"+1":"−1"}</span>
+      <span class="ad">${esc(g.gen)}
+        <span class="rol">${esc(g.rol)} · ${n2(g.kat)}×</span></span>
+    </label>`).join("") ||
+    `<p class="bosNot">Bu ilaç–doku çiftinde ritmik gen yok.</p>`;
+
+  const nk = S.meta.negatif_kontrol.find(x => x.ilac===ilac && x.doku===doku);
+
+  if(acik.length < 3){
+    $("#v-okuma").innerHTML = `<div><dt>Hesaplanamıyor</dt>
+      <dd class="uyar" style="font-size:1rem">En az 3 gen</dd>
+      <small>Şu an ${acik.length} gen açık. Aşağıdan gen geri ekleyin.</small></div>`;
+    $("#v-grafik").innerHTML = ""; $("#v-kadran").innerHTML = kadran([],"—","CT");
+    $("#v-efsane").innerHTML = ""; $("#v-uyari").innerHTML = ""; return;
+  }
+
+  const V = vtHesap(acik);
+  const Vtam = S.kapali.size ? vtHesap(hepsi) : null;
+  let iMin=0, iMax=0;
+  V.forEach((v,i)=>{ if(v<V[iMin]) iMin=i; if(v>V[iMax]) iMax=i; });
+  const dip=V[iMin], tepe=V[iMax], kald=tepe-dip, esik=dip+0.10;
+  const pencere = V.filter(v => v<=esik).length*0.25;
+  const guvenli = IZGARA[iMin], riskli = IZGARA[iMax];
+
+  $("#v-okuma").innerHTML = `
+    <div><dt>En güvenli</dt><dd class="iyi">CT ${n2(guvenli)}</dd>
+      <small>insan ≈ ${insan(guvenli)}</small></div>
+    <div><dt>En riskli</dt><dd class="kotu">CT ${n2(riskli)}</dd>
+      <small>insan ≈ ${insan(riskli)}</small></div>
+    <div><dt>Kaldıraç</dt><dd>${n2(kald,3)}</dd>
+      <small>log₂ · tepe − dip</small></div>
+    <div><dt>Pencere</dt><dd>${n2(pencere,1)} sa</dd>
+      <small>V(t) ≤ dip + 0,10</small></div>
+    <div><dt>Gen</dt><dd>${acik.length}<span style="font-size:.95rem;
+      color:var(--murekkep3)">/${hepsi.length}</span></dd>
+      <small>q &lt; 0,05 olanlar</small></div>`;
+
+  $("#v-kadran").innerHTML = kadran([
+    {ct:guvenli, uz:1, renk:"var(--s3)"},
+    {ct:riskli,  uz:0.6, renk:"var(--kotu)"}
+  ], "CT "+n2(guvenli,1), insan(guvenli));
+  $("#v-kadranNot").innerHTML = `Yeşil ibre en güvenli, kırmızı ibre en riskli
+    saat. ${esc(ilac)} · ${esc(S.meta.dokular.find(d=>d.kod===doku).tr)}`;
+
+  const X0=54,X1=716,Y0=18,Y1=240;
+  const alt = dip-kald*0.2, ust = tepe+kald*0.2;
+  const px = t => X0+(X1-X0)*t/24;
+  const py = v => Y1-(Y1-Y0)*(v-alt)/(ust-alt);
+
+  let g = zamanEkseni(X0,X1,Y0,Y1,alt,ust,"V(t) hassasiyet");
+  let bas = null;
+  IZGARA.forEach((t,i)=>{
+    const ic = V[i] <= esik;
+    if(ic && bas===null) bas = t;
+    if((!ic || i===IZGARA.length-1) && bas!==null){
+      g += `<rect x="${px(bas)}" y="${Y0}" width="${Math.max(px(t+0.25)-px(bas),1)}"
+        height="${Y1-Y0}" fill="var(--s3)" opacity=".14"/>`;
+      bas = null;
+    }
+  });
+  if(Vtam){
+    const hp = IZGARA.concat([24]).map((t,i)=>[px(t), py(i<Vtam.length?Vtam[i]:Vtam[0])]);
+    g += `<path d="${yol(hp)}" fill="none" stroke="var(--murekkep3)"
+      stroke-width="1.8" stroke-dasharray="5 4" opacity=".75"/>`;
+  }
+  const pts = IZGARA.concat([24]).map((t,i)=>[px(t), py(i<V.length?V[i]:V[0])]);
+  g += `<path d="${yol(pts)} L ${px(24)} ${Y1} L ${px(0)} ${Y1} Z"
+    fill="var(--gun)" opacity=".09"/>`;
+  g += `<path d="${yol(pts)}" fill="none" stroke="var(--gun)" stroke-width="2.6"
+    stroke-linejoin="round" ${kisil?"":`class="ciz" style="--uz:${uzunluk(pts).toFixed(0)}"`}/>`;
+  g += `<g ${kisil?"":'class="bel"'}>
+    <circle cx="${px(guvenli)}" cy="${py(dip)}" r="5.5" fill="var(--s3)"
+      stroke="var(--yuzey)" stroke-width="2"/>
+    <text x="${px(guvenli)}" y="${py(dip)+21}" text-anchor="middle" font-size="12"
+      font-weight="700" fill="var(--s3)" font-family="var(--sayi)">CT ${n2(guvenli)}</text>
+    <circle cx="${px(riskli)}" cy="${py(tepe)}" r="5.5" fill="var(--kotu)"
+      stroke="var(--yuzey)" stroke-width="2"/></g>`;
+  $("#v-grafik").innerHTML = g;
+  $("#v-grafik").__oku = { X0, X1, py, V, Vtam };
+
+  $("#v-efsane").innerHTML = `
+    <span><i style="background:var(--gun)"></i>V(t) hassasiyet</span>
+    <span><i class="kutucuk" style="background:var(--s3);opacity:.35"></i>Güvenli pencere</span>
+    ${Vtam?`<span><i style="background:var(--murekkep3)"></i>Hayalet: tüm genlerle</span>`:""}
+    <span><i class="kutucuk" style="background:var(--gece-dolgu);
+      border:1px solid var(--cizgi)"></i>Öznel gece</span>`;
+
+  $("#v-uyari").innerHTML = `
+    <div class="kutu kritik"><span class="k">Bu sayıyı nasıl okumalı</span>
+    <p>Bu çalışmanın kendi negatif kontrolü, V(t) genliğinin <strong>ilaca özgü
+    bilgi taşımadığını</strong> göstermiştir. Aynı dokuda, aynı sayıda ve aynı
+    rol dağılımına sahip <em>rastgele</em> ritmik gen kümeleri benzer
+    büyüklükte eğriler üretir.</p>
+    ${nk?`<p>Bu çift için: gerçek genlik ${n2(nk.gercek,4)}, rastgele kümelerin
+      ortalaması ${n2(nk.sahte,4)} → z = ${n2(nk.z)}, q = ${n2(nk.q,3)}
+      <strong>(anlamlı değil)</strong>.</p>`:""}
+    <p>Yukarıdaki saat bir <strong>bulgu değil, sınanacak bir hipotezdir</strong>.
+    Tıbbi tavsiye değildir.</p></div>
+    ${S.kapali.size?`<div class="kutu"><span class="k">Değiştirilmiş hesap</span>
+    <p>${S.kapali.size} gen çıkarıldı; kesikli hayalet çizgi tüm genlerle
+    hesaplanan özgün eğridir. Bu sayılar artık raporun yayımlanmış değerleriyle
+    aynı değil. <button class="satirici" id="v-sifirla">Tümünü geri aç</button>.</p>
+    </div>`:""}`;
+}
+
+function vtDokular(){
+  const ilac = $("#v-ilac").value, sayac = new Map();
+  for(const p of S.meta.panel)
+    if(p.ilac===ilac && p.q!=null && p.q<0.05)
+      sayac.set(p.doku,(sayac.get(p.doku)||0)+1);
+  const uygun = S.meta.dokular.filter(d => (sayac.get(d.kod)||0) >= 3);
+  const liste = uygun.length ? uygun : S.meta.dokular;
+  $("#v-doku").innerHTML = liste.map(d =>
+    `<option value="${d.kod}">${esc(d.tr)} · ${sayac.get(d.kod)||0} gen</option>`).join("");
+  // Varsayılan doku alfabetik değil, adaylık sıralamasında o ilaç için
+  // en üstteki doku olsun: farmakolojik olarak anlamlı olan.
+  const ust = S.meta.siralama.find(x => x.ilac===ilac &&
+    liste.some(d => d.kod===x.doku));
+  if(ust) $("#v-doku").value = ust.doku;
+}
+
+/* ================================================== TÜMÖR =============== */
+function tumorCiz(){
+  const d = [...S.meta.ccd].sort((a,b)=>b.dccd-a.dccd);
+  const poz = d.filter(x=>x.dccd>0).length, anl = d.filter(x=>x.q<0.05).length;
+  $("#t-okuma").innerHTML = `
+    <div><dt>ΔCCD &gt; 0</dt><dd class="iyi">${poz}/${d.length}</dd>
+      <small>her kanserde bozulma</small></div>
+    <div><dt>q &lt; 0,05</dt><dd>${anl}/${d.length}</dd>
+      <small>anlamlı</small></div>
+    <div><dt>En yüksek</dt><dd>${esc(d[0].kohort)}</dd>
+      <small>ΔCCD = ${n2(d[0].dccd,3)}</small></div>
+    <div><dt>İstisna</dt><dd class="uyar">${esc(d[d.length-1].kohort)}</dd>
+      <small>ΔCCD = ${n2(d[d.length-1].dccd,3)}</small></div>`;
+
+  const X0=58,X1=716,Y0=16,Y1=248, enCok = Math.max(...d.map(x=>x.dccd))*1.14;
+  const bw = (X1-X0)/d.length;
+  let g = `<line x1="${X0}" y1="${Y1}" x2="${X1}" y2="${Y1}" stroke="var(--cizgi)"/>`;
+  for(let i=0;i<=4;i++){
+    const v = enCok*i/4, y = Y1-(Y1-Y0)*i/4;
+    g += `<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}" stroke="var(--cizgi)"
+      stroke-dasharray="${i?'2 5':'0'}"/>
+      <text x="${X0-8}" y="${y+4}" text-anchor="end" font-size="11"
+      fill="var(--murekkep3)" font-family="var(--sayi)">${n2(v,2)}</text>`;
+  }
+  d.forEach((x,i)=>{
+    const h = (Y1-Y0)*x.dccd/enCok, xx = X0+bw*i+bw*0.17, w = bw*0.66;
+    const se = x.kohort===S.kohort;
+    g += `<rect x="${xx}" y="${Y1-h}" width="${w}" height="${Math.max(h,2)}" rx="3"
+      fill="${x.q<0.05?'var(--gun)':'var(--murekkep3)'}" opacity="${se?1:.85}"
+      stroke="${se?'var(--murekkep)':'none'}" stroke-width="1.6"
+      ${kisil?"":`class="bel" style="animation-delay:${i*0.035}s"`}/>
+      <text x="${xx+w/2}" y="${Y1-h-7}" text-anchor="middle" font-size="10.5"
+      fill="var(--murekkep2)" font-family="var(--sayi)">${n2(x.dccd,2)}</text>
+      <text x="${xx+w/2}" y="${Y1+16}" text-anchor="middle" font-size="10.5"
+      fill="var(--murekkep3)" font-family="var(--sayi)"
+      font-weight="${se?700:400}">${esc(x.kohort)}</text>`;
+  });
+  g += `<text transform="translate(14,${(Y0+Y1)/2}) rotate(-90)"
+    text-anchor="middle" font-size="11.5" fill="var(--murekkep2)">ΔCCD</text>
+    <text x="${(X0+X1)/2}" y="${Y1+40}" text-anchor="middle" font-size="11.5"
+    fill="var(--murekkep2)">Kehribar: q &lt; 0,05 · Gri: anlamlı değil</text>`;
+  $("#t-grafik").innerHTML = g;
+
+  $("#t-tablo").innerHTML = `<div class="kaydir"><table><thead><tr>
+    <th>Kohort</th><th>Kanser</th><th class="s">Tümör</th><th class="s">Normal</th>
+    <th class="s">CCD norm.</th><th class="s">CCD tüm.</th><th class="s">ΔCCD</th>
+    <th class="s">q</th></tr></thead><tbody>` + d.map(x=>
+    `<tr class="tiklanir${x.kohort===S.kohort?" vurgu":""}" data-k="${esc(x.kohort)}">
+      <td style="font-family:var(--sayi);font-weight:700">${esc(x.kohort)}</td>
+      <td>${esc(x.tr)}</td><td class="s">${x.n_tumor}</td>
+      <td class="s">${x.n_normal}</td><td class="s">${n2(x.ccd_normal,3)}</td>
+      <td class="s">${n2(x.ccd_tumor,3)}</td>
+      <td class="s" style="font-weight:700">${n2(x.dccd,3)}</td>
+      <td class="s ${x.q<0.05?'iyi':'uyar'}">${qYazi(x.q)}</td></tr>`).join("")
+    + "</tbody></table></div>";
+
+  const x = d.find(y=>y.kohort===S.kohort);
+  $("#t-detay").innerHTML = !x ? "" : `
+    <div class="kart" style="margin-top:18px"><div class="ic">
+      <h2>${esc(x.tr)} <span style="font-family:var(--sayi);
+        color:var(--murekkep3)">${esc(x.kohort)}</span></h2>
+      <dl class="okuma" style="margin-top:12px">
+        <div><dt>Normal CCD</dt><dd>${n2(x.ccd_normal,3)}</dd>
+          <small>${x.doku?esc(x.doku)+" referansına":"fare referansına"} uzaklık</small></div>
+        <div><dt>Tümör CCD</dt><dd>${n2(x.ccd_tumor,3)}</dd>
+          <small>${x.n_tumor} örnek</small></div>
+        <div><dt>Rastgele düzey</dt><dd>${n2(x.rastgele,3)}</dd>
+          <small>saat tamamen çözülse</small></div>
+        <div><dt>Bozulacak pay</dt><dd>${n2(x.pay,3)}</dd>
+          <small>rastgele − normal</small></div>
+      </dl>
+      <p style="margin:14px 0 0;color:var(--murekkep2);font-size:14px;max-width:74ch">
+      Tümör, normalden <strong style="color:var(--murekkep)">${n2(x.dccd,3)}</strong>
+      birim daha uzakta; rastgele düzeye kalan mesafenin
+      <strong style="color:var(--murekkep)">%${n2(100*x.dccd/Math.max(x.pay,.001),0)}</strong>
+      kadarı kapanmış.${x.pay<1.3?" Bu kohortta normal dokunun saati zaten "+
+      "rastgeleye yakın, yani bozulacak fazla yer yok — tavan etkisi.":""}</p>
+    </div></div>`;
+}
+
+/* ================================================== ZENGİNLEŞME ========= */
+function zenginCiz(){
+  const d = [...S.meta.zenginlesme].sort((a,b)=>b.kat-a.kat);
+  const anl = d.filter(x=>x.q<0.05), kas = d.find(x=>x.doku==="Muscle");
+  $("#z-okuma").innerHTML = `
+    <div><dt>Anlamlı doku</dt><dd class="iyi">${anl.length}/12</dd>
+      <small>q &lt; 0,05</small></div>
+    <div><dt>Kat aralığı</dt>
+      <dd>${n2(Math.min(...anl.map(x=>x.kat)))}–${n2(Math.max(...anl.map(x=>x.kat)))}×</dd>
+      <small>zenginleşme</small></div>
+    <div><dt>İç kontrol</dt><dd class="${kas.q<0.05?'kotu':'iyi'}">${kas.q<0.05?"düştü":"tuttu"}</dd>
+      <small>iskelet kası ${n2(kas.kat)}× · q = ${n2(kas.q,3)}</small></div>
+    <div><dt>Panel geni</dt><dd>88</dd><small>18 ilaç · 115 kayıt</small></div>`;
+
+  const X0=112,X1=700,Y0=12,Y1=318;
+  const enCok = Math.max(...d.map(x=>x.panel_yuzde))*1.14, yh = (Y1-Y0)/d.length;
+  let g = "";
+  for(let i=0;i<=4;i++){
+    const v = enCok*i/4, x = X0+(X1-X0)*i/4;
+    g += `<line x1="${x}" y1="${Y0}" x2="${x}" y2="${Y1}" stroke="var(--cizgi)"
+      stroke-dasharray="${i?'2 5':'0'}"/>
+      <text x="${x}" y="${Y1+17}" text-anchor="middle" font-size="11"
+      fill="var(--murekkep3)" font-family="var(--sayi)">%${n2(v,0)}</text>`;
+  }
+  d.forEach((x,i)=>{
+    const y = Y0+yh*i, h = yh*0.3;
+    const w1 = (X1-X0)*x.panel_yuzde/enCok, w2 = (X1-X0)*x.genom_yuzde/enCok;
+    const se = x.q<0.05;
+    g += `<text x="${X0-10}" y="${y+yh/2+4}" text-anchor="end" font-size="12.5"
+      fill="var(--murekkep${se?'':'3'})" font-weight="${se?600:400}">${esc(x.tr)}</text>
+      <g ${kisil?"":`class="bel" style="animation-delay:${i*0.03}s"`}>
+      <rect x="${X0}" y="${y+yh*0.14}" width="${Math.max(w1,2)}" height="${h}"
+        rx="2.5" fill="var(--gun)" opacity="${se?.95:.4}"/>
+      <rect x="${X0}" y="${y+yh*0.52}" width="${Math.max(w2,2)}" height="${h}"
+        rx="2.5" fill="var(--murekkep3)" opacity=".55"/>
+      <text x="${X0+Math.max(w1,w2)+9}" y="${y+yh/2+4}" font-size="11.5"
+        font-family="var(--sayi)" font-weight="${se?700:400}"
+        fill="var(--${se?'gun':'murekkep3'})">${n2(x.kat)}×${se?"":" n.s."}</text></g>`;
+  });
+  g += `<text x="${(X0+X1)/2}" y="${Y1+38}" text-anchor="middle" font-size="11.5"
+    fill="var(--murekkep2)">Ritmik gen oranı (q &lt; 0,05)</text>`;
+  $("#z-grafik").innerHTML = g;
+
+  $("#z-tablo").innerHTML = `<div class="kaydir"><table><thead><tr>
+    <th>Doku</th><th class="s">Panel ritmik</th><th class="s">Genom ritmik</th>
+    <th class="s">Kat</th><th class="s">q</th></tr></thead><tbody>` + d.map(x=>
+    `<tr${x.doku==="Muscle"?' class="vurgu"':""}><td>${esc(x.tr)}</td>
+      <td class="s">%${n2(x.panel_yuzde,1)}</td>
+      <td class="s">%${n2(x.genom_yuzde,1)}</td>
+      <td class="s" style="font-weight:700">${n2(x.kat)}×</td>
+      <td class="s ${x.q<0.05?'iyi':'uyar'}">${qYazi(x.q)}</td></tr>`).join("")
+    + `</tbody></table></div>
+    <p style="margin:13px 0 0;font-size:13.5px;color:var(--murekkep2);max-width:78ch">
+    Vurgulu satır iskelet kasıdır. Kasta çekirdek saat genleri ritmiktir ve
+    fazları karaciğerdekiyle neredeyse aynıdır; farklı olan, saatin çıktı
+    programının genişliğidir — genom genelinde ritmik oran karaciğerde %16,0
+    iken kasta %3,8'dir.</p>`;
+}
+
+
+
+/* ======================= SAYFANIN DERINLIK KATMANI =======================
+   Uc parca: (1) arkada yavasca akan zaman halkalari alani, (2) isaretciye
+   egilen paneller, (3) kaydirmayla derinlikten gelen giris. Hepsi
+   prefers-reduced-motion acikken kapanir.
+   ====================================================================== */
+const D3 = { fon:null, hedefX:0, hedefY:0, x:0, y:0, kaydir:0, tam:!kisil };
+
+/* Derinlik kipi. Hareketi azaltma tercihi "sade"yi varsayilan yapar ama
+   kullanicinin acik secimi her zaman onde gelir. */
+function kipKur(v){
+  D3.tam = (v === "tam");
+  document.documentElement.setAttribute("data-3b", D3.tam ? "tam" : "sade");
+  try{ localStorage.setItem("krono-3b", v); }catch(e){}
+  for(const b of document.querySelectorAll(".kip button"))
+    b.setAttribute("aria-pressed", String(b.dataset.kip === v));
+  const f = $("#fon3b"); if(f) f.style.display = "";
+  if(!D3.tam){
+    for(const k of document.querySelectorAll(".kart")){
+      k.classList.remove("tutulu","havada");
+      k.style.removeProperty("--rx"); k.style.removeProperty("--ry");
+      k.style.removeProperty("--z");
+    }
+    for(const k of document.querySelectorAll(".gelis")) k.classList.add("indi");
+  }else{ gelisTara(); }
+  if(D3.fonRenk) D3.fonRenk();
+}
+(function(){ let v = kisil ? "sade" : "tam";
+  try{ v = localStorage.getItem("krono-3b") || v; }catch(e){}
+  document.documentElement.setAttribute("data-3b", v);
+  D3.tam = (v === "tam"); })();
+
+/* --- 1) arka plandaki zaman halkalari --- */
+function fonKur(){
+  if(!window.THREE) return;
+  const tuval = $("#fon3b");
+  let cizer;
+  // Arka plan alanı süstür: açılamazsa sayfa onsuz da tamdır.
+  try{
+    cizer = new THREE.WebGLRenderer({ canvas:tuval, antialias:false,
+      alpha:true, powerPreference:"low-power" });
+  }catch(e){ tuval.style.display = "none"; return; }
+  cizer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  const sahne = new THREE.Scene();
+  const kamera = new THREE.PerspectiveCamera(55, 1, 0.1, 160);
+  kamera.position.set(0, 0, 10);
+
+  // 18 halka, derinlige dogru dizili: 24 saatlik dongunun tuneli
+  const kok = new THREE.Group(); sahne.add(kok);
+  const HALKA = 22, ARA = 3.6;
+  const halkalar = [];
+  for(let i = 0; i < HALKA; i++){
+    const g = new THREE.BufferGeometry();
+    const n = 96, k = new Float32Array(n*3);
+    const yc = 4.7 + i*0.11;
+    for(let j = 0; j < n; j++){
+      const a = j/n * Math.PI*2;
+      k[j*3] = Math.cos(a)*yc; k[j*3+1] = Math.sin(a)*yc; k[j*3+2] = 0;
+    }
+    g.setAttribute("position", new THREE.BufferAttribute(k, 3));
+    const h = new THREE.LineLoop(g, new THREE.LineBasicMaterial({
+      transparent:true, opacity:0 }));
+    h.position.z = -i*ARA; h.rotation.z = i*0.13;
+    kok.add(h); halkalar.push(h);
+  }
+  D3.fonRenk = () => {
+    const gun = cssRenk("--gun"), gece = cssRenk("--gece"), c = new THREE.Color();
+    halkalar.forEach((h,i)=>{
+      c.copy(gece).lerp(gun, (Math.cos(i/HALKA*Math.PI*2)+1)/2);
+      h.material.color.copy(c);
+      h.material.opacity = 0.46 * (1 - i/HALKA) + 0.08;
+    });
+  };
+  D3.fonRenk();
+
+  function boyut(){
+    // updateStyle acik: tuvalin CSS olcusunu Three kendi yazsin. Yuzde
+    // olculer degistirilmis ogede guvenilir degil; satir ici olcu kesindir.
+    cizer.setSize(innerWidth, innerHeight);
+    kamera.aspect = innerWidth/innerHeight; kamera.updateProjectionMatrix();
+  }
+  boyut(); addEventListener("resize", boyut, { passive:true });
+
+  let t = 0;
+  (function cerceve(){
+    requestAnimationFrame(cerceve);
+    if(document.hidden) return;
+    // Sade kipte alan durur: derinlik kalir, hareket kalkar. Tek kare yeter.
+    if(!D3.tam){
+      if(D3.sadeCizildi) return;
+      D3.sadeCizildi = true;
+      cizer.render(sahne, kamera); return;
+    }
+    D3.sadeCizildi = false;
+    t += 0.0022;
+    kok.rotation.z = t;
+    // kaydirma tunelin icinde ilerletir; halka basa sarar
+    const ilerle = (D3.kaydir * 0.016) % ARA;
+    halkalar.forEach((h,i)=>{
+      h.position.z = -(((i*ARA - ilerle) % (HALKA*ARA)) + HALKA*ARA) % (HALKA*ARA);
+    });
+    kamera.rotation.y = -D3.x * 0.055;
+    kamera.rotation.x =  D3.y * 0.045;
+    cizer.render(sahne, kamera);
+  })();
+  D3.fon = cizer;
+}
+
+/* --- 2) isaretciye egilen paneller --- */
+function egimKur(){
+  let acik = null, bekleyen = null;
+  addEventListener("pointermove", e => {
+    if(!D3.tam) return;
+    const k = e.target.closest ? e.target.closest(".kart") : null;
+    // 3B sahnenin kendi suruklemesi var; orada egim istemiyoruz
+    const sahne3b = e.target.closest && e.target.closest(".sahne3b");
+    if(k !== acik){
+      if(acik){ acik.classList.remove("tutulu","havada");
+        acik.style.removeProperty("--rx"); acik.style.removeProperty("--ry");
+        acik.style.removeProperty("--z"); }
+      acik = k;
+      if(acik) acik.classList.add("tutulu","havada");
+    }
+    if(!acik || sahne3b || !D3.tam) return;
+    bekleyen = e;
+    if(bekleyen.islendi) return;
+    bekleyen.islendi = true;
+    requestAnimationFrame(()=>{
+      if(!acik) return;
+      const r = acik.getBoundingClientRect();
+      const dx = (bekleyen.clientX - (r.left + r.width/2)) / (r.width/2);
+      const dy = (bekleyen.clientY - (r.top + r.height/2)) / (r.height/2);
+      const s = Math.max(0, Math.min(1, 1 - (r.width - 360) / 1400));
+      acik.style.setProperty("--ry", (dx *  5 * (0.55 + s*0.45)).toFixed(2) + "deg");
+      acik.style.setProperty("--rx", (-dy * 4 * (0.55 + s*0.45)).toFixed(2) + "deg");
+      acik.style.setProperty("--z", "22px");
+    });
+  }, { passive:true });
+
+  // isaretci sayfadan cikarsa paneli birak
+  addEventListener("pointerleave", () => {
+    if(acik){ acik.classList.remove("tutulu","havada");
+      acik.style.removeProperty("--rx"); acik.style.removeProperty("--ry");
+      acik.style.removeProperty("--z"); acik = null; }
+  });
+
+  // kahraman katmanlari: isaretciyle hafif paralaks
+  addEventListener("pointermove", e => {
+    D3.hedefX = (e.clientX/innerWidth - 0.5) * 2;
+    D3.hedefY = (e.clientY/innerHeight - 0.5) * 2;
+  }, { passive:true });
+
+  (function yumusat(){
+    requestAnimationFrame(yumusat);
+    if(!D3.tam) return;
+    D3.x += (D3.hedefX - D3.x) * 0.055;
+    D3.y += (D3.hedefY - D3.y) * 0.055;
+    for(const k of document.querySelectorAll("header .uzay-kat")){
+      const z = parseFloat(getComputedStyle(k).getPropertyValue("--kz")) || 0;
+      k.style.setProperty("--px", (D3.x * z * 0.16).toFixed(2) + "px");
+      k.style.setProperty("--py", (D3.y * z * 0.10).toFixed(2) + "px");
+    }
+  })();
+
+  addEventListener("scroll", () => { D3.kaydir = scrollY; }, { passive:true });
+}
+
+/* --- 3) kaydirmayla derinlikten gelis --- */
+let gozcu = null;
+function gelisKur(){
+  gozcu = new IntersectionObserver(giris => {
+    for(const g of giris){
+      if(g.isIntersecting){ g.target.classList.add("indi"); gozcu.unobserve(g.target); }
+    }
+  }, { rootMargin:"0px 0px -8% 0px", threshold:0.04 });
+  gelisTara();
+}
+function gelisTara(){
+  if(!gozcu || !D3.tam) return;
+  for(const k of document.querySelectorAll("main .kart:not(.gelis):not(.indi)")){
+    k.classList.add("gelis"); gozcu.observe(k);
+  }
+}
+
+/* ============================================================ 3B FAZ BULUTU
+   Uc boyut, uc degisken: aci = akrofaz, yaricap = genlik, yukseklik = doku.
+   Boyutlardan hicbiri sustur; sahne dondurulunce okunan sey veridir.
+   ========================================================================= */
+const B3 = { hazir:false, gorunur:false, yukleniyor:false, don:true,
+             yalnizPanel:false, aci:0.62, egim:0.22, uzaklik:9.0, hedef:null };
+const R3 = 2.45, KAT = 0.50;
+
+function cssRenk(ad){
+  const d = getComputedStyle(document.documentElement).getPropertyValue(ad).trim();
+  return new THREE.Color(d || "#888888");
+}
+
+function bulutRenkleri(){
+  const gun = cssRenk("--gun"), gece = cssRenk("--gece");
+  const koy = cssRenk("--s3");
+  return { gun, gece, koy };
+}
+
+async function bulutAc(){
+  if(B3.hazir){ bulutBoyut(); return; }
+  if(B3.yukleniyor) return;
+  B3.yukleniyor = true;
+  let ham;
+  try{
+    const r = await fetch("veri/bulut.json");
+    if(!r.ok) throw new Error("yüklenemedi");
+    ham = await r.json();
+  }catch(e){
+    $("#b-yuk").innerHTML = "Üç boyutlu veri yüklenemedi. Sayfayı yenileyin.";
+    B3.yukleniyor = false; return;
+  }
+  if(!window.THREE){
+    $("#b-yuk").innerHTML = `Üç boyutlu çizim kitaplığı yüklenemedi.
+      <a href="#ritim">İki boyutlu görünüme geçin</a>.`;
+    B3.yukleniyor = false; return;
+  }
+  bulutKur(ham);
+  B3.yukleniyor = false;
+}
+
+function bulutKur(ham){
+  const kap = $("#b-sahne");
+  const sahne = new THREE.Scene();
+  const kamera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  let cizer;
+  try{
+    cizer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  }catch(e){
+    $("#b-yuk").innerHTML = `Bu tarayıcı üç boyutlu çizimi (WebGL) açamadı.
+      Aynı sayılar <a href="#ritim">Ritim kâşifi</a> ve
+      <a href="#zenginlesme">Zenginleşme</a> sekmelerinde tablo olarak var.`;
+    return;
+  }
+  cizer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  cizer.domElement.setAttribute("aria-hidden", "true");
+  kap.appendChild(cizer.domElement);
+
+  const kok = new THREE.Group();          // tüm sahne bu grupla döner
+  sahne.add(kok);
+
+  const dokular = S.meta.dokular;
+  const yOf = i => (i - (dokular.length - 1) / 2) * KAT;
+
+  /* --- doku diskleri: ince halkalar + gece yarımı --- */
+  const halkaR = bulutRenkleri();
+  dokular.forEach((d,i)=>{
+    const y = yOf(i);
+    const h = new THREE.Mesh(
+      new THREE.RingGeometry(R3 - 0.012, R3 + 0.012, 128),
+      new THREE.MeshBasicMaterial({ color: cssRenk("--cizgi"),
+        side: THREE.DoubleSide, transparent:true, opacity:.85,
+        depthWrite:false }));
+    h.rotation.x = Math.PI/2; h.position.y = y; h.renderOrder = -2; kok.add(h);
+    // gece yarımı: CT 12–24 dilimi hafif çivit
+    const dilim = new THREE.Mesh(
+      new THREE.CircleGeometry(R3, 64, Math.PI, Math.PI),
+      new THREE.MeshBasicMaterial({ color: halkaR.gece, side:THREE.DoubleSide,
+        transparent:true, opacity:.075, depthWrite:false }));
+    dilim.rotation.x = -Math.PI/2; dilim.position.y = y - 0.002;
+    dilim.renderOrder = -3; kok.add(dilim);
+  });
+
+  /* --- eksen: CT 0 işareti --- */
+  const eksen = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, yOf(0) - 0.3, 0),
+      new THREE.Vector3(0, yOf(dokular.length-1) + 0.3, 0)]),
+    new THREE.LineBasicMaterial({ color: cssRenk("--murekkep3"),
+      transparent:true, opacity:.35 }));
+  kok.add(eksen);
+
+  /* --- nokta bulutu --- */
+  const hepsi = [], meta = [];
+  dokular.forEach((d,i)=>{
+    const y = yOf(i);
+    for(const [gi, faz, gen, panel] of (ham[d.kod] || [])){
+      const a = faz/24 * Math.PI*2 - Math.PI/2;   // CT 0 tepede
+      const r = 0.22 + (R3 - 0.34) * Math.min(1, Math.sqrt(gen / 1.15));
+      hepsi.push(Math.cos(a)*r, y, Math.sin(a)*r);
+      meta.push({ gen:S.meta.genler[gi], doku:d, faz, genlik:gen, panel });
+    }
+  });
+
+  const say = meta.length;
+  const konum = new Float32Array(hepsi);
+  const renk = new Float32Array(say*3);
+  const boy  = new Float32Array(say);
+  const { gun, gece, koy } = bulutRenkleri();
+  const c = new THREE.Color();
+  meta.forEach((m,i)=>{
+    // Renk, fazın gece–gündüz eksenindeki yeri: CT6 kehribar, CT18 çivit.
+    const k = (Math.cos((m.faz - 6)/24 * Math.PI*2) + 1) / 2;
+    c.copy(gece).lerp(gun, k);
+    if(m.panel) c.lerp(koy, 0.55);
+    renk[i*3] = c.r; renk[i*3+1] = c.g; renk[i*3+2] = c.b;
+    boy[i] = m.panel ? 0.105 : 0.042;
+  });
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(konum, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(renk, 3));
+  geo.setAttribute("boy", new THREE.BufferAttribute(boy, 1));
+
+  // Yuvarlak nokta için küçük bir doku; kare noktalar ızgara gibi görünüyor.
+  const tuval = document.createElement("canvas");
+  tuval.width = tuval.height = 64;
+  const ct = tuval.getContext("2d");
+  const gr = ct.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,"rgba(255,255,255,1)");
+  gr.addColorStop(.55,"rgba(255,255,255,.95)");
+  gr.addColorStop(1,"rgba(255,255,255,0)");
+  ct.fillStyle = gr; ct.fillRect(0,0,64,64);
+  const benek = new THREE.CanvasTexture(tuval);
+
+  const madde = new THREE.ShaderMaterial({
+    uniforms:{ harita:{ value:benek }, olcek:{ value:1 }, solgun:{ value:1 } },
+    vertexShader:`
+      attribute float boy; varying vec3 vRenk;
+      uniform float olcek;
+      void main(){
+        vRenk = color;
+        vec4 mv = modelViewMatrix * vec4(position,1.0);
+        gl_PointSize = boy * olcek / -mv.z;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader:`
+      uniform sampler2D harita; uniform float solgun; varying vec3 vRenk;
+      void main(){
+        vec4 t = texture2D(harita, gl_PointCoord);
+        if(t.a < 0.08) discard;
+        gl_FragColor = vec4(vRenk, t.a * solgun);
+      }`,
+    transparent:true, depthWrite:false, depthTest:false, vertexColors:true
+  });
+  const bulut = new THREE.Points(geo, madde);
+  bulut.renderOrder = 1;
+  kok.add(bulut);
+
+  /* --- seçili genler: parlak küreler --- */
+  const isaretler = new THREE.Group(); kok.add(isaretler);
+
+  /* --- doku etiketleri (ekran katmanı) --- */
+  const etiketler = dokular.map((d,i)=>{
+    const e = document.createElement("div");
+    e.className = "dokuEt";
+    e.innerHTML = `<b>${esc(d.tr)}</b> <i>${(ham[d.kod]||[]).length}</i>`;
+    kap.appendChild(e);
+    return { el:e, y:yOf(i) };
+  });
+
+  const isinci = new THREE.Raycaster();
+  isinci.params.Points.threshold = 0.055;
+  const fare = new THREE.Vector2();
+  let uzerinde = -1;
+
+  // İçeriğin yarı yüksekliği: yığının yarısı + en üst/alt halkanın eğimli
+  // izdüşümü. Kamera uzaklığını buradan hesaplıyoruz ki çerçeveleme her
+  // ekran oranında kendiliğinden doğru olsun.
+  const yariIcerik = (dokular.length-1)*KAT/2 + R3*0.42 + 0.25;
+  function boyut(){
+    const g = kap.clientWidth, y = kap.clientHeight;
+    if(!g || !y) return;
+    cizer.setSize(g, y, false);
+    kamera.aspect = g / y; kamera.updateProjectionMatrix();
+    madde.uniforms.olcek.value = y * 0.9;
+    // Dar ekranda silindiri saga kaydir: doku etiketleri kendine serit bulsun.
+    kok.position.x = g < 540 ? R3 * 0.46 : 0;
+    const fov = kamera.fov * Math.PI/180;
+    const dikey = yariIcerik / Math.tan(fov/2);
+    const yatay = (R3 * 1.12 + Math.abs(kok.position.x))
+                  / Math.tan(fov/2) / kamera.aspect;
+    B3.oturan = Math.max(dikey, yatay) * 1.04;
+    if(!B3.elle) B3.uzaklik = B3.oturan;
+  }
+
+  function cerceve(){
+    if(!B3.gorunur){ requestAnimationFrame(cerceve); return; }
+    if(B3.don && !kisil) B3.aci += 0.0016;
+    kok.rotation.y = B3.aci;
+    const e = B3.egim;
+    kamera.position.set(0, Math.sin(e)*B3.uzaklik, Math.cos(e)*B3.uzaklik);
+    kamera.lookAt(0,0,0);
+    cizer.render(sahne, kamera);
+
+    // etiketleri diskin yüksekliğine hizala
+    const v = new THREE.Vector3();
+    for(const t of etiketler){
+      v.set(0, t.y, 0).project(kamera);
+      t.el.style.top = ((1 - (v.y*0.5 + 0.5)) * kap.clientHeight) + "px";
+    }
+    requestAnimationFrame(cerceve);
+  }
+
+  /* --- yörünge: sürükle, tekerlek, dokunma --- */
+  let basili = false, sonX = 0, sonY = 0, suruklendi = false;
+  kap.addEventListener("pointerdown", e => {
+    if(e.target.closest(".araclar")) return;
+    basili = true; suruklendi = false; sonX = e.clientX; sonY = e.clientY;
+    kap.setPointerCapture(e.pointerId);
+  });
+  kap.addEventListener("pointermove", e => {
+    const k = kap.getBoundingClientRect();
+    fare.x = ((e.clientX-k.left)/k.width)*2 - 1;
+    fare.y = -((e.clientY-k.top)/k.height)*2 + 1;
+    if(basili){
+      const dx = e.clientX - sonX, dy = e.clientY - sonY;
+      if(Math.abs(dx) + Math.abs(dy) > 3) suruklendi = true;
+      B3.aci -= dx * 0.006;
+      B3.egim = Math.max(-0.75, Math.min(1.25, B3.egim + dy * 0.004));
+      sonX = e.clientX; sonY = e.clientY;
+      return;
+    }
+    isinci.setFromCamera(fare, kamera);
+    const v = isinci.intersectObject(bulut);
+    const yeni = v.length ? v[0].index : -1;
+    if(yeni !== uzerinde){
+      uzerinde = yeni;
+      const ip = $("#b-ipucu");
+      if(yeni < 0) ip.hidden = true;
+      else{
+        const m = meta[yeni];
+        ip.innerHTML = `<b>${esc(m.gen)}</b>${m.panel?
+          ' <span style="color:var(--s3)">· ilaç paneli</span>':""}
+          <span class="ct">${esc(m.doku.tr)} · CT ${n2(m.faz,1)} ·
+          insan ${insan(m.faz)} · genlik ${n2(m.genlik,3)}</span>`;
+        ip.hidden = false;
+      }
+    }
+    if(uzerinde >= 0){
+      const ip = $("#b-ipucu"), g = ip.offsetWidth, y = ip.offsetHeight;
+      ip.style.left = Math.max(6, Math.min(k.width-g-6,
+        e.clientX-k.left+14)) + "px";
+      ip.style.top = Math.max(6, Math.min(k.height-y-6,
+        e.clientY-k.top-y-10)) + "px";
+    }
+  });
+  const birak = e => { basili = false;
+    try{ kap.releasePointerCapture(e.pointerId); }catch(_){ } };
+  kap.addEventListener("pointerup", e => {
+    birak(e);
+    if(!suruklendi && uzerinde >= 0){
+      genEkle(meta[uzerinde].gen);
+      $("#r-doku").value = meta[uzerinde].doku.kod;
+      S.tur = null; turlariCiz(); ritimCiz();
+      location.hash = "ritim";
+    }
+  });
+  kap.addEventListener("pointercancel", birak);
+  kap.addEventListener("pointerleave", () => {
+    $("#b-ipucu").hidden = true; uzerinde = -1; });
+  // Duz tekerlek SAYFAYI kaydirir. Sahne icine gomulu bir tuval, kullanicinin
+  // sayfa kaydirmasini gasbetmemeli; yakinlastirma Ctrl/Cmd + tekerlek ya da
+  // asagidaki dugmelerle yapilir.
+  function yakinlas(d){
+    B3.elle = true;
+    B3.uzaklik = Math.max(4.5, Math.min(26, B3.uzaklik + d));
+  }
+  kap.addEventListener("wheel", e => {
+    if(!(e.ctrlKey || e.metaKey)) return;     // sayfa kaymaya devam etsin
+    e.preventDefault();
+    yakinlas(e.deltaY * 0.010);
+  }, { passive:false });
+
+  /* --- klavye: işaretçi olmadan da gezilebilsin --- */
+  kap.addEventListener("keydown", e => {
+    const buyuk = e.shiftKey ? 3 : 1;
+    let tut = true;
+    switch(e.key){
+      case "ArrowLeft":  B3.aci -= 0.09 * buyuk; break;
+      case "ArrowRight": B3.aci += 0.09 * buyuk; break;
+      case "ArrowUp":    B3.egim = Math.min(1.25, B3.egim + 0.06*buyuk); break;
+      case "ArrowDown":  B3.egim = Math.max(-0.75, B3.egim - 0.06*buyuk); break;
+      case "+": case "=": yakinlas(-1.2); break;
+      case "-": case "_": yakinlas(1.2); break;
+      case "Home": B3.elle = false; B3.egim = 0.22; B3.aci = 0.62;
+                   B3.uzaklik = B3.oturan || 10; break;
+      case " ": $("#b-don").click(); break;
+      default: tut = false;
+    }
+    if(tut) e.preventDefault();
+  });
+
+  /* --- araç düğmeleri --- */
+  $("#b-panel").addEventListener("click", () => {
+    B3.yalnizPanel = !B3.yalnizPanel;
+    $("#b-panel").setAttribute("aria-pressed", String(B3.yalnizPanel));
+    $("#b-panel").textContent = B3.yalnizPanel ? "Tümünü göster"
+                                               : "Yalnız ilaç paneli";
+    const a = geo.getAttribute("boy");
+    meta.forEach((m,i)=>{
+      a.array[i] = B3.yalnizPanel
+        ? (m.panel ? 0.14 : 0.0)
+        : (m.panel ? 0.105 : 0.042);
+    });
+    a.needsUpdate = true;
+    isinci.params.Points.threshold = B3.yalnizPanel ? 0.09 : 0.055;
+  });
+  $("#b-yak").addEventListener("click", () => yakinlas(-1.6));
+  $("#b-uzak").addEventListener("click", () => yakinlas(1.6));
+  $("#b-sigdir").addEventListener("click", () => {
+    B3.elle = false; B3.egim = 0.22; B3.aci = 0.62;
+    B3.uzaklik = B3.oturan || 10;
+  });
+  $("#b-don").addEventListener("click", () => {
+    B3.don = !B3.don;
+    $("#b-don").setAttribute("aria-pressed", String(B3.don));
+    $("#b-don").textContent = B3.don ? "Döndürmeyi durdur" : "Döndür";
+  });
+  if(kisil){ B3.don = false; $("#b-don").setAttribute("aria-pressed","false");
+    $("#b-don").textContent = "Döndür"; }
+
+  B3.yenileRenk = () => {
+    const { gun, gece, koy } = bulutRenkleri();
+    const cr = geo.getAttribute("color"), c2 = new THREE.Color();
+    meta.forEach((m,i)=>{
+      const k = (Math.cos((m.faz-6)/24*Math.PI*2)+1)/2;
+      c2.copy(gece).lerp(gun,k); if(m.panel) c2.lerp(koy,0.55);
+      cr.array[i*3]=c2.r; cr.array[i*3+1]=c2.g; cr.array[i*3+2]=c2.b;
+    });
+    cr.needsUpdate = true;
+  };
+
+  /* --- özet göstergesi --- */
+  const panelSay = meta.filter(m=>m.panel).length;
+  const gunduz = meta.filter(m=>m.faz<12).length;
+  $("#b-okuma").innerHTML = `
+    <div><dt>Ritmik kayıt</dt><dd>${say.toLocaleString("tr-TR")}</dd>
+      <small>gen × doku · q &lt; 0,05</small></div>
+    <div><dt>Gündüz tepesi</dt><dd>%${n2(100*gunduz/say,0)}</dd>
+      <small>CT 0–12 arasında</small></div>
+    <div><dt>Gece tepesi</dt><dd>%${n2(100*(say-gunduz)/say,0)}</dd>
+      <small>CT 12–24 arasında</small></div>
+    <div><dt>İlaç paneli</dt><dd>${panelSay}</dd>
+      <small>yeşile çalan noktalar</small></div>`;
+
+  $("#b-yuk").remove();
+  B3.hazir = true;
+  B3.boyut = boyut;
+  boyut(); cerceve();
+  new ResizeObserver(boyut).observe(kap);
+}
+function bulutBoyut(){ if(B3.boyut) B3.boyut(); }
+
+/* ================================================== imleç okuması ======== */
+function imlecKur(svgId, kutuId, bicim){
+  const svg = $(svgId), kutu = $(kutuId);
+  const kapat = () => { kutu.hidden = true;
+    const c = svg.querySelector(".imlecCizgi"); if(c) c.remove(); };
+  svg.addEventListener("pointermove", e => {
+    const o = svg.__oku; if(!o) return;
+    const kut = svg.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    const vx = (e.clientX - kut.left) / kut.width * vb.width;
+    if(vx < o.X0 || vx > o.X1){ kapat(); return; }
+    const ct = (vx - o.X0)/(o.X1 - o.X0)*24;
+    let c = svg.querySelector(".imlecCizgi");
+    if(!c){ c = document.createElementNS("http://www.w3.org/2000/svg","line");
+      c.setAttribute("class","imlecCizgi");
+      c.setAttribute("stroke","var(--murekkep3)");
+      c.setAttribute("stroke-dasharray","3 3");
+      c.setAttribute("pointer-events","none"); svg.appendChild(c); }
+    c.setAttribute("x1",vx); c.setAttribute("x2",vx);
+    c.setAttribute("y1",18); c.setAttribute("y2",o.Y1||250);
+    kutu.innerHTML = bicim(ct, o);
+    kutu.hidden = false;
+    const g = kutu.offsetWidth, sol = e.clientX - kut.left;
+    kutu.style.left = Math.max(4, Math.min(kut.width-g-4, sol - g/2)) + "px";
+    kutu.style.top = "10px";
+  });
+  svg.addEventListener("pointerleave", kapat);
+}
+
+/* ================================================== yönlendirme ========= */
+const GORUNUMLER = ["bulut","ritim","vt","tumor","zenginlesme","nasil"];
+let sonGorunum = null;
+function goster(ad){
+  if(!GORUNUMLER.includes(ad)) ad = "bulut";
+  const yon = sonGorunum === null ? 0
+    : (GORUNUMLER.indexOf(ad) > GORUNUMLER.indexOf(sonGorunum) ? 1 : -1);
+  sonGorunum = ad;
+  for(const g of GORUNUMLER) $("#g-"+g).hidden = (g !== ad);
+  const el = $("#g-"+ad);
+  if(D3.tam && yon !== 0){
+    el.style.setProperty("--yon", (yon * 9) + "deg");
+    el.classList.remove("ucus"); void el.offsetWidth; el.classList.add("ucus");
+  }
+  for(const b of document.querySelectorAll(".sekme"))
+    b.setAttribute("aria-current", b.dataset.g===ad ? "page" : "false");
+  if(location.hash.slice(1) !== ad) history.replaceState(null,"","#"+ad);
+  if(ad==="ritim") ritimCiz();
+  if(ad==="vt") vtCiz();
+  B3.gorunur = (ad === "bulut");
+  if(B3.gorunur) bulutAc();
+  gelisTara();
+}
+
+/* ================================================== başlangıç ========== */
+async function basla(onceki){
+  let m, s;
+  try{
+    [m,s] = await Promise.all([
+      fetch("veri/meta.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }),
+      fetch("veri/seri.json").then(r=>{ if(!r.ok) throw 0; return r.json(); })]);
+  }catch(e){
+    $("#yukleniyor").innerHTML = `<div class="kutu kritik" style="margin-top:22px">
+      <span class="k">Veri yüklenemedi</span>
+      <p>Sayfayı yenileyin. Sorun sürerse bağlantınızı kontrol edin.</p></div>`;
+    return;
+  }
+  S.meta = m; S.seri = s;
+  if(onceki && onceki.genler){
+    S.genler = onceki.genler; S.kapali = new Set(onceki.kapali||[]);
+    S.kohort = onceki.kohort || null; S.tur = onceki.tur ?? null;
+  }
+
+  $("#k-gen").textContent = m.genler.length.toLocaleString("tr-TR");
+  $("#r-doku").innerHTML = m.dokular.map(d =>
+    `<option value="${d.kod}">${esc(d.tr)}</option>`).join("");
+  $("#r-doku").value = (onceki && onceki.doku) || "Liver";
+
+  const ilaclar = [...new Set(m.panel.map(p=>p.ilac))].sort();
+  $("#v-ilac").innerHTML = ilaclar.map(i =>
+    `<option value="${esc(i)}">${esc(i)}</option>`).join("");
+  $("#v-ilac").value = (onceki && onceki.ilac) ||
+    (ilaclar.includes("Sisplatin") ? "Sisplatin" : ilaclar[0]);
+  vtDokular();
+  if(onceki && onceki.vdoku &&
+     [...$("#v-doku").options].some(o=>o.value===onceki.vdoku))
+    $("#v-doku").value = onceki.vdoku;
+
+  if(!(onceki && onceki.genler)){           // ilk acilis: 1. turu kur
+    S.tur = 0;
+    S.genler = TURLAR[0].genler.slice(0, AZAMI);
+    $("#r-doku").value = TURLAR[0].doku;
+  }
+  turlariCiz();
+
+  $("#yukleniyor").remove();
+  fonKur(); egimKur(); gelisKur();
+  kipKur(document.documentElement.getAttribute("data-3b") || "tam");
+  goster(location.hash.slice(1));
+  tumorCiz(); zenginCiz();
+
+  imlecKur("#r-grafik", "#r-imlec", (ct,o) =>
+    `<span class="ct">CT ${n2(ct,1)} · insan ${insan(ct)}</span>` +
+    o.sec.map(x=>`<div><b style="color:${x.renk}">${esc(x.ad)}</b> ${
+      n2(x.p.mesor + x.p.genlik*Math.cos(2*Math.PI*(ct-x.p.akrofaz)/24), 2)}</div>`).join(""));
+  imlecKur("#v-grafik", "#v-imlec", (ct,o) => {
+    const i = Math.min(o.V.length-1, Math.round(ct/0.25));
+    return `<span class="ct">CT ${n2(ct,1)} · insan ${insan(ct)}</span>
+      <div><b style="color:var(--gun)">V(t)</b> ${n2(o.V[i],4)}</div>` +
+      (o.Vtam?`<div><b style="color:var(--murekkep3)">tüm genler</b> ${
+        n2(o.Vtam[i],4)}</div>`:"");
+  });
+}
+
+/* ================================================== olaylar ============= */
+document.addEventListener("click", e => {
+  const t = e.target;
+  const sekme = t.closest(".sekme");
+  if(sekme) return goster(sekme.dataset.g);
+  const tema = t.closest(".tema button");
+  const kip = e.target.closest(".kip button");
+  if(kip){ kipKur(kip.dataset.kip); return; }
+  if(tema){ temaKur(tema.dataset.tema);
+    if(!$("#g-ritim").hidden) ritimCiz();
+    if(!$("#g-vt").hidden) vtCiz();
+    if(B3.yenileRenk) B3.yenileRenk();
+    if(D3.fonRenk) D3.fonRenk();
+    tumorCiz(); zenginCiz(); return; }
+  const tur = t.closest(".tur");
+  if(tur) return turUygula(+tur.dataset.tur);
+  const sil = t.closest("[data-sil]");
+  if(sil){ S.genler = S.genler.filter(g=>g!==sil.dataset.sil);
+    S.tur = null; turlariCiz(); return ritimCiz(); }
+  const oner = t.closest("#r-oneri button");
+  if(oner){ genEkle(oner.dataset.g); $("#r-ara").value="";
+    kapatOneri(); return; }
+  const satir = t.closest("#t-tablo tr[data-k]");
+  if(satir){ S.kohort = satir.dataset.k; return tumorCiz(); }
+  if(t.id === "v-sifirla"){ S.kapali.clear(); return vtCiz(); }
+  if(!t.closest(".arama")) kapatOneri();
+});
+
+document.addEventListener("change", e => {
+  const t = e.target;
+  if(t.id === "r-doku"){ S.tur = null; turlariCiz(); ritimCiz(); }
+  if(t.id === "v-ilac"){ S.kapali.clear(); vtDokular(); vtCiz(); }
+  if(t.id === "v-doku"){ S.kapali.clear(); vtCiz(); }
+  if(t.dataset && t.dataset.gen){
+    t.checked ? S.kapali.delete(t.dataset.gen) : S.kapali.add(t.dataset.gen);
+    vtCiz();
+  }
+});
+
+/* --- gen arama: klavyeyle gezinilebilir --- */
+let vurguIdx = -1;
+const kapatOneri = () => { $("#r-oneri").hidden = true; vurguIdx = -1;
+  $("#r-ara").setAttribute("aria-expanded","false"); };
+function vurgula(i){
+  const d = [...$("#r-oneri").querySelectorAll("button")];
+  if(!d.length) return;
+  vurguIdx = (i + d.length) % d.length;
+  d.forEach((b,k)=>b.classList.toggle("sec", k===vurguIdx));
+  d[vurguIdx].scrollIntoView({block:"nearest"});
+}
+$("#r-ara").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase(), kutu = $("#r-oneri");
+  if(q.length < 2) return kapatOneri();
+  const bas = [], ic = [];
+  for(const g of S.meta.genler){
+    const l = g.toLowerCase();
+    if(l.startsWith(q)) bas.push(g);
+    else if(ic.length < 30 && l.includes(q)) ic.push(g);
+    if(bas.length >= 30) break;
+  }
+  const bul = bas.concat(ic).slice(0,30);
+  const saat = new Set(S.meta.saat_genleri);
+  const panel = new Set(S.meta.panel.map(p=>p.gen_fare));
+  kutu.innerHTML = bul.length ? bul.map(g=>{
+    const i = g.toLowerCase().indexOf(q);
+    const im = i<0 ? esc(g) : esc(g.slice(0,i))+"<b>"+esc(g.slice(i,i+q.length))+
+      "</b>"+esc(g.slice(i+q.length));
+    const et = saat.has(g) ? "saat geni" : panel.has(g) ? "ilaç paneli" : "";
+    return `<button type="button" role="option" data-g="${esc(g)}">
+      <span>${im}</span><i>${et}</i></button>`;
+  }).join("") : `<p class="yok">“${esc(e.target.value)}” bu veri kümesinde yok.
+    Fare gen sembolü deneyin: ilk harf büyük, gerisi küçük (Dbp, Arntl, Dpyd).</p>`;
+  kutu.hidden = false; vurguIdx = -1;
+  $("#r-ara").setAttribute("aria-expanded","true");
+});
+$("#r-ara").addEventListener("keydown", e => {
+  if(e.key === "ArrowDown"){ e.preventDefault(); vurgula(vurguIdx+1); }
+  else if(e.key === "ArrowUp"){ e.preventDefault(); vurgula(vurguIdx-1); }
+  else if(e.key === "Enter"){
+    const d = [...$("#r-oneri").querySelectorAll("button")];
+    const b = d[vurguIdx >= 0 ? vurguIdx : 0];
+    if(b){ genEkle(b.dataset.g); e.target.value = ""; kapatOneri(); }
+  }
+  else if(e.key === "Escape") kapatOneri();
+});
+window.addEventListener("hashchange", () => goster(location.hash.slice(1)));
+
+/* --- yeniden yayımda yerini koru --- */
+if(window.claude?.hot) window.claude.hot.snapshot(() => ({
+  genler:S.genler, kapali:[...S.kapali], kohort:S.kohort, tur:S.tur,
+  doku:$("#r-doku")?.value, ilac:$("#v-ilac")?.value, vdoku:$("#v-doku")?.value }));
+window.claude?.hot?.ready ? window.claude.hot.ready(basla)
+  : basla(window.claude?.hot?.data ?? null);
+</script>
+</body>
+</html>

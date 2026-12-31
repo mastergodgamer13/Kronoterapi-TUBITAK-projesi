@@ -1,0 +1,22 @@
+KOD — arsiv kopyasi
+
+Bu klasor, projenin kodunun yedegidir. Yapisi asil projeyle AYNIDIR:
+
+  5_KOD/
+  ├── calistir.sh          tek giris noktasi
+  ├── requirements.txt     paket listesi
+  ├── README.md            tam kilavuz
+  └── code/                17 Python + 1 kabuk betigi
+
+DIKKAT: Burada data/ ve results/ klasorleri YOKTUR. Bu yuzden
+
+    ./calistir.sh liste
+
+komutu burada butun adimlari [yok] gosterir. Bu bir hata degildir.
+
+GUNLUK CALISMANI ASIL KLASORDE YAP:
+
+    cd ~/tubitak-kronoterapi
+    ./calistir.sh liste
+
+Asil klasorde veri ve sonuclar duruyor; burasi yalnizca yedek.

@@ -1,0 +1,208 @@
+============================================================================
+INSAN FAZ VERISIYLE TUR CEVIRISININ SINANMASI
+============================================================================
+Veri: GEO GSE71620 - insan prefrontal korteksi, olum saati kayitli
+
+Ham matris: 33297 prob x 420 ornek
+Olum saati kayitli ornek: 292 / 420
+Analize alinan ornek: 292
+Olum saati araligi: 0.7 - 23.4 (saat)
+
+NOT: GSE71620'de olum saati, gun dogumuna gore saat cinsinden
+verilmistir (negatif = gun dogumundan once). Mutlak referans
+farkli olabilecegi icin asagida hem MUTLAK faz hem de referanstan
+BAGIMSIZ faz farklari raporlanir.
+
+Anotasyon: 22170 prob -> gen sembolu
+Gen duzeyinde: 19767 gen
+Dusuk ifade filtresinden sonra: 10343 gen
+
+============================================================================
+1) INSAN KORTEKSINDE SAAT GENI FAZLARI
+============================================================================
+gen            akrofaz      genlik         kat         p
+----------------------------------------------------------
+ARNTL            17.84      0.1395        1.21  6.96e-14
+CLOCK            22.91      0.0380        1.05      0.25
+NPAS2            17.16      0.0818        1.12  4.28e-09
+CRY1             12.70      0.0896        1.13   0.00126
+CRY2              5.93      0.0447        1.06   0.00228
+PER1              3.92      0.1983        1.32  2.36e-17
+PER2              8.10      0.2609        1.44   5.7e-20
+NR1D1             1.57      0.4221        1.80  2.01e-39
+NR1D2             2.88      0.1906        1.30  2.29e-16
+DBP               5.05      0.1522        1.23  1.35e-12
+TEF               5.23      0.0397        1.06    0.0107
+CIART             2.54      0.5244        2.07  1.62e-44
+BHLHE40           5.74      0.1317        1.20  1.51e-09
+BHLHE41           3.15      0.1249        1.19  4.86e-13
+NFIL3            17.51      0.1977        1.32  1.31e-09
+RORA              2.35      0.0155        1.02     0.522
+HLF               5.52      0.0422        1.06     0.186
+CSNK1D            9.19      0.0296        1.04    0.0329
+FBXL3             2.62      0.0263        1.04     0.192
+
+p < 0,05 olan saat geni: 15 / 19
+
+============================================================================
+2) TUR CEVIRISI: EN IYI UYUM VEREN KAYMA
+============================================================================
+Her fare dokusu icin, insan korteksi fazlariyla en iyi uyumu veren
+kayma aranir:  insan_faz = (fare_CT - kayma) mod 24
+Bizim varsayimimiz: kayma = 5 saat
+
+fare dokusu        n_gen  en_iyi_kayma    ort_hata    hata@5saat
+------------------------------------------------------------------
+Adrenal               12          5.00        0.79          0.79
+Aorta                 13          5.75        0.84          0.99
+BrownFat              13          6.00        0.92          1.19
+Cerebellum            14          7.00        1.01          1.97
+Lung                  15          5.00        1.04          1.04
+WhiteFat              13          6.00        1.08          1.46
+Hypothalamus           8          6.00        1.14          1.39
+Brainstem             11          6.25        1.27          1.62
+Heart                 14          5.50        1.31          1.41
+Muscle                14          4.75        1.35          1.38
+Liver                 14          6.25        1.53          1.89
+Kidney                15          5.75        1.55          1.68
+
+Dokular arasi ORTANCA en iyi kayma: 5.88 saat
+Bizim varsaydigimiz kayma         : 5,00 saat
+Fark                              : 0.88 saat
+
+============================================================================
+3) REFERANSTAN BAGIMSIZ TEST: GEN CIFTI FAZ FARKLARI
+============================================================================
+Faz FARKLARI zaman referansindan bagimsizdir. Saat mimarisi
+turler arasinda korunuyorsa, ayni gen ciftinin faz farki insanda
+ve farede benzer olmalidir.
+
+gen cifti             insan_fark     fare_fark       sapma
+----------------------------------------------------------
+ARNTL-NPAS2                 0.68         -2.17        2.85
+ARNTL-CRY1                  5.14          2.82        2.32
+ARNTL-CRY2                 11.91          8.17        3.75
+ARNTL-PER1                -10.08         10.39        3.53
+ARNTL-PER2                  9.74          7.48        2.26
+ARNTL-NR1D1                -7.73         -9.33        1.60
+ARNTL-NR1D2                -9.04        -11.53        2.49
+ARNTL-DBP                 -11.21        -11.82        0.61
+ARNTL-TEF                 -11.39         10.31        2.30
+ARNTL-CIART                -8.70         10.87        4.43
+ARNTL-BHLHE41              -9.31        -10.22        0.91
+ARNTL-NFIL3                 0.33          0.60       -0.27
+ARNTL-CSNK1D                8.65         -0.63        9.28
+NPAS2-CRY1                  4.46          4.99       -0.53
+NPAS2-CRY2                 11.24         10.34        0.90
+NPAS2-PER1                -10.76        -11.44        0.68
+NPAS2-PER2                  9.06          9.65       -0.59
+NPAS2-NR1D1                -8.40         -7.16       -1.24
+NPAS2-NR1D2                -9.72         -9.36       -0.36
+NPAS2-DBP                 -11.89         -9.65       -2.24
+NPAS2-TEF                  11.94        -11.52       -0.54
+NPAS2-CIART                -9.38        -10.96        1.58
+NPAS2-BHLHE41              -9.99         -8.05       -1.94
+NPAS2-NFIL3                -0.34          2.77       -3.11
+NPAS2-CSNK1D                7.97          1.54        6.43
+CRY1-CRY2                   6.77          5.34        1.43
+CRY1-PER1                   8.78          7.57        1.21
+CRY1-PER2                   4.60          4.66       -0.06
+CRY1-NR1D1                 11.13         11.85       -0.71
+CRY1-NR1D2                  9.82          9.65        0.17
+CRY1-DBP                    7.65          9.36       -1.71
+CRY1-TEF                    7.47          7.49       -0.02
+CRY1-CIART                 10.16          8.05        2.11
+CRY1-BHLHE41                9.55         10.96       -1.41
+CRY1-NFIL3                 -4.81         -2.22       -2.58
+CRY1-CSNK1D                 3.51         -3.45        6.96
+CRY2-PER1                   2.01          2.22       -0.22
+CRY2-PER2                  -2.17         -0.69       -1.49
+CRY2-NR1D1                  4.36          6.50       -2.14
+CRY2-NR1D2                  3.05          4.30       -1.26
+CRY2-DBP                    0.87          4.01       -3.14
+CRY2-TEF                    0.70          2.14       -1.44
+CRY2-CIART                  3.39          2.70        0.68
+CRY2-BHLHE41                2.77          5.61       -2.84
+CRY2-NFIL3                -11.58         -7.57       -4.01
+CRY2-CSNK1D                -3.26         -8.80        5.53
+PER1-PER2                  -4.18         -2.91       -1.27
+PER1-NR1D1                  2.36          4.28       -1.92
+PER1-NR1D2                  1.04          2.08       -1.04
+PER1-DBP                   -1.13          1.79       -2.92
+PER1-TEF                   -1.31         -0.08       -1.22
+PER1-CIART                  1.38          0.48        0.90
+PER1-BHLHE41                0.77          3.39       -2.62
+PER1-NFIL3                 10.42         -9.79       -3.79
+PER1-CSNK1D                -5.27        -11.02        5.75
+PER2-NR1D1                  6.54          7.19       -0.66
+PER2-NR1D2                  5.22          4.99        0.23
+PER2-DBP                    3.05          4.70       -1.65
+PER2-TEF                    2.87          2.83        0.04
+PER2-CIART                  5.56          3.39        2.17
+PER2-BHLHE41                4.95          6.30       -1.35
+PER2-NFIL3                 -9.41         -6.88       -2.53
+PER2-CSNK1D                -1.09         -8.11        7.02
+NR1D1-NR1D2                -1.31         -2.20        0.88
+NR1D1-DBP                  -3.49         -2.49       -1.00
+NR1D1-TEF                  -3.66         -4.36        0.70
+NR1D1-CIART                -0.98         -3.80        2.83
+NR1D1-BHLHE41              -1.59         -0.89       -0.70
+NR1D1-NFIL3                 8.06          9.93       -1.87
+NR1D1-CSNK1D               -7.63          8.70        7.67
+NR1D2-DBP                  -2.17         -0.29       -1.88
+NR1D2-TEF                  -2.35         -2.16       -0.19
+NR1D2-CIART                 0.34         -1.60        1.94
+NR1D2-BHLHE41              -0.27          1.31       -1.58
+NR1D2-NFIL3                 9.37        -11.87       -2.76
+NR1D2-CSNK1D               -6.31         10.90        6.79
+DBP-TEF                    -0.17         -1.87        1.69
+DBP-CIART                   2.51         -1.31        3.82
+DBP-BHLHE41                 1.90          1.60        0.30
+DBP-NFIL3                  11.55        -11.58       -0.88
+DBP-CSNK1D                 -4.14         11.19        8.67
+TEF-CIART                   2.69          0.56        2.13
+TEF-BHLHE41                 2.07          3.47       -1.39
+TEF-NFIL3                  11.72         -9.71       -2.57
+TEF-CSNK1D                 -3.97        -10.94        6.98
+CIART-BHLHE41              -0.61          2.91       -3.52
+CIART-NFIL3                 9.03        -10.27       -4.70
+CIART-CSNK1D               -6.65        -11.50        4.85
+BHLHE41-NFIL3               9.65         10.82       -1.17
+BHLHE41-CSNK1D             -6.04          9.59        8.37
+NFIL3-CSNK1D                8.31         -1.23        9.55
+
+Tum ciftler (n = 91): Pearson r = +0.360 (p = 0.0004527)
+Ortalama mutlak sapma: 2.49 saat (ortanca 1.87)
+
+Yalnizca yuksek genlikli genler (genlik >= 0,10; 9 gen, 36 cift):
+  Pearson r = +0.172 (p = 0.3149), ortalama sapma 1.92 saat
+
+============================================================================
+SONUC - iki ayri soru
+============================================================================
+
+(a) SISTEMATIK KAYMA dogru tahmin edilmis mi?
+    12 fare dokusunun tamami icin en iyi kayma 4,75-7,00 saat
+    araligindadir; ortanca 5.88 saattir. Bizim varsaydigimiz
+    5,00 saatten yalnizca 0.88 saat sapmaktadir.
+    Kaymanin TUM dokularda benzer cikmasi, bunun bir doku
+    ozelligi degil TUR/aydinlanma ozelligi oldugunu gosterir.
+    -> (CT - 5) varsayimi AMPIRIK OLARAK DESTEKLENMISTIR.
+
+(b) TEK TEK GEN FAZLARI ne kadar guvenilir?
+    Gen cifti faz farklari arasindaki korelasyon anlamlidir
+    (r = +0.360; p = 0.0004527) ancak zayiftir; ortalama sapma 2.49
+    saattir. Yani saat mimarisinin GENEL duzeni korunurken,
+    tek bir genin fazi turler arasinda ortalama ~2.5 saat
+    kayabilmektedir.
+
+-> Raporda bildirilen '+/- 3 saat belirsizlik' ifadesi bu
+   verilerle DOGRULANMAKTADIR: sistematik kayma dogrudur
+   (0.88 saat hata), ama gen duzeyindeki sacilma ~2.5 saattir.
+
+   ONEMLI SINIRLILIK: Bu veri insan PREFRONTAL KORTEKSIDIR.
+   Ilac toksisitesinin hedef organlari (karaciger, bobrek,
+   kalp) degildir. Kayma tahmini tum fare dokularinda tutarli
+   oldugu icin tur duzeyinde genellenebilir gorunmekle birlikte,
+   doku duzeyinde dogrulama icin insan karaciger ve bobrek
+   verisi gerekir.

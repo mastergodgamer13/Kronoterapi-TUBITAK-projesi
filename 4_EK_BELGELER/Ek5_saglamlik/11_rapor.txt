@@ -1,0 +1,57 @@
+==========================================================================
+V(t) NEGATIF KONTROLU
+==========================================================================
+Her gercek ilac-doku cifti icin, ayni dokuda ayni sayida ve ayni
+rol dagilimina sahip 1000 rastgele gen kumesi uretilir.
+Rastgele genler de q < 0.05 olcutunu saglayanlar arasindan secilir.
+
+ilac            doku             n   gercek_A    sahte_ort        z       p
+----------------------------------------------------------------------------
+Sisplatin       kalp             3     0.5187       0.1919     2.85   0.027
+5-Florourasil   karaciger        4     0.5102       0.1881     2.77   0.016
+Sisplatin       kahverengi yag     5     0.3728       0.2408     0.75   0.179
+Sisplatin       bobrek           5     0.3677       0.1132     3.42   0.011
+Siklofosfamid   kahverengi yag     3     0.3131       0.2773     0.16   0.299
+Sisplatin       beyin sapi       4     0.2899       0.1140     2.84   0.015
+Siklofosfamid   akciger          4     0.2703       0.1321     1.42   0.065
+Doksorubisin    kahverengi yag     4     0.2634       0.2512     0.06   0.363
+5-Florourasil   bobrek           3     0.2243       0.1384     0.90   0.133
+Gemsitabin      karaciger        5     0.2179       0.1765     0.37   0.281
+Irinotekan      karaciger        3     0.1816       0.2219    -0.24   0.511
+Irinotekan      bobrek           3     0.1577       0.1405     0.17   0.352
+6-Merkaptopurin kahverengi yag     3     0.1994       0.2864    -0.40   0.583
+Sitarabin       bobrek           4     0.1960       0.1214     0.82   0.143
+Sisplatin       karaciger        6     0.1801       0.1696     0.10   0.359
+Doksorubisin    karaciger        4     0.1671       0.2126    -0.33   0.581
+Sitarabin       karaciger        3     0.1759       0.2077    -0.21   0.502
+Doksorubisin    kalp             3     0.1051       0.1861    -0.63   0.715
+Bleomisin       karaciger        3     0.1626       0.2457    -0.52   0.656
+5-Florourasil   kahverengi yag     3     0.1600       0.2766    -0.53   0.654
+Etoposid        akciger          3     0.1130       0.1453    -0.34   0.588
+6-Merkaptopurin bobrek           4     0.1099       0.1213    -0.13   0.470
+Oksaliplatin    karaciger        3     0.1061       0.2087    -0.68   0.766
+Gemsitabin      bobrek           5     0.0879       0.1169    -0.37   0.597
+Sisplatin       akciger          6     0.0853       0.1120    -0.35   0.603
+Metotreksat     karaciger        6     0.0808       0.1750    -0.87   0.816
+Doksorubisin    akciger          8     0.0472       0.0950    -0.75   0.784
+Metotreksat     bobrek           3     0.0301       0.1395    -1.09   0.966
+Doksorubisin    bobrek           5     0.0176       0.1130    -1.21   0.973
+
+==========================================================================
+SONUC
+==========================================================================
+Test edilen ilac-doku cifti : 29
+Rastgeleden anlamli yuksek  : 0 (q < 0,05)
+Ortalama z skoru            : +0.27
+
+-> HICBIR ilac, ayni buyuklukteki rastgele ritmik gen
+   kumelerinden anlamli olarak ayrilmiyor.
+
+   Bu, V(t)'nin ilaca OZGU bir sinyal tasimadigini gosterir:
+   ritmik genlerden olusan herhangi bir kume benzer genlikte
+   bir egri uretmektedir. Dolayisiyla V(t) ile uretilen saat
+   ongoruleri, ilacin farmakolojisinden degil, dokudaki genel
+   ritim yapisindan kaynaklaniyor olabilir.
+
+   Bu bulgu H2'nin zaten zayif olan destegini daha da zayiflatir
+   ve raporda ACIKCA belirtilmelidir.

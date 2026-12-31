@@ -1,0 +1,84 @@
+==========================================================================
+A) ORNEKLEM YANLILIGI KONTROLU
+==========================================================================
+Tumorler her kohortta normal sayisina indirilip (50 tekrar)
+dCCD yeniden hesaplanir. Beklenti: dCCD pozitif kalmali ve
+alt-orneklenmis deger, tam orneklemdekinden BUYUK veya ona yakin
+olmali (cunku yanlilik dCCD'yi kuculten yonde calisir).
+
+kohort   n_tum   n_nor  dCCD_tam dCCD_altorn        sd   p_boot
+--------------------------------------------------------------------------
+LUSC       502      51     1.793       1.901     0.189    0.000
+KIRP       290      32     1.280       1.470     0.330    0.000
+HNSC       520      44     1.160       1.260     0.238    0.000
+COAD       287      41     1.136       1.253     0.206    0.000
+LUAD       517      59     1.023       1.084     0.213    0.000
+STAD       415      35     0.951       1.090     0.311    0.000
+BRCA      1097     114     0.636       0.684     0.141    0.000
+THCA       505      59     0.565       0.677     0.213    0.000
+KIRC       533      72     0.548       0.673     0.248    0.000
+LIHC       373      50     0.487       0.621     0.235    0.000
+PRAD       497      52     0.009       0.121     0.273    0.340
+
+Alt-orneklemeden sonra dCCD > 0 olan kohort: 11 / 11
+Tek ornek Wilcoxon (dCCD_altornek = 0 mi?): p = 0.00098
+Alt-orneklem - tam orneklem farki: ortalama +0.113 (sd 0.038)
+
+-> Alt-orneklenmis dCCD, tam orneklemdekinden BUYUK. Bu,
+   beklentiyi dogrular: esitsiz orneklem buyuklugu dCCD'yi
+   KUCULTEN yonde yanlilik yaratmaktadir. Dolayisiyla H3
+   bulgusu bir orneklem yapay sonucu DEGILDIR; aksine
+   bildirilen degerler muhafazakardir.
+
+==========================================================================
+B) INFILTRASYON KARISTIRICISI
+==========================================================================
+Tumor ornekleri stroma ve bagisiklik hucresi icerir. Bu karisim
+saat es-ifade oruntusunu bozuyor olabilir. Her kohortta tumor
+orneklerinin ortalama bagisiklik ve stroma skoru hesaplanip
+dCCD ile iliskisine bakilir.
+
+kohort      d_immun    d_stroma      dCCD
+------------------------------------------
+LUSC         -0.780       0.131     1.793
+KIRP          0.614      -0.701     1.280
+HNSC          0.436       2.144     1.160
+COAD         -1.810       0.978     1.136
+LUAD          0.185       0.740     1.023
+STAD          0.160       1.405     0.951
+BRCA          0.282       0.673     0.636
+THCA         -0.925       1.039     0.565
+KIRC          2.422       1.566     0.548
+LIHC         -0.598       0.836     0.487
+PRAD         -0.037      -0.143     0.009
+
+bagisiklik farki ~ dCCD:  Pearson r = -0.207 (p = 0.541) | Spearman r = +0.045 (p = 0.894)
+stroma farki ~ dCCD:  Pearson r = -0.064 (p = 0.852) | Spearman r = -0.118 (p = 0.729)
+
+-> Infiltrasyon farki ile dCCD arasinda anlamli iliski YOK.
+   Bu, olculen saat bozulmasinin basitce hucre karisimi
+   degisiminden kaynaklanmadigini destekler. Kesin kanit
+   degildir (n = 11 kohort, guc dusuk) ama en bariz
+   alternatif aciklamayi zayiflatir.
+
+==========================================================================
+C) GUC ANALIZI - tavan etkisi testi icin kac kohort gerekir?
+==========================================================================
+Gozlenen: r = +0.569, n = 11, p = 0.0677
+
+Fisher z donusumu ile, alfa = 0,05 (iki yonlu) ve hedef guc icin
+gereken kohort sayisi:
+
+hedef guc    gereken n
+----------------------
+%80                 22
+%90                 29
+%95                 35
+
+Mevcut calismanin gucu: 45%
+
+-> 11 kohortla bu testin gucu yalnizca %45'dir. Yani iliski
+   gercekten var olsa bile, bu buyuklukte bir calismada onu
+   saptama olasiligimiz dusuktur. p = 0.068'in anlamsiz cikmasi
+   'iliski yok' demek DEGIL, 'bu veriyle karar veremiyoruz'
+   demektir. Bu ayrim onemlidir.

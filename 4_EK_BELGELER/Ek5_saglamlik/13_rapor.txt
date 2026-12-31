@@ -1,0 +1,68 @@
+============================================================================
+JTK BENZERI PARAMETRIK OLMAYAN YONTEMLE CAPRAZ DOGRULAMA
+============================================================================
+Kosinor sinus bicimi varsayar; bu yontem varsaymaz. Veri siraya
+cevrilir ve cesitli fazlardaki referans egrilerle karsilastirilir.
+Anlamlilik 500 permutasyonla belirlenir.
+
+doku              panel_n   panel_%    arka_%       kat        p        q
+----------------------------------------------------------------------------
+karaciger              76     51.3%     25.9%      3.01   0.0000        -
+bobrek                 74     41.9%     28.1%      1.85   0.0089        -
+kalp                   76     19.7%      9.9%      2.23   0.0092        -
+akciger                74     35.1%     24.6%      1.66   0.0315        -
+iskelet kasi           74      0.0%      3.3%      0.00   1.0000        -
+adrenal                76      9.2%      8.6%      1.08   0.4885        -
+aort                   76      5.3%      4.1%      1.29   0.3952        -
+kahverengi yag         74     28.4%     17.1%      1.93   0.0128        -
+beyaz yag              75      8.0%      5.6%      1.47   0.2541        -
+beyin sapi             72     11.1%      6.0%      1.96   0.0742        -
+beyincik               73      5.5%      7.2%      0.75   0.7787        -
+hipotalamus            73      5.5%      5.4%      1.02   0.5652        -
+
+============================================================================
+KOSINOR ILE KARSILASTIRMA
+============================================================================
+doku                 kat_JTK kat_kosinor       q_JTK   q_kosinor
+----------------------------------------------------------------
+bobrek                  1.85        2.77      0.0368      0.0091
+kalp                    2.23        3.07      0.0368      0.0091
+akciger                 1.66        2.64      0.0756      0.0091
+kahverengi yag          1.93        2.16      0.0384      0.0159
+karaciger               3.01        1.84      0.0000      0.0305
+beyin sapi              1.96        3.87      0.1485      0.0946
+beyincik                0.75        3.04      0.8495      0.1957
+aort                    1.29        1.75      0.5929      0.1957
+hipotalamus             1.02        3.43      0.6782      0.1957
+adrenal                 1.08        1.56      0.6513      0.2438
+beyaz yag               1.47        1.45      0.4356      0.3007
+iskelet kasi            0.00        0.64      1.0000      0.8193
+
+Kosinorde anlamli doku : 5
+JTK'da anlamli doku    : 4
+Her ikisinde de        : 4
+   ortak dokular: bobrek, kahverengi yag, kalp, karaciger
+   yalnizca kosinorde: akciger
+
+SONUC - iki ayri soru:
+
+(a) HUKUM uyuyor mu?
+    Kosinorde anlamli 5 dokunun 4'i JTK'da da anlamli (%80).
+    akciger JTK'da q = 0.076 ile sinirda kaliyor.
+    IC KONTROL: iskelet kasi her iki yontemde de zenginlesme
+    gostermiyor (kat 0.00 / 0.64). Kontrol ayakta.
+
+(b) ETKI BUYUKLUGU uyuyor mu?
+    Zenginlesme katlari arasinda Spearman r = +0.322 (p = 0.308).
+    Yani hangi dokularin zenginlestigi konusunda uyusuyorlar,
+    ama NE KADAR zenginlestigi konusunda uyusmuyorlar.
+
+-> H1'in YONU ve IC KONTROLU yontem seciminden bagimsizdir:
+   sinus bicimi varsaymayan bir yontem de ayni dokularda
+   zenginlesme, iskelet kasinda ise zenginlesme yoklugu
+   buluyor. 'Kosinor sectigin icin boyle cikti' itirazi
+   bu sonucla karsilanabilir.
+
+   ANCAK etki buyuklukleri yonteme duyarlidir. Raporda
+   bildirilen kat degerleri (1,8-3,1) kesin sayilar degil,
+   yontem bagimli tahminlerdir. Bu belirtilmelidir.

@@ -1,0 +1,116 @@
+ilac	gen_insan	gen_fare	rol	hgnc_onayli	hgnc_id	hgnc_adi	dgidb_dogrulama	dgidb_toplam_ilac
+5-Florourasil	TYMS	Tyms	hedef	evet	HGNC:12441	thymidylate synthetase	evet	57
+5-Florourasil	DPYD	Dpyd	inaktivasyon	evet	HGNC:3012	dihydropyrimidine dehydrogenase	evet	15
+5-Florourasil	DPYS	Dpys	inaktivasyon	evet	HGNC:3013	dihydropyrimidinase	bu ilac icin kayit yok	4
+5-Florourasil	UPB1	Upb1	inaktivasyon	evet	HGNC:16297	beta-ureidopropionase 1	evet	2
+5-Florourasil	UPP1	Upp1	aktivasyon	evet	HGNC:12576	uridine phosphorylase 1	gen DGIdb'de yok	0
+5-Florourasil	TYMP	Tymp	aktivasyon	evet	HGNC:3148	thymidine phosphorylase	evet	8
+5-Florourasil	UCK2	Uck2	aktivasyon	evet	HGNC:12562	uridine-cytidine kinase 2	bu ilac icin kayit yok	2
+5-Florourasil	MTHFR	Mthfr	kofaktor	evet	HGNC:7436	methylenetetrahydrofolate reductase	evet	34
+5-Florourasil	SLC29A1	Slc29a1	alim	evet	HGNC:11003	solute carrier family 29 member 1 (Augustine blood group)	bu ilac icin kayit yok	28
+Kapesitabin	CES2	Ces2a;Ces2c	aktivasyon	evet	HGNC:1864	carboxylesterase 2	bu ilac icin kayit yok	5
+Kapesitabin	CDA	Cda	aktivasyon	evet	HGNC:1712	cytidine deaminase	bu ilac icin kayit yok	8
+Sisplatin	SLC31A1	Slc31a1	alim	evet	HGNC:11016	solute carrier family 31 member 1	bu ilac icin kayit yok	2
+Sisplatin	SLC22A2	Slc22a2	alim	evet	HGNC:10966	solute carrier family 22 member 2	evet	11
+Sisplatin	SLC47A1	Slc47a1	atilim	evet	HGNC:25588	solute carrier family 47 member 1	bu ilac icin kayit yok	8
+Sisplatin	ATP7A	Atp7a	atilim	evet	HGNC:869	ATPase copper transporting alpha	evet	7
+Sisplatin	ATP7B	Atp7b	atilim	evet	HGNC:870	ATPase copper transporting beta	evet	9
+Sisplatin	XPA	Xpa	DNA onarimi	evet	HGNC:12814	XPA, DNA damage recognition and repair factor	bu ilac icin kayit yok	1
+Sisplatin	ERCC1	Ercc1	DNA onarimi	evet	HGNC:3433	ERCC excision repair 1, endonuclease non-catalytic subunit	evet	11
+Sisplatin	ERCC2	Ercc2	DNA onarimi	evet	HGNC:3434	ERCC excision repair 2, TFIIH core complex helicase subunit	evet	7
+Sisplatin	ERCC4	Ercc4	DNA onarimi	evet	HGNC:3436	ERCC excision repair 4, endonuclease catalytic subunit	evet	1
+Sisplatin	ERCC5	Ercc5	DNA onarimi	evet	HGNC:3437	ERCC excision repair 5, endonuclease	bu ilac icin kayit yok	1
+Sisplatin	XPC	Xpc	DNA onarimi	evet	HGNC:12816	XPC complex subunit, DNA damage recognition and repair factor	bu ilac icin kayit yok	2
+Sisplatin	GSTP1	Gstp1	detoks	evet	HGNC:4638	glutathione S-transferase pi 1	evet	64
+Sisplatin	GCLC	Gclc	detoks	evet	HGNC:4311	glutamate-cysteine ligase catalytic subunit	evet	9
+Sisplatin	MT1X	Mt1	detoks	evet	HGNC:7405	metallothionein 1X	gen DGIdb'de yok	0
+Sisplatin	MT2A	Mt2	detoks	evet	HGNC:7406	metallothionein 2A	bu ilac icin kayit yok	4
+Oksaliplatin	SLC31A1	Slc31a1	alim	evet	HGNC:11016	solute carrier family 31 member 1	bu ilac icin kayit yok	2
+Oksaliplatin	ERCC1	Ercc1	DNA onarimi	evet	HGNC:3433	ERCC excision repair 1, endonuclease non-catalytic subunit	bu ilac icin kayit yok	11
+Oksaliplatin	GSTP1	Gstp1	detoks	evet	HGNC:4638	glutathione S-transferase pi 1	evet	64
+Oksaliplatin	ABCC2	Abcc2	atilim	evet	HGNC:53	ATP binding cassette subfamily C member 2	evet	51
+Karboplatin	SLC31A1	Slc31a1	alim	evet	HGNC:11016	solute carrier family 31 member 1	evet	2
+Karboplatin	ERCC1	Ercc1	DNA onarimi	evet	HGNC:3433	ERCC excision repair 1, endonuclease non-catalytic subunit	evet	11
+Doksorubisin	TOP2A	Top2a	hedef	evet	HGNC:11989	DNA topoisomerase II alpha	evet	132
+Doksorubisin	TOP2B	Top2b	hedef	evet	HGNC:11990	DNA topoisomerase II beta	evet	21
+Doksorubisin	CBR1	Cbr1	inaktivasyon	evet	HGNC:1548	carbonyl reductase 1	bu ilac icin kayit yok	6
+Doksorubisin	CBR3	Cbr3	inaktivasyon	evet	HGNC:1549	carbonyl reductase 3	bu ilac icin kayit yok	8
+Doksorubisin	AKR1A1	Akr1a1	inaktivasyon	evet	HGNC:380	aldo-keto reductase family 1 member A1	bu ilac icin kayit yok	5
+Doksorubisin	AKR1C3	Akr1c3	inaktivasyon	evet	HGNC:386	aldo-keto reductase family 1 member C3	evet	25
+Doksorubisin	NQO1	Nqo1	aktivasyon	evet	HGNC:2874	NAD(P)H quinone dehydrogenase 1	evet	31
+Doksorubisin	SLC22A16	Slc22a16	alim	evet	HGNC:20302	solute carrier family 22 member 16	bu ilac icin kayit yok	1
+Doksorubisin	ABCB1	Abcb1a;Abcb1b	atilim	evet	HGNC:40	ATP binding cassette subfamily B member 1	evet	266
+Doksorubisin	ABCC1	Abcc1	atilim	evet	HGNC:51	ATP binding cassette subfamily C member 1 (ABCC1 blood group)	evet	70
+Doksorubisin	ABCG2	Abcg2	atilim	evet	HGNC:74	ATP binding cassette subfamily G member 2 (JR blood group)	evet	87
+Doksorubisin	SOD2	Sod2	detoks	evet	HGNC:11180	superoxide dismutase 2	evet	12
+Doksorubisin	CAT	Cat	detoks	evet	HGNC:1516	catalase	bu ilac icin kayit yok	3
+Doksorubisin	GPX1	Gpx1	detoks	evet	HGNC:4553	glutathione peroxidase 1	bu ilac icin kayit yok	1
+Doksorubisin	TXNRD1	Txnrd1	detoks	evet	HGNC:12437	thioredoxin reductase 1	bu ilac icin kayit yok	16
+Irinotekan	TOP1	Top1	hedef	evet	HGNC:11986	DNA topoisomerase I	evet	125
+Irinotekan	CES1	Ces1d;Ces1g	aktivasyon	evet	HGNC:1863	carboxylesterase 1	evet	21
+Irinotekan	CES2	Ces2a;Ces2c	aktivasyon	evet	HGNC:1864	carboxylesterase 2	evet	5
+Irinotekan	UGT1A1	Ugt1a1	inaktivasyon	evet	HGNC:12530	UDP glucuronosyltransferase family 1 member A1	evet	52
+Irinotekan	CYP3A4	Cyp3a11;Cyp3a25	inaktivasyon	evet	HGNC:2637	cytochrome P450 family 3 subfamily A member 4	bu ilac icin kayit yok	924
+Irinotekan	ABCB1	Abcb1a;Abcb1b	atilim	evet	HGNC:40	ATP binding cassette subfamily B member 1	bu ilac icin kayit yok	266
+Irinotekan	ABCC2	Abcc2	atilim	evet	HGNC:53	ATP binding cassette subfamily C member 2	bu ilac icin kayit yok	51
+Irinotekan	ABCG2	Abcg2	atilim	evet	HGNC:74	ATP binding cassette subfamily G member 2 (JR blood group)	bu ilac icin kayit yok	87
+Etoposid	TOP2A	Top2a	hedef	evet	HGNC:11989	DNA topoisomerase II alpha	evet	132
+Etoposid	CYP3A4	Cyp3a11;Cyp3a25	inaktivasyon	evet	HGNC:2637	cytochrome P450 family 3 subfamily A member 4	evet	924
+Etoposid	UGT1A1	Ugt1a1	inaktivasyon	evet	HGNC:12530	UDP glucuronosyltransferase family 1 member A1	bu ilac icin kayit yok	52
+Etoposid	NQO1	Nqo1	detoks	evet	HGNC:2874	NAD(P)H quinone dehydrogenase 1	evet	31
+Siklofosfamid	CYP2B6	Cyp2b10	aktivasyon	evet	HGNC:2615	cytochrome P450 family 2 subfamily B member 6	evet	80
+Siklofosfamid	CYP3A4	Cyp3a11;Cyp3a25	aktivasyon	evet	HGNC:2637	cytochrome P450 family 3 subfamily A member 4	evet	924
+Siklofosfamid	CYP2C19	Cyp2c29	aktivasyon	evet	HGNC:2621	cytochrome P450 family 2 subfamily C member 19	evet	545
+Siklofosfamid	ALDH1A1	Aldh1a1	inaktivasyon	evet	HGNC:402	aldehyde dehydrogenase 1 family member A1	bu ilac icin kayit yok	388
+Siklofosfamid	ALDH3A1	Aldh3a1	inaktivasyon	evet	HGNC:405	aldehyde dehydrogenase 3 family member A1	evet	8
+Siklofosfamid	GSTA1	Gsta1	detoks	evet	HGNC:4626	glutathione S-transferase alpha 1	bu ilac icin kayit yok	9
+Siklofosfamid	GSTP1	Gstp1	detoks	evet	HGNC:4638	glutathione S-transferase pi 1	evet	64
+Siklofosfamid	ABCC4	Abcc4	atilim	evet	HGNC:55	ATP binding cassette subfamily C member 4 (PEL blood group)	bu ilac icin kayit yok	33
+Gemsitabin	RRM1	Rrm1	hedef	evet	HGNC:10451	ribonucleotide reductase catalytic subunit M1	evet	22
+Gemsitabin	RRM2	Rrm2	hedef	evet	HGNC:10452	ribonucleotide reductase regulatory subunit M2	evet	15
+Gemsitabin	DCK	Dck	aktivasyon	evet	HGNC:2704	deoxycytidine kinase	bu ilac icin kayit yok	14
+Gemsitabin	CDA	Cda	inaktivasyon	evet	HGNC:1712	cytidine deaminase	evet	8
+Gemsitabin	NT5C	Nt5c	inaktivasyon	evet	HGNC:17144	5', 3'-nucleotidase, cytosolic	evet	2
+Gemsitabin	CMPK1	Cmpk1	aktivasyon	evet	HGNC:18170	cytidine/uridine monophosphate kinase 1	evet	4
+Gemsitabin	SLC29A1	Slc29a1	alim	evet	HGNC:11003	solute carrier family 29 member 1 (Augustine blood group)	evet	28
+Gemsitabin	SLC28A1	Slc28a1	alim	evet	HGNC:11001	solute carrier family 28 member 1	bu ilac icin kayit yok	5
+Gemsitabin	SLC28A3	Slc28a3	alim	evet	HGNC:16484	solute carrier family 28 member 3	evet	10
+Sitarabin	DCK	Dck	aktivasyon	evet	HGNC:2704	deoxycytidine kinase	evet	14
+Sitarabin	CDA	Cda	inaktivasyon	evet	HGNC:1712	cytidine deaminase	evet	8
+Sitarabin	NT5C2	Nt5c2	inaktivasyon	evet	HGNC:8022	5'-nucleotidase, cytosolic II	evet	6
+Sitarabin	POLA1	Pola1	hedef	evet	HGNC:9173	DNA polymerase alpha 1, catalytic subunit	evet	11
+Sitarabin	SLC29A1	Slc29a1	alim	evet	HGNC:11003	solute carrier family 29 member 1 (Augustine blood group)	evet	28
+Metotreksat	DHFR	Dhfr	hedef	evet	HGNC:2861	dihydrofolate reductase	evet	39
+Metotreksat	TYMS	Tyms	hedef	evet	HGNC:12441	thymidylate synthetase	evet	57
+Metotreksat	ATIC	Atic	hedef	evet	HGNC:794	5-aminoimidazole-4-carboxamide ribonucleotide formyltransferase/IMP cyclohydrolase	evet	5
+Metotreksat	FPGS	Fpgs	aktivasyon	evet	HGNC:3824	folylpolyglutamate synthase	bu ilac icin kayit yok	2
+Metotreksat	GGH	Ggh	inaktivasyon	evet	HGNC:4248	gamma-glutamyl hydrolase	bu ilac icin kayit yok	4
+Metotreksat	SLC19A1	Slc19a1	alim	evet	HGNC:10937	solute carrier family 19 member 1	evet	22
+Metotreksat	ABCC2	Abcc2	atilim	evet	HGNC:53	ATP binding cassette subfamily C member 2	bu ilac icin kayit yok	51
+Metotreksat	ABCG2	Abcg2	atilim	evet	HGNC:74	ATP binding cassette subfamily G member 2 (JR blood group)	bu ilac icin kayit yok	87
+Metotreksat	SLCO1B1	Slco1b2	alim	evet	HGNC:10959	solute carrier organic anion transporter family member 1B1	evet	82
+Paklitaksel	TUBB3	Tubb3	hedef	evet	HGNC:20772	tubulin beta 3 class III	evet	102
+Paklitaksel	TUBB1	Tubb1	hedef	evet	HGNC:16257	tubulin beta 1 class VI	evet	110
+Paklitaksel	TUBA1A	Tuba1a	hedef	evet	HGNC:20766	tubulin alpha 1a	evet	105
+Paklitaksel	CYP2C8	Cyp2c29;Cyp2c39	inaktivasyon	evet	HGNC:2622	cytochrome P450 family 2 subfamily C member 8	evet	81
+Paklitaksel	CYP3A4	Cyp3a11;Cyp3a25	inaktivasyon	evet	HGNC:2637	cytochrome P450 family 3 subfamily A member 4	bu ilac icin kayit yok	924
+Paklitaksel	ABCB1	Abcb1a;Abcb1b	atilim	evet	HGNC:40	ATP binding cassette subfamily B member 1	evet	266
+Dosetaksel	CYP3A4	Cyp3a11;Cyp3a25	inaktivasyon	evet	HGNC:2637	cytochrome P450 family 3 subfamily A member 4	bu ilac icin kayit yok	924
+Dosetaksel	SLCO1B3	Slco1b2	alim	evet	HGNC:10961	solute carrier organic anion transporter family member 1B3	bu ilac icin kayit yok	37
+Dosetaksel	ABCB1	Abcb1a;Abcb1b	atilim	evet	HGNC:40	ATP binding cassette subfamily B member 1	evet	266
+6-Merkaptopurin	TPMT	Tpmt	inaktivasyon	evet	HGNC:12014	thiopurine S-methyltransferase	evet	17
+6-Merkaptopurin	NUDT15	Nudt15	inaktivasyon	evet	HGNC:23063	nudix hydrolase 15	evet	4
+6-Merkaptopurin	XDH	Xdh	inaktivasyon	evet	HGNC:12805	xanthine dehydrogenase	evet	50
+6-Merkaptopurin	HPRT1	Hprt	aktivasyon	evet	HGNC:5157	hypoxanthine phosphoribosyltransferase 1	evet	5
+6-Merkaptopurin	IMPDH1	Impdh1	hedef	evet	HGNC:6052	inosine monophosphate dehydrogenase 1	evet	16
+6-Merkaptopurin	ITPA	Itpa	inaktivasyon	evet	HGNC:6176	inosine triphosphatase	bu ilac icin kayit yok	5
+Vinkristin	TUBB3	Tubb3	hedef	evet	HGNC:20772	tubulin beta 3 class III	evet	102
+Vinkristin	CYP3A5	Cyp3a13	inaktivasyon	evet	HGNC:2638	cytochrome P450 family 3 subfamily A member 5	bu ilac icin kayit yok	138
+Vinkristin	ABCB1	Abcb1a;Abcb1b	atilim	evet	HGNC:40	ATP binding cassette subfamily B member 1	evet	266
+Bleomisin	BLMH	Blmh	inaktivasyon	evet	HGNC:1059	bleomycin hydrolase	evet	3
+Bleomisin	SOD1	Sod1	detoks	evet	HGNC:11179	superoxide dismutase 1	bu ilac icin kayit yok	5
+Bleomisin	CAT	Cat	detoks	evet	HGNC:1516	catalase	bu ilac icin kayit yok	3
+Temozolomid	MGMT	Mgmt	DNA onarimi	evet	HGNC:7059	O-6-methylguanine-DNA methyltransferase	evet	38
+Temozolomid	MPG	Mpg	DNA onarimi	evet	HGNC:7211	N-methylpurine DNA glycosylase	gen DGIdb'de yok	0
+Temozolomid	MLH1	Mlh1	DNA onarimi	evet	HGNC:7127	mutL homolog 1	bu ilac icin kayit yok	16
+Temozolomid	MSH2	Msh2	DNA onarimi	evet	HGNC:7325	mutS homolog 2	bu ilac icin kayit yok	5

@@ -1,0 +1,68 @@
+============================================================================
+ENTEGRASYON: SAAT BOZULMASI ile ILAC GENI BAGLANTI KAYBI
+============================================================================
+
+kohort                         kanser_tr    dCCD  d_baglanti_panel  dusus_yuzde
+  LUSC akciger skuamoz hucreli karsinomu    1.79           -0.0302          -16
+  KIRP         papiller bobrek karsinomu    1.28           0.00307         1.48
+  HNSC       bas-boyun skuamoz karsinomu    1.16           -0.0276        -13.7
+  COAD              kolon adenokarsinomu    1.14           -0.0408        -19.1
+  LUAD            akciger adenokarsinomu    1.02           -0.0284        -14.8
+  STAD               mide adenokarsinomu   0.951            -0.136        -41.9
+  BRCA                    meme karsinomu   0.636           -0.0451          -21
+  THCA                  tiroid karsinomu   0.565            0.0274         14.8
+  KIRC   berrak hucreli bobrek karsinomu   0.548            -0.028          -13
+  LIHC           hepatoselluler karsinom   0.487           0.00598         3.12
+  PRAD            prostat adenokarsinomu 0.00885           0.00456         2.27
+
+dCCD  vs  d_baglanti(panel):
+   Pearson  r = -0.267   p = 0.4271
+   Spearman r = -0.391   p = 0.2345
+
+Beklenti: saat orüntüsü daha cok bozulan (dCCD yuksek) tumorlerde,
+ilac genlerinin saat baglantisi daha cok kopmali (d_baglanti negatif).
+Yani NEGATIF bir korelasyon beklenir.
+
+-> Gozlenen yon beklentiyle UYUMLU; iliski anlamli degil (n=11 kohort).
+
+OZGULLUK KONTROLU (kohortlar arasi eslestirilmis):
+   panel dususu ortalama      : -0.0268
+   arka plan dususu ortalama  : -0.0274
+   Wilcoxon p = 0.700
+
+-> Ilac genlerindeki baglanti kaybi, rastgele genlerdekinden
+   AYIRT EDILEMIYOR. Yani tumorde saat kontrolunun kaybi ilac
+   genlerine OZGU degil, transkriptom genelinde gorulen bir olaydir.
+   Bu, kronoterapi mantigi acisindan yine de onemlidir: ilac genleri
+   de bu genel kayipa dahildir; ancak 'ilac genleri secici olarak
+   hedef aliniyor' seklinde bir iddia verimizle desteklenmez.
+
+======================================================================
+TAVAN ETKISI HIPOTEZI
+======================================================================
+PAY = rastgele CCD - normal CCD  ('bozulmak icin kalan yer')
+
+kohort     normal  rastgele     PAY     dCCD
+--------------------------------------------
+LUSC         3.81      5.96    2.15     1.79
+KIRP         3.54      6.18    2.64     1.28
+HNSC         3.91      6.07    2.16     1.16
+COAD         4.16      6.04    1.88     1.14
+LUAD         3.92      5.97    2.06     1.02
+STAD         4.13      6.10    1.97     0.95
+BRCA         4.45      6.05    1.60     0.64
+THCA         3.97      6.11    2.14     0.56
+KIRC         3.58      6.08    2.51     0.55
+LIHC         4.41      6.01    1.60     0.49
+PRAD         4.93      6.15    1.22     0.01
+
+PAY ile dCCD iliskisi (n = 11 kohort):
+   Pearson  r = +0.569   p = 0.0677
+   Spearman r = +0.564   p = 0.0710
+
+En kucuk PAY: PRAD (1.22), dCCD = 0.009
+
+-> Iliski DOGRU YONDE ama ANLAMLI DEGIL (p >= 0,05). Yalnizca 11
+   kohortla bu testin gucu dusuktur. Bu nedenle tavan etkisi bir
+   HIPOTEZDIR, gosterilmis bir aciklama degildir. Sinanmasi icin
+   daha fazla kohort gerekir.
